@@ -3,70 +3,1000 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maminčiny recepty | Osobní rodinná kuchařka</title>
-    <!-- Načtení Tailwind CSS pro moderní a responzivní vzhled -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans a Playfair Display -->
+    <title>Maminčiny recepty</title>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    colors: {
-                        cream: {
-                            50: '#FDFBF7',
-                            100: '#F9F4EA',
-                            200: '#F1E6D2',
-                            300: '#E5D3B3',
-                        },
-                        terracotta: {
-                            500: '#D46A4E',
-                            600: '#BD563B',
-                            700: '#9E432B',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        html, body {
-            overflow-x: hidden;
+        :root {
+            --bg: #FAF8F5;
+            --surface: #FFFFFF;
+            --surface-soft: #F4EFE6;
+            --border: #E8DFD1;
+            --accent: #C85A32;
+            --accent-hover: #B04A25;
+            --accent-soft: rgba(200, 90, 50, 0.1);
+            --text: #1F2937;
+            --text-muted: #6B7280;
+            --green: #15803D;
+            --green-hover: #166534;
+            --red: #B91C1C;
+            --red-bg: #FEF2F2;
+            --shadow-sm: 0 2px 8px rgba(31, 41, 55, 0.05);
+            --shadow-md: 0 10px 25px rgba(31, 41, 55, 0.08);
+            --shadow-lg: 0 20px 45px rgba(31, 41, 55, 0.18);
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --radius-xl: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
-        .ingredient-checkbox:checked + span {
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* =========================================================
+           HLAVIČKA A LIŠTA SPRÁVY
+           ========================================================= */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            min-width: 0;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(200, 90, 50, 0.25);
+        }
+
+        .brand-title {
+            margin: 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.25rem, 3vw, 1.65rem);
+            font-weight: 700;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Tlačítka */
+        .btn {
+            min-height: 44px;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid transparent;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+            text-decoration: none;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .btn-outline {
+            background: var(--surface-soft);
+            border-color: var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            background: #EAE1D3;
+        }
+
+        .btn-dark {
+            background: #1F2937;
+            color: #fff;
+        }
+
+        .btn-dark:hover {
+            background: #111827;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-green {
+            background: var(--green);
+            color: #fff;
+        }
+
+        .btn-green:hover {
+            background: var(--green-hover);
+        }
+
+        .btn-danger-soft {
+            background: var(--red-bg);
+            color: var(--red);
+            border-color: #FECACA;
+        }
+
+        .btn-danger-soft:hover {
+            background: #FEE2E2;
+        }
+
+        .btn-icon-only {
+            width: 44px;
+            padding: 0;
+        }
+
+        /* Lišta správy */
+        .admin-toolbar {
+            background: #1F2937;
+            color: #fff;
+            border-top: 1px solid #374151;
+        }
+
+        .admin-toolbar-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .admin-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-toolbar-secondary {
+            background: #374151;
+            color: #F9FAFB;
+            border-color: #4B5563;
+        }
+
+        .btn-toolbar-secondary:hover {
+            background: #4B5563;
+        }
+
+        .unsaved-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: rgba(245, 158, 11, 0.18);
+            color: #FCD34D;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+        }
+
+        .unsaved-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #FBBF24;
+        }
+
+        /* =========================================================
+           HLAVNÍ OBSAH, VYHLEDÁVÁNÍ A FILTRY
+           ========================================================= */
+        .main-container {
+            flex: 1;
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 24px 16px 48px;
+        }
+
+        .controls-section {
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .search-wrapper {
+            position: relative;
+            max-width: 640px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+            display: flex;
+        }
+
+        .search-input {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 46px 12px 44px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text);
+            box-shadow: var(--shadow-sm);
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .clear-search-btn {
+            position: absolute;
+            right: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .clear-search-btn:hover {
+            color: var(--text);
+            background: var(--surface-soft);
+        }
+
+        .category-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 4px 2px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .category-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .category-bar {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+
+        .category-pill {
+            min-height: 44px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+
+        .category-pill:hover {
+            background: var(--surface-soft);
+            color: var(--text);
+        }
+
+        .category-pill.active {
+            background: #1F2937;
+            border-color: #1F2937;
+            color: #fff;
+        }
+
+        .status-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 16px;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .admin-status-note {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* =========================================================
+           MŘÍŽKA RECEPTŮ A KARTY
+           ========================================================= */
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        @media (min-width: 640px) {
+            .recipes-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 22px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .recipes-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px;
+            }
+        }
+
+        .recipe-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-banner {
+            padding: 16px 20px;
+            background: linear-gradient(135deg, #F7EFE4 0%, #EFE2CE 100%);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .card-emoji {
+            font-size: 1.75rem;
+            line-height: 1;
+        }
+
+        .badge-category {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: #fff;
+            color: var(--accent);
+            border: 1px solid rgba(200, 90, 50, 0.2);
+        }
+
+        .card-body {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            margin: 0 0 10px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.3;
+        }
+
+        .recipe-card:hover .card-title {
+            color: var(--accent);
+        }
+
+        .card-ingredients {
+            margin: 0 0 16px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-meta {
+            padding-top: 12px;
+            border-top: 1px solid var(--surface-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #4B5563;
+        }
+
+        .meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .meta-icon {
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .card-admin-bar {
+            padding: 12px 16px;
+            background: var(--surface-soft);
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .empty-state {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 48px 24px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .empty-state h3 {
+            margin: 0 0 8px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.45rem;
+        }
+
+        .empty-state p {
+            margin: 0 auto 20px;
+            max-width: 440px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* =========================================================
+           PATIČKA
+           ========================================================= */
+        .site-footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 20px 16px;
+            margin-top: auto;
+        }
+
+        .footer-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        /* =========================================================
+           MODÁLNÍ OKNA
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 0;
+            overflow-y: auto;
+        }
+
+        @media (min-width: 640px) {
+            .modal-backdrop {
+                align-items: center;
+                padding: 24px;
+            }
+        }
+
+        .modal-card {
+            background: var(--surface);
+            width: 100%;
+            max-width: 680px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border-radius: 24px 24px 0 0;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        @media (min-width: 640px) {
+            .modal-card {
+                border-radius: 24px;
+            }
+        }
+
+        .modal-card-sm {
+            max-width: 420px;
+            border-radius: 24px;
+            margin: auto 16px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+        }
+
+        .modal-close:hover {
+            background: var(--surface-soft);
+        }
+
+        /* Detail receptu */
+        .detail-header {
+            background: var(--surface-soft);
+            border-bottom: 1px solid var(--border);
+            padding: 24px 64px 24px 24px;
+        }
+
+        .detail-title {
+            margin: 10px 0 16px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.5rem, 4vw, 2.15rem);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .detail-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stat-chip {
+            min-height: 44px;
+            padding: 6px 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .stepper-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--text);
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stepper-btn:hover {
+            background: #E6DAC8;
+        }
+
+        .detail-body {
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .detail-body {
+                grid-template-columns: 5fr 7fr;
+                padding: 28px;
+            }
+        }
+
+        .ingredients-box {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+            height: fit-content;
+        }
+
+        .section-heading {
+            margin: 0 0 6px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .helper-hint {
+            margin: 0 0 14px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .scaled-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: var(--accent-soft);
+            color: var(--accent);
+            margin-left: 6px;
+        }
+
+        .ingredient-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ingredient-label {
+            min-height: 36px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            user-select: none;
+        }
+
+        .ingredient-label input[type="checkbox"] {
+            margin-top: 3px;
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .ingredient-label input[type="checkbox"]:checked + span {
             text-decoration: line-through;
             color: #9CA3AF;
         }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
+
+        .steps-list {
+            list-style: none;
+            margin: 14px 0 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
         }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+
+        .step-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            font-size: 0.96rem;
         }
+
+        .step-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .detail-footer-actions {
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Formuláře */
+        .modal-padded {
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 520px) {
+            .form-row-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-control {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text);
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+            background: #fff;
+        }
+
+        textarea.form-control {
+            min-height: 110px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .password-input-wrap {
+            position: relative;
+        }
+
+        .password-input-wrap .form-control {
+            padding-right: 48px;
+            letter-spacing: 0.12em;
+            font-weight: 600;
+        }
+
+        .eye-toggle-btn {
+            position: absolute;
+            right: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+
+        .eye-toggle-btn:hover {
+            background: var(--surface-soft);
+            color: var(--text);
+        }
+
+        .error-text {
+            margin: 8px 0 0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--red);
+        }
+
+        .modal-actions-end {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .info-box {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 18px;
+            font-size: 0.88rem;
+        }
+
+        .info-box ol {
+            margin: 8px 0 0;
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .info-box a {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        code {
+            background: #fff;
+            padding: 2px 6px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            font-size: 0.82rem;
+        }
+
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-6px); }
-            40%, 80% { transform: translateX(6px); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
         }
-        .animate-shake {
-            animation: shake 0.35s ease-in-out;
+
+        .shake {
+            animation: shake 0.3s ease-in-out;
+        }
+
+        /* Toast notifikace */
+        .toast {
+            position: fixed;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            z-index: 60;
+            background: #1F2937;
+            color: #fff;
+            padding: 14px 18px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transform: translateY(140%);
+            opacity: 0;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        @media (min-width: 640px) {
+            .toast {
+                left: auto;
+                right: 24px;
+                bottom: 24px;
+                max-width: 420px;
+            }
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #34D399;
+            flex-shrink: 0;
+        }
+
+        .toast-dot.error {
+            background: #F87171;
         }
     </style>
 </head>
-<body class="bg-cream-50 text-stone-800 font-sans antialiased min-h-screen flex flex-col">
+<body>
 
-    <!-- ===================================================================== -->
-    <!-- EMBEDDED JSON DATABÁZE RECEPTŮ (AUTOMATICKY AKTUALIZOVANÁ PŘI ULOŽENÍ) -->
-    <!-- ===================================================================== -->
+    <!-- =================================================================== -->
+    <!-- DATABÁZE RECEPTŮ VLOŽENÁ PŘÍMO V HTML (#recipes-data)               -->
+    <!-- =================================================================== -->
     <script id="recipes-data" type="application/json">[
   {
     "id": 1,
@@ -74,8 +1004,6 @@
     "category": "Hlavní jídla",
     "prepTime": "60 min",
     "servings": 4,
-    "difficulty": "Snadné",
-    "imageUrl": "",
     "url": "https://www.recepty.cz/recept/bolonske-spagety-1664341",
     "ingredients": [
       "1 ks cibule velká",
@@ -93,66 +1021,60 @@
       "1 balíček špagety"
     ],
     "steps": [
-      "Cibuli, mrkev a řapíkatý celer očistěte a nakrájejte najemno. Na olivovém oleji zeleninu zprudka orestujte dozlatova.",
-      "Přidejte mleté maso, osolte, opepřete a za stálého míchání ho nechte zatáhnout a zhnědnout.",
-      "Podlijte červeným vínem a nechte odpařit alkohol. Poté přidejte loupaná rajčata i pasírovanou passatu, přiklopte a na mírném plameni duste alespoň 30–40 minut.",
-      "Na závěr vmíchejte mléko, dochuťte nastrouhaným muškátovým oříškem, solí a pepřem. Podávejte s uvařenými špagetami."
-    ],
-    "note": ""
+      "Zeleninu nakrájíme nadrobno a orestujeme na olivovém oleji.",
+      "Přidáme mleté maso, opečeme dozlatova a podlijeme červeným vínem.",
+      "Po odpaření alkoholu přidáme loupaná rajčata, passatu, sůl, pepř a muškátový oříšek.",
+      "Dusíme na mírném ohni alespoň 45 minut, ke konci zjemníme mlékem.",
+      "Podáváme s uvařenými špagetami."
+    ]
   },
   {
     "id": 2,
     "title": "Brownies",
-    "category": "Dezerty a pečení",
-    "prepTime": "40 min",
-    "servings": 12,
-    "difficulty": "Snadné",
-    "imageUrl": "",
+    "category": "Dezerty",
+    "prepTime": "45 min",
+    "servings": 8,
     "url": "https://www.apetitonline.cz/recept/cokoladove-brownies",
     "ingredients": [
       "350 g 70% tmavá čokoláda",
-      "250 g máslo (+ trochu na vymazání)",
+      "250 g máslo (plus trochu na vymazání)",
       "3 ks vejce",
       "250 g krupicový cukr",
-      "85 g mouka pšeničná hladká",
+      "85 g hladká pšeničná mouka",
       "1 ČL kypřicí prášek do pečiva"
     ],
     "steps": [
-      "Troubu předehřejte na 180 °C a menší hluboký plech nebo formu vymažte máslem a vyložte pečicím papírem.",
-      "Čokoládu nalámejte a spolu s máslem ji rozpusťte ve vodní lázni nebo opatrně v mikrovlnné troubě, poté nechte mírně zchladnout.",
-      "Vejce vyšlehejte s krupicovým cukrem do světlé pěny a opatrně do ní stěrkou vmíchejte vlažnou čokoládovou směs.",
-      "Nakonec přisejte hladkou mouku smíchanou s kypřicím práškem, těsto nalijte do formy a pečte zhruba 20–25 minut tak, aby povrch zpevnil, ale střed zůstal vláčný."
-    ],
-    "note": ""
+      "Čokoládu nalámeme a rozpustíme ve vodní lázni spolu s máslem.",
+      "Vejce vyšleháme s krupicovým cukrem do světlé pěny a vmícháme vlažnou čokoládovou směs.",
+      "Opatrně zapracujeme prosátou hladkou mouku smíchanou s kypřicím práškem.",
+      "Těsto nalijeme do vymazané a pečicím papírem vyložené formy a pečeme při 180 °C asi 25 minut, aby střed zůstal vláčný."
+    ]
   },
   {
     "id": 3,
     "title": "Rajská",
     "category": "Hlavní jídla",
-    "prepTime": "40 min",
+    "prepTime": "45 min",
     "servings": 4,
-    "difficulty": "Snadné",
-    "imageUrl": "",
     "url": "",
     "ingredients": [
       "400 g konzervovaných rajčat",
-      "200 g čerstvá loupaná rajčata bez semen",
-      "1 ks rajčatový protlak (pixle)",
-      "1,5 ks větší cibule",
+      "200 g čerstvých loupaných rajčat bez semen",
+      "1 rajčatový protlak (plechovka)",
+      "1,5 větší cibule",
       "3 stroužky česneku",
-      "čerstvá nebo sušená bazalka",
-      "2 ks bobkové listy",
+      "čerstvá bazalka",
+      "2 bobkové listy",
       "muškátový oříšek",
       "100 ml smetana na vaření",
       "sůl a pepř"
     ],
     "steps": [
-      "Nadrobno nakrájenou cibuli zpěňte na troše oleje nebo másla dozlatova, přidejte nasekaný česnek a krátce rozvoňte.",
-      "Vmíchejte rajčatový protlak, krátce ho zarestujte a poté přidejte konzervovaná i čerstvá loupaná rajčata, bobkové listy, bazalku, sůl, pepř a špetku muškátového oříšku.",
-      "Vařte na mírném plameni zhruba 20 minut, vyjměte bobkové listy a omáčku rozmixujte dohladka.",
-      "Na závěr zjemněte smetanou na vaření, krátce prohřejte a podle chuti dosolte či dopepřete."
-    ],
-    "note": ""
+      "Nadrobno nakrájenou cibuli zpěníme na oleji či másle, přidáme česnek a krátce orestujeme rajčatový protlak.",
+      "Přidáme konzervovaná i čerstvá loupaná rajčata, bobkové listy, sůl, pepř a špetku muškátového oříšku.",
+      "Povaříme asi 25–30 minut do změknutí a propojení chutí.",
+      "Vyjmeme bobkové listy, omáčku rozmixujeme dohladka, zjemníme smetanou na vaření a dochutíme nasekanou bazalkou."
+    ]
   },
   {
     "id": 4,
@@ -160,8 +1082,6 @@
     "category": "Hlavní jídla",
     "prepTime": "45 min",
     "servings": 4,
-    "difficulty": "Snadné",
-    "imageUrl": "",
     "url": "https://fresh.iprima.cz/recepty/indicke-butter-chicken",
     "ingredients": [
       "500 g kuřecí maso",
@@ -169,23 +1089,22 @@
       "70 g másla",
       "1 ks bílá cibule",
       "2 stroužky česneku",
-      "1 lžíce zázvor",
+      "1 lžíce zázvoru",
       "1 lžička římský kmín",
       "2 lžičky kurkuma",
-      "1 lžička kardamom (mletý)",
-      "trochu mletá skořice",
+      "1 lžička mletý kardamom",
+      "trochu mleté skořice",
       "150 ml smetana ke šlehání",
-      "koriandr (čerstvý)",
-      "trochu kajenský pepř",
-      "sůl a pepř"
+      "čerstvý koriandr",
+      "trochu kajenského pepře"
     ],
     "steps": [
-      "Kuřecí maso nakrájejte na kousky. Na části másla orestujte najemno nakrájenou bílou cibuli, přidejte nastrouhaný česnek se zázvorem a všechno koření (římský kmín, kurkumu, kardamom, skořici a kajenský pepř).",
-      "Přidejte kuřecí maso, zprudka ho zatáhněte ze všech stran a osolte.",
-      "Vmíchejte krájená rajčata a duste pod pokličkou přibližně 15–20 minut doměkka.",
-      "Na závěr omáčku zjemněte zbylým máslem a smetanou ke šlehání, prohřejte a podávejte posypané čerstvým koriandrem."
-    ],
-    "note": ""
+      "Na části másla orestujeme nadrobno nakrájenou bílou cibuli, česnek a nastrouhaný zázvor.",
+      "Přidáme římský kmín, kurkumu, kardamom, skořici i kajenský pepř a necháme koření krátce rozvonět.",
+      "Přidáme na kousky nakrájené kuřecí maso, zatáhneme ho a zalijeme krájenými rajčaty.",
+      "Dusíme přibližně 20 minut doměkka, poté vmícháme smetanu ke šlehání a zbytek másla pro krémovou konzistenci.",
+      "Na talíři posypeme čerstvým koriandrem a podáváme s rýží nebo plackami naan."
+    ]
   },
   {
     "id": 5,
@@ -193,23 +1112,21 @@
     "category": "Nápoje",
     "prepTime": "5 min",
     "servings": 1,
-    "difficulty": "Snadné",
-    "imageUrl": "",
     "url": "",
     "ingredients": [
-      "0,25 ks limetky (na 150 ml nápoje)",
-      "10 ml cukrového sirupu (poměr 2 g cukru na 1 ml vody)",
-      "20 ml bílého rumu (pro nealko verzi nahradit vodou)",
-      "4 lístky čerstvé máty",
+      "1/4 limetky",
+      "10 ml cukrového sirupu (2 g cukru na 1 ml vody)",
+      "20 ml bílého rumu (nebo vody pro nealko verzi)",
       "led",
-      "perlivá voda na dolití"
+      "perlivá voda na dolití",
+      "4 lístky máty"
     ],
     "steps": [
-      "Do sklenice vložte čtvrtku limetky nakrájenou na kousky, přidejte 10 ml cukrového sirupu a jemně vymačkejte šťávu.",
-      "Lístky máty lehce promněte v dlani, aby uvolnily aroma, a vložte je do sklenice.",
-      "Přidejte 20 ml rumu (nebo vody u nealko varianty), doplňte sklenici ledem, promíchejte a dolijte perlivou vodou do 150 ml."
-    ],
-    "note": ""
+      "Do sklenice (cca 150–200 ml) vložíme na kousky nakrájenou limetku, lístky máty a cukrový sirup.",
+      "Jemně podrtíme, aby limetka pustila šťávu a máta aroma.",
+      "Přidáme led, přilijeme rum (u nealko verze vodu) a dolijeme perlivou vodou.",
+      "Zlehka promícháme a ihned podáváme."
+    ]
   },
   {
     "id": 6,
@@ -217,446 +1134,443 @@
     "category": "Polévky",
     "prepTime": "15 min",
     "servings": 4,
-    "difficulty": "Snadné",
-    "imageUrl": "",
     "url": "",
     "ingredients": [
-      "3 lžíce rýžového nebo bílého vinného octa (pozn.: 4 lžíce octa nebo 1 lžíce podle druhu)",
-      "500 ml drůbežího vývaru (pozn.: 1 l vody)",
-      "1 lžíce sójové omáčky (pozn.: 2 lžíce sójové omáčky)",
-      "1–2 lžíce přírodního cukru (pozn.: 2 lžíce cukru)",
-      "2–3 cm kousek zázvoru, oloupaný a nakrájený na tenké plátky",
-      "2 malé pálivé chilli papričky, nakrájené na tenká kolečka",
-      "3 jarní cibulky, nakrájené na tenká kolečka",
+      "4 lžíce rýžového nebo bílého vinného octa (příp. dle chuti)",
+      "1 l vody nebo drůbežího vývaru (původně 500 ml)",
+      "2 lžíce sójové omáčky (původně 1 lžíce)",
+      "2 lžíce přírodního cukru (původně 1–2 lžíce)",
+      "2–3 cm kousek zázvoru (oloupaný a nakrájený na tenké plátky)",
+      "2 malé pálivé chilli papričky (nakrájené na tenká kolečka)",
+      "3 jarní cibulky (nakrájené na tenká kolečka)",
       "300 g vyloupaných krevet"
     ],
     "steps": [
-      "V rendlíku přiveďte k mírnému varu ocet, vývar, sójovou omáčku, cukr (začněte s 1 lžící, na konci případně doslaďte), zázvor, chilli papričky a jarní cibulky.",
-      "Minutu vařte, pak přidejte krevety a prohřejte je.",
-      "Podávejte v malých miskách nebo v šálcích."
-    ],
-    "note": "Ruční poznámka z receptu: při větším množství 1 l vody, 4 lžíce octa nebo 1 lžíce podle druhu, 2 lžíce sójové omáčky a 2 lžíce cukru, ostatní suroviny stejně."
+      "V rendlíku přiveďte k mírnému varu ocet, vývar či vodu, sójovou omáčku, cukr, zázvor, chilli papričky a jarní cibulky.",
+      "Minutu společně povařte, aby se chutě spojily.",
+      "Přidejte vyloupané krevety a krátce je prohřejte, dokud nezrůžoví.",
+      "Podávejte horké v malých miskách nebo v šálcích."
+    ]
   }
 ]</script>
 
-    <!-- ===================================================================== -->
-    <!-- HORNÍ LIŠTA (HEADER)                                                  -->
-    <!-- ===================================================================== -->
-    <header class="bg-white/95 backdrop-blur-md border-b border-cream-200 sticky top-0 z-30">
-        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 sm:py-4 flex items-center justify-between gap-2.5">
-            <!-- Logo a název -->
-            <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer min-w-0" onclick="resetFilters()">
-                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-terracotta-500 text-white flex items-center justify-center shadow-sm flex-shrink-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <!-- =================================================================== -->
+    <!-- HLAVIČKA STRÁNKY                                                    -->
+    <!-- =================================================================== -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand" onclick="resetFilters()">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                     </svg>
                 </div>
-                <div class="min-w-0">
-                    <h1 class="font-serif text-lg sm:text-2xl font-bold text-stone-900 tracking-tight leading-tight truncate">Maminčiny recepty</h1>
-                </div>
+                <h1 class="brand-title">Maminčiny recepty</h1>
             </div>
 
-            <!-- Pravá strana hlavičky: Přepínač režimu správy se zámkem -->
-            <div class="flex items-center gap-2 flex-shrink-0">
-                <button id="toggleAdminBtn" onclick="handleAdminButtonClick()" 
-                    class="min-h-[44px] inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-cream-300 bg-cream-100/80 hover:bg-cream-200 active:scale-[0.98] text-stone-700 transition-all cursor-pointer">
-                    <svg id="adminLockIcon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-terracotta-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                    </svg>
-                    <span id="toggleAdminText">Správa receptů</span>
-                </button>
-            </div>
+            <button id="adminToggleBtn" class="btn btn-outline" onclick="handleAdminToggleClick()">
+                <svg id="adminLockSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span id="adminToggleLabel">Správa receptů</span>
+            </button>
         </div>
 
-        <!-- ================================================================= -->
-        <!-- LIŠTA REŽIMU SPRÁVY (Odemkne se až po zadání hesla 250476)        -->
-        <!-- ================================================================= -->
-        <div id="adminToolbar" class="hidden bg-stone-900 text-white border-t border-stone-800">
-            <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
-                <div class="flex items-center justify-between md:justify-start gap-2.5 flex-wrap">
-                    <button onclick="openRecipeFormModal()" class="min-h-[44px] flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-terracotta-500 hover:bg-terracotta-600 active:scale-[0.98] text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
-                        </svg>
+        <!-- Lišta správy (viditelná až po zadání hesla) -->
+        <div id="adminToolbar" class="admin-toolbar hidden">
+            <div class="admin-toolbar-inner">
+                <div class="admin-group">
+                    <button class="btn btn-accent" onclick="openRecipeFormModal()">
                         <span>+ Přidat recept</span>
                     </button>
-
-                    <!-- Indikátor neuložených změn -->
-                    <span id="unsavedBadge" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                        Neuložené změny!
+                    <span id="unsavedBadge" class="unsaved-badge hidden">
+                        <span class="unsaved-dot"></span>
+                        <span>Neuložené změny</span>
                     </span>
                 </div>
 
-                <!-- Tlačítka pro uložení na GitHub a nastavení -->
-                <div class="grid grid-cols-2 sm:flex items-center gap-2">
-                    <!-- Způsob A: Přímé uložení přes API -->
-                    <button id="saveGithubBtn" onclick="saveDirectlyToGithub()" class="col-span-2 sm:col-span-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <div class="admin-group">
+                    <button id="saveGithubBtn" class="btn btn-green" onclick="saveDirectlyToGithub()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                         </svg>
-                        <span id="saveGithubBtnText">Uložit na GitHub</span>
+                        <span id="saveGithubLabel">Uložit na GitHub</span>
                     </button>
 
-                    <!-- Způsob B: Stažení HTML souboru -->
-                    <button onclick="downloadUpdatedHtml()" title="Stáhne hotový soubor index.html, který pak nahraješ na GitHub" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs sm:text-sm font-medium px-3.5 py-2.5 rounded-xl border border-stone-700 transition-colors cursor-pointer">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <button class="btn btn-toolbar-secondary" onclick="downloadUpdatedHtml()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                         </svg>
                         <span>Stáhnout index.html</span>
                     </button>
 
-                    <!-- Nastavení GitHub tokenu -->
-                    <button onclick="openGithubSettingsModal()" title="Nastavení připojení ke GitHubu" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs sm:text-sm font-medium border border-stone-700 transition-colors cursor-pointer">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <button class="btn btn-toolbar-secondary btn-icon-only" onclick="openGithubSettingsModal()" title="GitHub nastavení" aria-label="GitHub nastavení">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" />
                         </svg>
-                        <span class="sm:hidden">Nastavení GitHubu</span>
+                    </button>
+
+                    <button class="btn btn-toolbar-secondary" onclick="lockAdminMode()">
+                        <span>Zamknout</span>
                     </button>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- ===================================================================== -->
-    <!-- HLAVNÍ OBSAH STRÁNKY                                                  -->
-    <!-- ===================================================================== -->
-    <main class="flex-grow max-w-6xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8">
-        
-        <!-- Vyhledávání a kategorie -->
-        <section class="mb-6 sm:mb-8 space-y-3.5 sm:space-y-4">
-            <div class="relative max-w-2xl mx-auto">
-                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <svg class="h-5 w-5 text-stone-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+    <!-- =================================================================== -->
+    <!-- HLAVNÍ OBSAH                                                        -->
+    <!-- =================================================================== -->
+    <main class="main-container">
+        <section class="controls-section">
+            <div class="search-wrapper">
+                <span class="search-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
                     </svg>
-                </div>
-                <input type="text" id="searchInput" oninput="filterRecipes()" placeholder="Hledat recept nebo surovinu (např. svíčková, borůvky)..." 
-                    class="w-full min-h-[48px] pl-11 pr-11 py-3 bg-white border border-cream-200 rounded-2xl shadow-sm text-base sm:text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-terracotta-500/40 focus:border-terracotta-500 transition-all">
-                <button id="clearSearchBtn" onclick="clearSearch()" aria-label="Vymazat hledání" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-stone-400 hover:text-stone-600 cursor-pointer min-w-[44px] justify-center">
-                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                </span>
+                <input type="text" id="searchInput" class="search-input" oninput="handleSearchInput()" placeholder="Hledat recept nebo surovinu...">
+                <button id="clearSearchBtn" class="clear-search-btn hidden" onclick="clearSearch()" aria-label="Vymazat hledání">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
                     </svg>
                 </button>
             </div>
 
-            <!-- Horizontálně posuvné kategorie na mobilu, centrované na desktopu -->
-            <div id="categoryContainer" class="flex items-center justify-start md:justify-center gap-2 overflow-x-auto no-scrollbar py-1 -mx-3.5 px-3.5 sm:mx-0 sm:px-0"></div>
+            <div id="categoryBar" class="category-bar" role="tablist" aria-label="Kategorie receptů"></div>
         </section>
 
-        <!-- Informační řádek -->
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 sm:mb-5 text-xs sm:text-sm text-stone-500">
-            <span id="recipeCount">Načítám recepty...</span>
-            <span id="adminHintText" class="hidden text-terracotta-600 font-semibold">Režim úprav odemčen – můžeš přidávat, upravovat i mazat</span>
+        <div class="status-bar">
+            <span id="recipeCountLabel">Načítám recepty...</span>
+            <span id="adminStatusNote" class="admin-status-note hidden">Režim správy odemčen</span>
         </div>
 
-        <!-- Mřížka receptů -->
-        <section id="recipesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></section>
+        <section id="recipesGrid" class="recipes-grid"></section>
 
-        <!-- Prázdný stav -->
-        <div id="emptyState" class="hidden text-center py-12 sm:py-16 bg-white rounded-3xl border border-cream-200 p-6 sm:p-8 shadow-xs">
-            <div class="w-16 h-16 bg-cream-100 text-terracotta-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                </svg>
-            </div>
-            <h3 id="emptyStateTitle" class="font-serif text-xl sm:text-2xl font-bold text-stone-900 mb-2">Zatím tu nejsou žádné recepty</h3>
-            <p id="emptyStateDesc" class="text-sm text-stone-500 max-w-md mx-auto mb-6">Odemkni správu receptů pomocí hesla a přidej svůj první recept do kuchařky.</p>
-            <button id="emptyStatePrimaryBtn" onclick="handleEmptyStatePrimaryAction()" class="min-h-[46px] inline-flex items-center justify-center gap-2 bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold px-6 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
-                <span id="emptyStatePrimaryBtnText">Odemknout a přidat první recept</span>
-            </button>
-            <button id="emptyStateResetBtn" onclick="resetFilters()" class="hidden min-h-[46px] bg-cream-200 hover:bg-cream-300 text-stone-800 font-medium px-6 py-2.5 rounded-xl transition-colors cursor-pointer">
-                Zobrazit všechny recepty
-            </button>
+        <div id="emptyState" class="empty-state hidden">
+            <h3 id="emptyTitle">Žádný recept nebyl nalezen</h3>
+            <p id="emptyDesc">Zkus upravit hledaný výraz nebo zobrazit všechny kategorie.</p>
+            <button id="emptyActionBtn" class="btn btn-outline" onclick="resetFilters()">Zobrazit všechny recepty</button>
         </div>
     </main>
 
-    <!-- Patička -->
-    <footer class="bg-white border-t border-cream-200 mt-10 py-6">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-stone-500 text-center sm:text-left">
-            <p>Maminčiny recepty</p>
-            <button onclick="handleAdminButtonClick()" class="min-h-[40px] px-3 text-terracotta-600 hover:text-terracotta-700 font-medium underline underline-offset-4 cursor-pointer">
-                Správa a nastavení kuchařky
-            </button>
+    <!-- =================================================================== -->
+    <!-- PATIČKA                                                             -->
+    <!-- =================================================================== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>Maminčiny recepty</span>
+            <button class="btn btn-outline" onclick="handleAdminToggleClick()">Správa receptů</button>
         </div>
     </footer>
 
-    <!-- ===================================================================== -->
-    <!-- MODÁL 1: DETAIL RECEPTU S PŘEPOČTEM PORCÍ A ODŠKRTÁVÁNÍM              -->
-    <!-- ===================================================================== -->
-    <div id="recipeDetailModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-900/65 backdrop-blur-sm p-0 sm:p-6 flex items-end sm:items-center justify-center" onclick="closeModalOnBackdrop(event, 'recipeDetailModal')">
-        <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-3xl w-full max-h-[94vh] sm:max-h-[90vh] overflow-y-auto shadow-2xl border border-cream-200 relative" onclick="event.stopPropagation()">
-            <button onclick="closeModal('recipeDetailModal')" aria-label="Zavřít detail receptu" class="fixed sm:absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-20 w-11 h-11 rounded-full bg-white/95 hover:bg-cream-200 text-stone-800 shadow-md border border-cream-200 flex items-center justify-center transition-transform active:scale-95 cursor-pointer">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+    <!-- =================================================================== -->
+    <!-- MODÁL 1: DETAIL RECEPTU                                             -->
+    <!-- =================================================================== -->
+    <div id="detailModal" class="modal-backdrop hidden" onclick="closeOnBackdrop(event, 'detailModal')">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal('detailModal')" aria-label="Zavřít detail">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
             </button>
 
-            <div id="detailImageWrapper" class="hidden w-full h-48 sm:h-64 bg-cream-100 overflow-hidden relative">
-                <img id="detailImage" src="" alt="" class="w-full h-full object-cover" onerror="document.getElementById('detailImageWrapper').classList.add('hidden')">
-            </div>
+            <div class="detail-header">
+                <span id="detailCategory" class="badge-category">Kategorie</span>
+                <h2 id="detailTitle" class="detail-title">Název receptu</h2>
 
-            <div class="bg-cream-100/80 border-b border-cream-200 p-5 sm:p-8 pr-16">
-                <div class="flex flex-wrap items-center gap-2 mb-2.5">
-                    <span id="detailCategory" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-terracotta-500 text-white shadow-sm">Kategorie</span>
-                    <span id="detailDifficultyBadge" class="hidden inline-block px-3 py-1 rounded-full text-xs font-semibold bg-white text-stone-700 border border-cream-200">Snadné</span>
-                </div>
-                <h2 id="detailTitle" class="font-serif text-2xl sm:text-4xl font-bold text-stone-900 leading-tight mb-4">Název receptu</h2>
-                
-                <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-sm font-medium text-stone-700">
-                    <div class="min-h-[44px] flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-cream-200">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-terracotta-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <div class="detail-controls">
+                    <div class="stat-chip">
+                        <svg class="meta-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
                         </svg>
-                        <span>Čas: <strong id="detailTime" class="text-stone-900">45 min</strong></span>
+                        <span>Čas: <strong id="detailTime">30 min</strong></span>
                     </div>
 
-                    <div class="min-h-[44px] flex items-center gap-2.5 bg-white px-3.5 py-1.5 rounded-xl border border-cream-200">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-terracotta-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <div class="stat-chip">
+                        <svg class="meta-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                         </svg>
                         <span>Porce:</span>
-                        <div class="inline-flex items-center gap-1.5">
-                            <button onclick="changeDetailServings(-1)" class="w-9 h-9 rounded-lg bg-cream-100 hover:bg-cream-200 active:bg-cream-300 text-stone-800 font-bold text-lg flex items-center justify-center cursor-pointer" title="Snížit počet porcí">−</button>
-                            <span id="detailServingsCount" class="w-7 text-center font-bold text-stone-900 text-base">4</span>
-                            <button onclick="changeDetailServings(1)" class="w-9 h-9 rounded-lg bg-cream-100 hover:bg-cream-200 active:bg-cream-300 text-stone-800 font-bold text-lg flex items-center justify-center cursor-pointer" title="Zvýšit počet porcí">+</button>
-                        </div>
+                        <button class="stepper-btn" onclick="changeDetailServings(-1)" aria-label="Snížit počet porcí">−</button>
+                        <strong id="detailServingsVal" style="min-width: 24px; text-align: center;">4</strong>
+                        <button class="stepper-btn" onclick="changeDetailServings(1)" aria-label="Zvýšit počet porcí">+</button>
                     </div>
                 </div>
             </div>
 
-            <div class="p-5 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8">
-                <div class="md:col-span-5 bg-cream-50 p-4 sm:p-5 rounded-2xl border border-cream-200 h-fit">
-                    <div class="flex items-center justify-between mb-1">
-                        <h3 class="font-serif text-xl font-bold text-stone-900">Ingredience</h3>
-                        <span id="scaledBadge" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded bg-terracotta-500/10 text-terracotta-700">Přepočítáno</span>
-                    </div>
-                    <p class="text-xs text-stone-500 mb-4">Kliknutím si surovinu odškrtneš</p>
-                    <ul id="detailIngredients" class="space-y-3 text-sm sm:text-base text-stone-700"></ul>
+            <div class="detail-body">
+                <div class="ingredients-box">
+                    <h3 class="section-heading">
+                        Suroviny
+                        <span id="detailScaledTag" class="scaled-tag hidden">Přepočítáno</span>
+                    </h3>
+                    <p class="helper-hint">Kliknutím si surovinu odškrtneš</p>
+                    <ul id="detailIngredientsList" class="ingredient-list"></ul>
                 </div>
 
-                <div class="md:col-span-7 space-y-6">
-                    <div>
-                        <h3 class="font-serif text-xl font-bold text-stone-900 mb-4">Postup přípravy</h3>
-                        <ol id="detailSteps" class="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed"></ol>
-                    </div>
+                <div>
+                    <h3 class="section-heading">Postup přípravy</h3>
+                    <ol id="detailStepsList" class="steps-list"></ol>
 
-                    <div id="detailNoteBox" class="hidden bg-amber-50 border border-amber-200/80 rounded-2xl p-4">
-                        <div class="flex items-center gap-2 text-amber-900 font-semibold text-sm mb-1">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-600" viewBox="0 0 20 20" fill="currentColor">
-                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                            </svg>
-                            <span>Poznámka / Tip</span>
-                        </div>
-                        <p id="detailNoteText" class="text-sm text-amber-900/90 leading-relaxed"></p>
-                    </div>
-
-                    <div id="detailSourceUrlBox" class="hidden pt-1">
-                        <a id="detailSourceUrlLink" href="#" target="_blank" rel="noopener noreferrer"
-                            class="min-h-[46px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 active:scale-[0.98] text-terracotta-700 border border-cream-300 text-sm font-semibold transition-all">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <div id="detailActionsRow" class="detail-footer-actions hidden">
+                        <a id="detailOriginalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline hidden">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                             </svg>
-                            <span>Otevřít původní recept na webu</span>
+                            <span>Otevřít původní recept</span>
                         </a>
+
+                        <button id="detailEditRecipeBtn" class="btn btn-accent hidden" onclick="editCurrentDetailRecipe()">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                            <span>Upravit recept</span>
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODÁL 2: ZABEZPEČENÍ HESLEM PRO SPRÁVU RECEPTŮ + TLAČÍTKO OKA         -->
-    <!-- ===================================================================== -->
-    <div id="passwordModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-900/65 backdrop-blur-sm p-4 flex items-center justify-center" onclick="closeModalOnBackdrop(event, 'passwordModal')">
-        <div id="passwordModalCard" class="bg-white rounded-3xl max-w-sm w-full shadow-2xl border border-cream-200 p-6 sm:p-7 relative" onclick="event.stopPropagation()">
-            <button onclick="closeModal('passwordModal')" aria-label="Zavřít okno hesla" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-cream-100 hover:bg-cream-200 text-stone-600 flex items-center justify-center cursor-pointer">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+    <!-- =================================================================== -->
+    <!-- MODÁL 2: ZADÁNÍ HESLA PRO SPRÁVU RECEPTŮ                            -->
+    <!-- =================================================================== -->
+    <div id="passwordModal" class="modal-backdrop hidden" onclick="closeOnBackdrop(event, 'passwordModal')">
+        <div id="passwordModalCard" class="modal-card modal-card-sm modal-padded" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal('passwordModal')" aria-label="Zavřít okno hesla">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
             </button>
 
-            <div class="w-12 h-12 rounded-2xl bg-terracotta-500/10 text-terracotta-600 flex items-center justify-center mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                </svg>
-            </div>
+            <h3 class="section-heading" style="font-size: 1.45rem; margin-bottom: 6px;">Správa receptů</h3>
+            <p class="helper-hint" style="font-size: 0.9rem; margin-bottom: 18px;">Zadej PIN pro přidávání, úpravu a mazání receptů.</p>
 
-            <h3 class="font-serif text-2xl font-bold text-stone-900 mb-1.5">Odemknout správu</h3>
-            <p class="text-sm text-stone-500 mb-5">Pro přidávání, úpravu nebo mazání receptů zadej číselné heslo.</p>
-
-            <form onsubmit="handlePasswordSubmit(event)" class="space-y-4">
-                <div>
-                    <label class="block text-sm font-medium text-stone-700 mb-1">Odkaz na původní recept (volitelné)</label>
-                    <input type="url" id="fieldUrl" placeholder="https://www.recepty.cz/..." class="w-full min-h-[46px] px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+            <form onsubmit="submitPasswordForm(event)">
+                <div class="form-group">
+                    <label class="form-label" for="pinInput">Číselný PIN</label>
+                    <div class="password-input-wrap">
+                        <input type="password" id="pinInput" class="form-control" inputmode="numeric" autocomplete="off" placeholder="••••••" required>
+                        <button type="button" class="eye-toggle-btn" onclick="togglePinVisibility()" aria-label="Zobrazit nebo skrýt heslo" title="Zobrazit/skrýt heslo">
+                            <svg id="eyeOpenSvg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg id="eyeClosedSvg" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <p id="pinErrorMsg" class="error-text hidden">Nesprávný PIN. Zkus to znovu.</p>
                 </div>
 
-                <div>
-                    <label class="block text-sm font-medium text-stone-700 mb-1">Odkaz na fotku receptu (volitelné)</label>
-                    <input type="url" id="fieldImage" placeholder="https://... (nech prázdné pro barevnou kartu s ikonou)" class="w-full min-h-[46px] px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium text-stone-700 mb-1">Ingredience (každou surovinu na nový řádek) *</label>
-                    <textarea id="fieldIngredients" rows="5" required placeholder="600 g hovězího zadního&#10;2 větší mrkve&#10;1 petržel&#10;250 ml smetany ke šlehání" class="w-full px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500"></textarea>
-                    <p class="text-xs text-stone-400 mt-1">Tip: Když napíšeš číslo na začátek řádku (např. „200 g mouky“), web ho umí automaticky přepočítat podle porcí.</p>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium text-stone-700 mb-1">Postup přípravy (každý krok na nový řádek) *</label>
-                    <textarea id="fieldSteps" rows="5" required placeholder="Zeleninu očistíme a nakrájíme na kostičky.&#10;Maso prošpikujeme slaninou, osolíme a zprudka zatáhneme na sádle." class="w-full px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500"></textarea>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium text-stone-700 mb-1">Poznámka / Maminčin tip (volitelné)</label>
-                    <input type="text" id="fieldNote" placeholder="např. Nejlepší je odleželá do druhého dne s brusinkami." class="w-full min-h-[46px] px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
-                </div>
-
-                <div class="pt-3 flex justify-end gap-3 border-t border-cream-200">
-                    <button type="button" onclick="closeModal('recipeFormModal')" class="min-h-[46px] px-5 py-2.5 rounded-xl border border-cream-200 text-stone-600 hover:bg-cream-100 font-medium text-sm cursor-pointer">Zrušit</button>
-                    <button type="submit" class="min-h-[46px] px-6 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm shadow-sm cursor-pointer">Uložit do seznamu</button>
+                <div class="modal-actions-end">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('passwordModal')">Zrušit</button>
+                    <button type="submit" class="btn btn-accent">Odemknout</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODÁL 4: POTVRZENÍ SMAZÁNÍ RECEPTU                                     -->
-    <!-- ===================================================================== -->
-    <div id="deleteConfirmModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-900/65 backdrop-blur-sm p-4 flex items-center justify-center" onclick="closeModalOnBackdrop(event, 'deleteConfirmModal')">
-        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-cream-200 p-6 sm:p-7" onclick="event.stopPropagation()">
-            <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+    <!-- =================================================================== -->
+    <!-- MODÁL 3: PŘIDÁNÍ NEBO ÚPRAVA RECEPTU                                -->
+    <!-- =================================================================== -->
+    <div id="recipeFormModal" class="modal-backdrop hidden" onclick="closeOnBackdrop(event, 'recipeFormModal')">
+        <div class="modal-card modal-padded" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal('recipeFormModal')" aria-label="Zavřít formulář">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
-            </div>
-            <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">Opravdu smazat tento recept?</h3>
-            <p class="text-sm text-stone-600 mb-6">Chystáš se odstranit recept <strong id="deleteTargetName" class="text-stone-900"></strong>. Po smazání nezapomeň kliknout na „Uložit na GitHub“.</p>
-            <div class="flex justify-end gap-3">
-                <button onclick="closeModal('deleteConfirmModal')" class="min-h-[46px] px-4 py-2.5 rounded-xl border border-cream-200 text-stone-700 hover:bg-cream-100 font-medium text-sm cursor-pointer">Zrušit</button>
-                <button onclick="confirmDeleteRecipe()" class="min-h-[46px] px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm shadow-sm cursor-pointer">Ano, smazat recept</button>
+            </button>
+
+            <h3 id="recipeFormTitle" class="section-heading" style="font-size: 1.5rem; margin-bottom: 18px; padding-right: 44px;">Přidat nový recept</h3>
+
+            <form id="recipeForm" onsubmit="submitRecipeForm(event)">
+                <input type="hidden" id="editRecipeId">
+
+                <div class="form-group">
+                    <label class="form-label" for="fieldTitle">Název receptu *</label>
+                    <input type="text" id="fieldTitle" class="form-control" required placeholder="např. Svíčková na smetaně">
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label class="form-label" for="fieldCategory">Kategorie</label>
+                        <select id="fieldCategory" class="form-control">
+                            <option value="Hlavní jídla">Hlavní jídla</option>
+                            <option value="Polévky">Polévky</option>
+                            <option value="Dezerty">Dezerty</option>
+                            <option value="Nápoje">Nápoje</option>
+                            <option value="Ostatní">Ostatní</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="fieldPrepTime">Doba přípravy</label>
+                        <input type="text" id="fieldPrepTime" class="form-control" placeholder="např. 30 min" value="30 min">
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label class="form-label" for="fieldServings">Počet porcí</label>
+                        <input type="number" id="fieldServings" class="form-control" min="1" max="100" value="4">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="fieldUrl">Odkaz na původní recept URL (volitelné)</label>
+                        <input type="url" id="fieldUrl" class="form-control" placeholder="https://...">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="fieldIngredients">Suroviny (každá surovina na nový řádek) *</label>
+                    <textarea id="fieldIngredients" class="form-control" rows="5" required placeholder="500 g kuřecího masa&#10;1 ks cibule&#10;200 ml smetany"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="fieldSteps">Postup přípravy (každý krok na nový řádek) *</label>
+                    <textarea id="fieldSteps" class="form-control" rows="5" required placeholder="Cibuli nakrájíme nadrobno a orestujeme.&#10;Přidáme maso a necháme zatáhnout."></textarea>
+                </div>
+
+                <div class="modal-actions-end">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('recipeFormModal')">Zrušit</button>
+                    <button type="submit" class="btn btn-accent">Uložit recept</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODÁL 4: POTVRZENÍ SMAZÁNÍ RECEPTU                                  -->
+    <!-- =================================================================== -->
+    <div id="deleteModal" class="modal-backdrop hidden" onclick="closeOnBackdrop(event, 'deleteModal')">
+        <div class="modal-card modal-card-sm modal-padded" onclick="event.stopPropagation()">
+            <h3 class="section-heading" style="font-size: 1.35rem; margin-bottom: 8px;">Smazat recept?</h3>
+            <p style="margin: 0 0 20px; color: var(--text-muted); font-size: 0.92rem;">
+                Opravdu chceš odstranit recept <strong id="deleteRecipeName" style="color: var(--text);"></strong>?
+            </p>
+            <div class="modal-actions-end">
+                <button type="button" class="btn btn-outline" onclick="closeModal('deleteModal')">Zrušit</button>
+                <button type="button" class="btn btn-danger-soft" onclick="confirmDeleteRecipe()">Ano, smazat</button>
             </div>
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODÁL 5: NASTAVENÍ GITHUB TOKENU A NÁPOVĚDA                           -->
-    <!-- ===================================================================== -->
-    <div id="githubSettingsModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-900/65 backdrop-blur-sm p-0 sm:p-6 flex items-end sm:items-center justify-center" onclick="closeModalOnBackdrop(event, 'githubSettingsModal')">
-        <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-2xl w-full max-h-[94vh] sm:max-h-[90vh] overflow-y-auto shadow-2xl border border-cream-200 p-5 sm:p-8 relative" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between pb-4 border-b border-cream-200 mb-5">
-                <div>
-                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Připojení ke GitHubu (ukládání 1 kliknutím)</h2>
-                    <p class="text-xs sm:text-sm text-stone-500 mt-1">Nastav jednou a ukládej recepty přímo z mobilu i počítače</p>
-                </div>
-                <button onclick="closeModal('githubSettingsModal')" aria-label="Zavřít nastavení" class="w-11 h-11 rounded-full bg-cream-100 hover:bg-cream-200 text-stone-600 flex items-center justify-center cursor-pointer flex-shrink-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
+    <!-- =================================================================== -->
+    <!-- MODÁL 5: GITHUB NASTAVENÍ                                           -->
+    <!-- =================================================================== -->
+    <div id="githubSettingsModal" class="modal-backdrop hidden" onclick="closeOnBackdrop(event, 'githubSettingsModal')">
+        <div class="modal-card modal-padded" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal('githubSettingsModal')" aria-label="Zavřít nastavení GitHubu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
 
-            <div class="bg-cream-100/80 border border-cream-200 rounded-2xl p-4 sm:p-5 mb-6 text-xs sm:text-sm text-stone-700">
-                <h3 class="font-bold text-stone-900 mb-2 flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-full bg-terracotta-500 text-white text-xs flex items-center justify-center flex-shrink-0">?</span>
-                    Jak vytvořit GitHub Token během 30 sekund:
-                </h3>
-                <ol class="list-decimal list-inside space-y-1.5 text-stone-700 leading-relaxed">
-                    <li>Otevři na GitHubu <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="text-terracotta-600 font-semibold underline hover:text-terracotta-700">stránku pro nový Fine-grained token</a>.</li>
-                    <li>Do <strong>Token name</strong> napiš třeba <code class="bg-white px-1.5 py-0.5 rounded border border-cream-200 text-xs">Maminčiny recepty</code> a u <em>Expiration</em> vyber např. <strong>1 year</strong> (nebo No expiration).</li>
-                    <li>V sekci <strong>Repository access</strong> vyber <em>Only select repositories</em> a zvol <strong>Maminciny-Recepty</strong>.</li>
-                    <li>Rozklikni <strong>Permissions &rarr; Repository permissions</strong>, najdi řádek <strong>Contents</strong> a změň ho na <strong>Read and write</strong>.</li>
-                    <li>Klikni dole na <strong>Generate token</strong>, zkopíruj kód začínající <code class="bg-white px-1.5 py-0.5 rounded border border-cream-200 text-xs">github_pat_...</code> a vlož ho níže.</li>
+            <h3 class="section-heading" style="font-size: 1.45rem; margin-bottom: 14px; padding-right: 44px;">GitHub nastavení (ukládání 1 kliknutím)</h3>
+
+            <div class="info-box">
+                <strong>Stručný návod na vytvoření GitHub tokenu:</strong>
+                <ol>
+                    <li>Na GitHubu otevři <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Fine-grained personal access tokens</a> (nebo Classic tokens s oprávněním <code>repo</code>).</li>
+                    <li>Vyber repozitář <strong>Maminciny-Recepty</strong> a v sekci <em>Repository permissions</em> nastav <strong>Contents</strong> na <strong>Read and write</strong>.</li>
+                    <li>Vygeneruj token, zkopíruj ho a vlož níže. Uloží se pouze do tohoto prohlížeče (<code>localStorage</code>).</li>
                 </ol>
-                <p class="text-xs text-stone-500 mt-3">Bezpečnost: Token se uloží <strong>pouze do paměti tohoto prohlížeče (localStorage)</strong> a nikam jinam se neposílá.</p>
             </div>
 
-            <form onsubmit="saveGithubConfig(event)" class="space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-medium text-stone-700 mb-1">Vlastník repozitáře (GitHub jméno)</label>
-                        <input type="text" id="ghOwner" required value="MamincinyRecepty" class="w-full min-h-[46px] px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+            <form onsubmit="saveGithubSettings(event)">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label class="form-label" for="ghOwner">Vlastník repozitáře</label>
+                        <input type="text" id="ghOwner" class="form-control" value="MamincinyRecepty" required>
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-stone-700 mb-1">Název repozitáře</label>
-                        <input type="text" id="ghRepo" required value="Maminciny-Recepty" class="w-full min-h-[46px] px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                    <div class="form-group">
+                        <label class="form-label" for="ghRepo">Název repozitáře</label>
+                        <input type="text" id="ghRepo" class="form-control" value="Maminciny-Recepty" required>
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-sm font-medium text-stone-700 mb-1">GitHub Personal Access Token *</label>
-                    <input type="password" id="ghToken" required placeholder="github_pat_..." class="w-full min-h-[46px] px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl font-mono text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label class="form-label" for="ghPath">Cesta k souboru</label>
+                        <input type="text" id="ghPath" class="form-control" value="index.html" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="ghBranch">Větev (Branch)</label>
+                        <input type="text" id="ghBranch" class="form-control" value="main" required>
+                    </div>
                 </div>
 
-                <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-cream-200">
-                    <button type="button" onclick="clearGithubConfig()" class="min-h-[44px] text-xs text-stone-500 hover:text-red-600 underline cursor-pointer">Smazat uložený token z prohlížeče</button>
-                    <div class="flex gap-3 w-full sm:w-auto justify-end">
-                        <button type="button" onclick="closeModal('githubSettingsModal')" class="min-h-[46px] px-4 py-2.5 rounded-xl border border-cream-200 text-stone-600 hover:bg-cream-100 font-medium text-sm cursor-pointer">Zavřít</button>
-                        <button type="submit" class="min-h-[46px] px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm cursor-pointer">Uložit nastavení</button>
+                <div class="form-group">
+                    <label class="form-label" for="ghToken">GitHub Personal Access Token *</label>
+                    <input type="password" id="ghToken" class="form-control" placeholder="github_pat_... nebo ghp_..." required>
+                </div>
+
+                <div class="modal-actions-end" style="justify-content: space-between;">
+                    <button type="button" class="btn btn-outline" onclick="clearGithubSettings()">Vymazat token</button>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="button" class="btn btn-outline" onclick="closeModal('githubSettingsModal')">Zavřít</button>
+                        <button type="submit" class="btn btn-green">Uložit nastavení</button>
                     </div>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- TOAST NOTIFIKACE (MÍSTO ALERTU)                                       -->
-    <!-- ===================================================================== -->
-    <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-stone-900 text-white px-5 py-3.5 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-3 sm:max-w-md">
-        <span id="toastDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 flex-shrink-0"></span>
-        <span id="toastMessage">Zpráva</span>
+    <!-- =================================================================== -->
+    <!-- TOAST NOTIFIKACE                                                    -->
+    <!-- =================================================================== -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <span id="toastDot" class="toast-dot"></span>
+        <span id="toastText">Zpráva</span>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- HLAVNÍ LOGIKA APLIKACE A DATABÁZE RECEPTŮ                             -->
-    <!-- ===================================================================== -->
+    <!-- =================================================================== -->
+    <!-- JAVASCRIPT LOGIKA APLIKACE                                          -->
+    <!-- =================================================================== -->
     <script>
-        // ===================================================================
-        // 1. NAČTENÍ DATABÁZE RECEPTŮ Z EMBEDDED JSON TAGU #recipes-data
-        // ===================================================================
-        function loadInitialRecipes() {
+        const CATEGORIES = ["Vše", "Hlavní jídla", "Polévky", "Dezerty", "Nápoje", "Ostatní"];
+        const ADMIN_PIN = "250476";
+        const SESSION_UNLOCK_KEY = "maminciny_recepty_unlocked";
+        const STORAGE_GH_KEY = "maminciny_recepty_github";
+
+        let recipes = [];
+        let activeCategory = "Vše";
+        let searchQuery = "";
+        let isAdminUnlocked = false;
+        let hasUnsavedChanges = false;
+        let currentDetailRecipe = null;
+        let currentDetailServings = 4;
+        let pendingDeleteId = null;
+
+        // Načtení receptů z #recipes-data
+        function loadRecipesFromDom() {
             try {
-                const dataEl = document.getElementById("recipes-data");
-                if (!dataEl) return [];
-                const parsed = JSON.parse(dataEl.textContent || "[]");
-                return Array.isArray(parsed) ? parsed : [];
-            } catch (e) {
-                console.error("Chyba při čtení JSON receptů:", e);
+                const scriptEl = document.getElementById("recipes-data");
+                if (!scriptEl) return [];
+                const data = JSON.parse(scriptEl.textContent || "[]");
+                return Array.isArray(data) ? data : [];
+            } catch (err) {
+                console.error("Chyba při čtení receptů:", err);
                 return [];
             }
         }
 
-        // ===================================================================
-        // 2. STAV APLIKACE, KATEGORIE A BEZPEČNOSTNÍ KONSTANTY
-        // ===================================================================
-        const CATEGORIES = ["Vše", "Hlavní jídla", "Polévky", "Dezerty a pečení", "Saláty", "Snídaně", "Nápoje", "Ostatní"];
-        const STORAGE_KEY_GH = "maminciny_recepty_gh_config";
-        const SESSION_KEY_UNLOCKED = "maminciny_recepty_admin_unlocked";
-        const ADMIN_PIN = "250476";
-
-        // Pracovní kopie receptů v paměti
-        let recipes = loadInitialRecipes();
-        let activeCategory = "Vše";
-        let searchQuery = "";
-        let isAdminMode = false;
-        let hasUnsavedChanges = false;
-        let recipeToDeleteId = null;
-
-        // Stav pro detail receptu (přepočet porcí)
-        let currentDetailRecipe = null;
-        let currentDetailServings = 4;
-
-        // ===================================================================
-        // 3. INICIALIZACE PO NAČTENÍ STRÁNKY
-        // ===================================================================
+        // Inicializace
         document.addEventListener("DOMContentLoaded", () => {
-            renderCategories();
-            renderRecipes();
-            loadGithubConfigToForm();
+            recipes = loadRecipesFromDom();
+            renderCategoryBar();
+            renderRecipesGrid();
+            populateGithubForm();
 
-            if (sessionStorage.getItem(SESSION_KEY_UNLOCKED) === "true") {
-                setAdminMode(true);
+            if (sessionStorage.getItem(SESSION_UNLOCK_KEY) === "true") {
+                setAdminUnlocked(true);
             }
         });
 
@@ -667,24 +1581,22 @@
             }
         });
 
-        // ===================================================================
-        // 4. ZABEZPEČENÍ HESLEM (250476) + PŘEPÍNAČ VIDITELNOSTI HESLA (OKO)
-        // ===================================================================
-        function handleAdminButtonClick() {
-            if (isAdminMode) {
-                setAdminMode(false);
-                sessionStorage.removeItem(SESSION_KEY_UNLOCKED);
-                showToast("Správa receptů byla uzamčena.");
+        // =================================================================
+        // ZABEZPEČENÍ SPRÁVY HESLEM (250476)
+        // =================================================================
+        function handleAdminToggleClick() {
+            if (isAdminUnlocked) {
+                lockAdminMode();
             } else {
                 openPasswordModal();
             }
         }
 
         function openPasswordModal() {
-            const input = document.getElementById("adminPasswordInput");
-            const errorMsg = document.getElementById("passwordErrorMsg");
-            const eyeOpen = document.getElementById("eyeOpenIcon");
-            const eyeClosed = document.getElementById("eyeClosedIcon");
+            const input = document.getElementById("pinInput");
+            const errorMsg = document.getElementById("pinErrorMsg");
+            const eyeOpen = document.getElementById("eyeOpenSvg");
+            const eyeClosed = document.getElementById("eyeClosedSvg");
 
             input.value = "";
             input.type = "password";
@@ -693,13 +1605,13 @@
             errorMsg.classList.add("hidden");
 
             openModal("passwordModal");
-            setTimeout(() => input.focus(), 100);
+            setTimeout(() => input.focus(), 60);
         }
 
-        function togglePasswordVisibility() {
-            const input = document.getElementById("adminPasswordInput");
-            const eyeOpen = document.getElementById("eyeOpenIcon");
-            const eyeClosed = document.getElementById("eyeClosedIcon");
+        function togglePinVisibility() {
+            const input = document.getElementById("pinInput");
+            const eyeOpen = document.getElementById("eyeOpenSvg");
+            const eyeClosed = document.getElementById("eyeClosedSvg");
 
             if (input.type === "password") {
                 input.type = "text";
@@ -713,59 +1625,61 @@
             input.focus();
         }
 
-        function handlePasswordSubmit(event) {
+        function submitPasswordForm(event) {
             event.preventDefault();
-            const input = document.getElementById("adminPasswordInput");
-            const errorMsg = document.getElementById("passwordErrorMsg");
+            const input = document.getElementById("pinInput");
+            const errorMsg = document.getElementById("pinErrorMsg");
             const card = document.getElementById("passwordModalCard");
-            const entered = String(input.value || "").trim();
 
-            if (entered === ADMIN_PIN) {
-                sessionStorage.setItem(SESSION_KEY_UNLOCKED, "true");
+            if (input.value.trim() === ADMIN_PIN) {
+                sessionStorage.setItem(SESSION_UNLOCK_KEY, "true");
                 closeModal("passwordModal");
-                setAdminMode(true);
-                showToast("Režim správy odemčen! Nyní můžeš přidávat a mazat recepty.");
+                setAdminUnlocked(true);
+                showToast("Správa receptů odemčena.");
             } else {
                 errorMsg.classList.remove("hidden");
-                input.focus();
-                card.classList.remove("animate-shake");
+                card.classList.remove("shake");
                 void card.offsetWidth;
-                card.classList.add("animate-shake");
+                card.classList.add("shake");
+                input.focus();
             }
         }
 
-        function setAdminMode(enabled) {
-            isAdminMode = enabled;
-            const toolbar = document.getElementById("adminToolbar");
-            const btn = document.getElementById("toggleAdminBtn");
-            const btnText = document.getElementById("toggleAdminText");
-            const lockIcon = document.getElementById("adminLockIcon");
-            const hintText = document.getElementById("adminHintText");
+        function lockAdminMode() {
+            sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+            setAdminUnlocked(false);
+            showToast("Správa receptů uzamčena.");
+        }
 
-            if (isAdminMode) {
+        function setAdminUnlocked(unlocked) {
+            isAdminUnlocked = unlocked;
+            const toolbar = document.getElementById("adminToolbar");
+            const toggleBtn = document.getElementById("adminToggleBtn");
+            const toggleLabel = document.getElementById("adminToggleLabel");
+            const lockSvg = document.getElementById("adminLockSvg");
+            const statusNote = document.getElementById("adminStatusNote");
+
+            if (unlocked) {
                 toolbar.classList.remove("hidden");
-                hintText.classList.remove("hidden");
-                btn.classList.remove("bg-cream-100/80", "text-stone-700", "border-cream-300");
-                btn.classList.add("bg-stone-900", "text-white", "border-stone-900");
-                btnText.textContent = "Zamknout správu";
-                lockIcon.classList.remove("text-terracotta-600");
-                lockIcon.classList.add("text-emerald-400");
-                lockIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />`;
+                statusNote.classList.remove("hidden");
+                toggleBtn.classList.remove("btn-outline");
+                toggleBtn.classList.add("btn-dark");
+                toggleLabel.textContent = "Správa odemčena";
+                lockSvg.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>';
             } else {
                 toolbar.classList.add("hidden");
-                hintText.classList.add("hidden");
-                btn.classList.add("bg-cream-100/80", "text-stone-700", "border-cream-300");
-                btn.classList.remove("bg-stone-900", "text-white", "border-stone-900");
-                btnText.textContent = "Správa receptů";
-                lockIcon.classList.add("text-terracotta-600");
-                lockIcon.classList.remove("text-emerald-400");
-                lockIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />`;
+                statusNote.classList.add("hidden");
+                toggleBtn.classList.add("btn-outline");
+                toggleBtn.classList.remove("btn-dark");
+                toggleLabel.textContent = "Správa receptů";
+                lockSvg.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>';
             }
 
-            renderRecipes();
+            renderRecipesGrid();
+            updateDetailAdminButton();
         }
 
-        function markUnsavedChanges(unsaved) {
+        function setUnsavedState(unsaved) {
             hasUnsavedChanges = unsaved;
             const badge = document.getElementById("unsavedBadge");
             if (unsaved) {
@@ -775,127 +1689,83 @@
             }
         }
 
-        // ===================================================================
-        // 5. VYKRESLENÍ KATEGORIÍ A KARET RECEPTŮ
-        // ===================================================================
-        function getCategoryVisuals(category) {
-            const map = {
-                "Hlavní jídla": { bg: "from-amber-100 to-orange-100", emoji: "🍲" },
-                "Polévky": { bg: "from-yellow-100 to-amber-100", emoji: "🥣" },
-                "Dezerty a pečení": { bg: "from-rose-100 to-pink-100", emoji: "🍰" },
-                "Saláty": { bg: "from-emerald-100 to-teal-100", emoji: "🥗" },
-                "Snídaně": { bg: "from-lime-100 to-emerald-100", emoji: "🥞" },
-                "Nápoje": { bg: "from-sky-100 to-indigo-100", emoji: "🍹" },
-                "Ostatní": { bg: "from-cream-100 to-cream-200", emoji: "🍽️" }
+        // =================================================================
+        // VYKRESLENÍ KATEGORIÍ A KARET RECEPTŮ
+        // =================================================================
+        function getCategoryEmoji(category) {
+            const icons = {
+                "Hlavní jídla": "🍲",
+                "Polévky": "🥣",
+                "Dezerty": "🍰",
+                "Nápoje": "🍹",
+                "Ostatní": "🍽️"
             };
-            return map[category] || { bg: "from-cream-100 to-cream-200", emoji: "🍽️" };
+            return icons[category] || "🍽️";
         }
 
-        function renderCategories() {
-            const container = document.getElementById("categoryContainer");
-            container.innerHTML = CATEGORIES.map(cat => {
+        function renderCategoryBar() {
+            const bar = document.getElementById("categoryBar");
+            bar.innerHTML = CATEGORIES.map(cat => {
                 const isActive = cat === activeCategory;
-                const classes = isActive
-                    ? "bg-stone-900 text-white shadow-sm"
-                    : "bg-white text-stone-600 hover:bg-cream-200/70 border border-cream-200";
-                return `
-                    <button onclick="selectCategory('${cat}')" 
-                        class="min-h-[40px] px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-150 cursor-pointer flex-shrink-0 ${classes}">
-                        ${cat}
-                    </button>
-                `;
+                return `<button type="button" class="category-pill ${isActive ? "active" : ""}" onclick="selectCategory('${cat}')">${escapeHtml(cat)}</button>`;
             }).join("");
         }
 
-        function selectCategory(category) {
-            activeCategory = category;
-            renderCategories();
-            renderRecipes();
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderCategoryBar();
+            renderRecipesGrid();
         }
 
-        function filterRecipes() {
+        function handleSearchInput() {
             const input = document.getElementById("searchInput");
             searchQuery = input.value.trim().toLowerCase();
-            
             const clearBtn = document.getElementById("clearSearchBtn");
             if (searchQuery.length > 0) {
                 clearBtn.classList.remove("hidden");
             } else {
                 clearBtn.classList.add("hidden");
             }
-            renderRecipes();
+            renderRecipesGrid();
         }
 
         function clearSearch() {
             document.getElementById("searchInput").value = "";
-            filterRecipes();
+            handleSearchInput();
         }
 
         function resetFilters() {
             activeCategory = "Vše";
             clearSearch();
-            renderCategories();
-            renderRecipes();
+            renderCategoryBar();
+            renderRecipesGrid();
         }
 
-        function handleEmptyStatePrimaryAction() {
-            if (isAdminMode) {
-                openRecipeFormModal();
-            } else {
-                openPasswordModal();
-            }
-        }
-
-        function renderRecipes() {
+        function renderRecipesGrid() {
             const grid = document.getElementById("recipesGrid");
             const emptyState = document.getElementById("emptyState");
-            const countLabel = document.getElementById("recipeCount");
+            const countLabel = document.getElementById("recipeCountLabel");
 
             const filtered = recipes.filter(r => {
-                const matchesCategory = activeCategory === "Vše" || r.category === activeCategory;
-                if (!searchQuery) return matchesCategory;
-
-                const inTitle = r.title.toLowerCase().includes(searchQuery);
-                const inIngredients = r.ingredients.some(i => i.toLowerCase().includes(searchQuery));
-                return matchesCategory && (inTitle || inIngredients);
+                const catMatch = activeCategory === "Vše" || r.category === activeCategory;
+                if (!catMatch) return false;
+                if (!searchQuery) return true;
+                const titleMatch = (r.title || "").toLowerCase().includes(searchQuery);
+                const ingMatch = (r.ingredients || []).some(item => item.toLowerCase().includes(searchQuery));
+                return titleMatch || ingMatch;
             });
 
-            const count = filtered.length;
-            countLabel.textContent = count === 1
+            const total = filtered.length;
+            countLabel.textContent = total === 1
                 ? "Zobrazen 1 recept"
-                : (count >= 2 && count <= 4)
-                    ? `Zobrazeny ${count} recepty`
-                    : `Zobrazeno ${count} receptů`;
+                : (total >= 2 && total <= 4)
+                    ? `Zobrazeny ${total} recepty`
+                    : `Zobrazeno ${total} receptů`;
 
-            if (filtered.length === 0) {
+            if (total === 0) {
                 grid.innerHTML = "";
                 grid.classList.add("hidden");
                 emptyState.classList.remove("hidden");
-
-                const emptyTitle = document.getElementById("emptyStateTitle");
-                const emptyDesc = document.getElementById("emptyStateDesc");
-                const emptyPrimaryBtn = document.getElementById("emptyStatePrimaryBtn");
-                const emptyPrimaryBtnText = document.getElementById("emptyStatePrimaryBtnText");
-                const emptyResetBtn = document.getElementById("emptyStateResetBtn");
-
-                if (recipes.length === 0) {
-                    emptyTitle.textContent = "Zatím tu nejsou žádné recepty";
-                    emptyPrimaryBtn.classList.remove("hidden");
-                    emptyResetBtn.classList.add("hidden");
-
-                    if (isAdminMode) {
-                        emptyDesc.textContent = "Režim správy je odemčený. Přidej svůj první recept do kuchařky.";
-                        emptyPrimaryBtnText.textContent = "+ Přidat první recept";
-                    } else {
-                        emptyDesc.textContent = "Odemkni správu receptů pomocí hesla a přidej svůj první recept.";
-                        emptyPrimaryBtnText.textContent = "Odemknout a přidat recept";
-                    }
-                } else {
-                    emptyTitle.textContent = "Žádný recept nebyl nalezen";
-                    emptyDesc.textContent = "Zkus upravit hledaný výraz nebo zobrazit všechny kategorie.";
-                    emptyPrimaryBtn.classList.add("hidden");
-                    emptyResetBtn.classList.remove("hidden");
-                }
                 return;
             }
 
@@ -903,145 +1773,107 @@
             grid.classList.remove("hidden");
 
             grid.innerHTML = filtered.map(r => {
-                const previewIngredients = r.ingredients.slice(0, 4).join(", ") + (r.ingredients.length > 4 ? "..." : "");
-                const visuals = getCategoryVisuals(r.category);
-
-                const cardTopMedia = r.imageUrl && r.imageUrl.trim() !== ""
-                    ? `<div class="h-44 w-full bg-cream-100 overflow-hidden relative">
-                           <img src="${escapeHtml(r.imageUrl)}" alt="${escapeHtml(r.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.parentElement.style.display='none'">
-                       </div>`
-                    : `<div class="h-24 w-full bg-gradient-to-r ${visuals.bg} flex items-center justify-between px-6 border-b border-cream-200/60">
-                           <span class="text-3xl select-none" aria-hidden="true">${visuals.emoji}</span>
-                           <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-white/90 text-terracotta-700 shadow-xs">
-                               ${escapeHtml(r.category)}
-                           </span>
-                       </div>`;
-
-                const badgeInsideBody = r.imageUrl && r.imageUrl.trim() !== ""
-                    ? `<div class="flex items-center justify-between gap-2 mb-2.5">
-                           <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-cream-100 text-terracotta-700 border border-cream-200">
-                               ${escapeHtml(r.category)}
-                           </span>
-                           ${r.note ? `<span title="Obsahuje tip" class="text-amber-500 text-sm">★ Tip</span>` : ""}
-                       </div>`
-                    : (r.note ? `<div class="mb-1.5 text-xs font-medium text-amber-600">★ Obsahuje tip</div>` : "");
-                
-                const adminActionsHtml = isAdminMode ? `
-                    <div class="px-4 sm:px-5 py-3 bg-cream-100/95 border-t border-cream-200 grid grid-cols-2 gap-2.5" onclick="event.stopPropagation()">
-                        <button onclick="openRecipeFormModal(${r.id})" class="min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-100 active:scale-[0.98] text-stone-800 border border-cream-300 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-terracotta-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                            </svg>
-                            Upravit
-                        </button>
-                        <button onclick="openDeleteConfirmModal(${r.id})" class="min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 active:scale-[0.98] text-red-700 border border-red-200 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                            </svg>
-                            Smazat
-                        </button>
+                const previewIngredients = (r.ingredients || []).slice(0, 4).join(", ") + ((r.ingredients || []).length > 4 ? "..." : "");
+                const adminBar = isAdminUnlocked ? `
+                    <div class="card-admin-bar" onclick="event.stopPropagation()">
+                        <button type="button" class="btn btn-outline" onclick="openRecipeFormModal(${r.id})">Upravit</button>
+                        <button type="button" class="btn btn-danger-soft" onclick="openDeleteModal(${r.id})">Smazat</button>
                     </div>
                 ` : "";
 
                 return `
-                    <article onclick="openRecipeDetail(${r.id})" 
-                        class="group bg-white rounded-3xl overflow-hidden border border-cream-200 shadow-sm hover:shadow-xl sm:hover:-translate-y-1 active:scale-[0.99] transition-all duration-200 cursor-pointer flex flex-col justify-between">
-                        ${cardTopMedia}
-                        <div class="p-5 sm:p-6 flex-grow flex flex-col justify-between">
+                    <article class="recipe-card" onclick="openDetailModal(${r.id})">
+                        <div class="card-banner">
+                            <span class="card-emoji" aria-hidden="true">${getCategoryEmoji(r.category)}</span>
+                            <span class="badge-category">${escapeHtml(r.category)}</span>
+                        </div>
+                        <div class="card-body">
                             <div>
-                                ${badgeInsideBody}
-                                
-                                <h3 class="font-serif text-lg sm:text-xl font-bold text-stone-900 group-hover:text-terracotta-600 transition-colors line-clamp-2 mb-2.5">
-                                    ${escapeHtml(r.title)}
-                                </h3>
-                                
-                                <p class="text-xs sm:text-sm text-stone-500 line-clamp-3 leading-relaxed mb-4">
-                                    <strong class="text-stone-600 font-medium">Suroviny:</strong> ${escapeHtml(previewIngredients)}
-                                </p>
+                                <h2 class="card-title">${escapeHtml(r.title)}</h2>
+                                <p class="card-ingredients"><strong>Suroviny:</strong> ${escapeHtml(previewIngredients)}</p>
                             </div>
-                            
-                            <div class="pt-3.5 border-t border-cream-100 flex items-center justify-between text-xs font-medium text-stone-600">
-                                <span class="flex items-center gap-1.5">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-terracotta-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            <div class="card-meta">
+                                <span class="meta-item">
+                                    <svg class="meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
                                     </svg>
-                                    ${escapeHtml(r.prepTime)}
+                                    ${escapeHtml(r.prepTime || "30 min")}
                                 </span>
-                                <span class="flex items-center gap-1.5">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-terracotta-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <span class="meta-item">
+                                    <svg class="meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                                     </svg>
-                                    ${r.servings} porce
+                                    ${Number(r.servings) || 4} porce
                                 </span>
                             </div>
                         </div>
-                        ${adminActionsHtml}
+                        ${adminBar}
                     </article>
                 `;
             }).join("");
         }
 
-        // ===================================================================
-        // 6. DETAIL RECEPTU A PŘEPOČET PORCÍ
-        // ===================================================================
-        function openRecipeDetail(id) {
+        // =================================================================
+        // DETAIL RECEPTU + PŘEPOČET PORCÍ (VČETNĚ ZLOMKŮ A DESETINNÝCH ČÍSEL)
+        // =================================================================
+        function openDetailModal(id) {
             const recipe = recipes.find(r => r.id === id);
             if (!recipe) return;
 
             currentDetailRecipe = recipe;
             currentDetailServings = Number(recipe.servings) || 4;
 
-            const imgWrapper = document.getElementById("detailImageWrapper");
-            const imgEl = document.getElementById("detailImage");
-            if (recipe.imageUrl && recipe.imageUrl.trim() !== "") {
-                imgEl.src = recipe.imageUrl;
-                imgEl.alt = recipe.title;
-                imgWrapper.classList.remove("hidden");
-            } else {
-                imgWrapper.classList.add("hidden");
-            }
-
             document.getElementById("detailCategory").textContent = recipe.category;
             document.getElementById("detailTitle").textContent = recipe.title;
-            document.getElementById("detailTime").textContent = recipe.prepTime;
+            document.getElementById("detailTime").textContent = recipe.prepTime || "30 min";
 
-            const diffBadge = document.getElementById("detailDifficultyBadge");
-            if (recipe.difficulty && recipe.difficulty.trim() !== "") {
-                diffBadge.textContent = recipe.difficulty;
-                diffBadge.classList.remove("hidden");
-            } else {
-                diffBadge.classList.add("hidden");
-            }
-
-            const noteBox = document.getElementById("detailNoteBox");
-            if (recipe.note && recipe.note.trim() !== "") {
-                document.getElementById("detailNoteText").textContent = recipe.note;
-                noteBox.classList.remove("hidden");
-            } else {
-                noteBox.classList.add("hidden");
-            }
-
-            const sourceUrlBox = document.getElementById("detailSourceUrlBox");
-            const sourceUrlLink = document.getElementById("detailSourceUrlLink");
-            if (recipe.url && recipe.url.trim() !== "") {
-                sourceUrlLink.href = recipe.url.trim();
-                sourceUrlBox.classList.remove("hidden");
-            } else {
-                sourceUrlBox.classList.add("hidden");
-            }
-
-            const stepsList = document.getElementById("detailSteps");
-            stepsList.innerHTML = recipe.steps.map((step, idx) => `
-                <li class="flex gap-3.5">
-                    <span class="flex-shrink-0 w-7 h-7 rounded-full bg-terracotta-500 text-white text-sm font-bold flex items-center justify-center mt-0.5 shadow-sm">
-                        ${idx + 1}
-                    </span>
-                    <p class="text-stone-700">${escapeHtml(step)}</p>
+            const stepsList = document.getElementById("detailStepsList");
+            stepsList.innerHTML = (recipe.steps || []).map((step, i) => `
+                <li class="step-item">
+                    <span class="step-num">${i + 1}</span>
+                    <span>${escapeHtml(step)}</span>
                 </li>
             `).join("");
 
+            const linkEl = document.getElementById("detailOriginalLink");
+            if (recipe.url && recipe.url.trim() !== "") {
+                linkEl.href = recipe.url.trim();
+                linkEl.classList.remove("hidden");
+            } else {
+                linkEl.classList.add("hidden");
+            }
+
+            updateDetailAdminButton();
             renderDetailIngredients();
-            openModal("recipeDetailModal");
+            openModal("detailModal");
+        }
+
+        function updateDetailAdminButton() {
+            const actionsRow = document.getElementById("detailActionsRow");
+            const editBtn = document.getElementById("detailEditRecipeBtn");
+            const linkEl = document.getElementById("detailOriginalLink");
+
+            if (isAdminUnlocked && currentDetailRecipe) {
+                editBtn.classList.remove("hidden");
+            } else {
+                editBtn.classList.add("hidden");
+            }
+
+            const hasLink = !linkEl.classList.contains("hidden");
+            const hasEdit = !editBtn.classList.contains("hidden");
+            if (hasLink || hasEdit) {
+                actionsRow.classList.remove("hidden");
+            } else {
+                actionsRow.classList.add("hidden");
+            }
+        }
+
+        function editCurrentDetailRecipe() {
+            if (!currentDetailRecipe) return;
+            const idToEdit = currentDetailRecipe.id;
+            closeModal("detailModal");
+            openRecipeFormModal(idToEdit);
         }
 
         function changeDetailServings(delta) {
@@ -1056,49 +1888,80 @@
             const baseServings = Number(currentDetailRecipe.servings) || 4;
             const ratio = currentDetailServings / baseServings;
 
-            document.getElementById("detailServingsCount").textContent = currentDetailServings;
-            const scaledBadge = document.getElementById("scaledBadge");
+            document.getElementById("detailServingsVal").textContent = currentDetailServings;
+            const scaledTag = document.getElementById("detailScaledTag");
             if (currentDetailServings !== baseServings) {
-                scaledBadge.classList.remove("hidden");
+                scaledTag.classList.remove("hidden");
             } else {
-                scaledBadge.classList.add("hidden");
+                scaledTag.classList.add("hidden");
             }
 
-            const list = document.getElementById("detailIngredients");
-            list.innerHTML = currentDetailRecipe.ingredients.map(rawLine => {
-                const scaledLine = scaleIngredientLine(rawLine, ratio);
+            const list = document.getElementById("detailIngredientsList");
+            list.innerHTML = (currentDetailRecipe.ingredients || []).map(line => {
+                const scaledText = scaleIngredientAmount(line, ratio);
                 return `
                     <li>
-                        <label class="min-h-[36px] flex items-start gap-3 py-0.5 cursor-pointer select-none group">
-                            <input type="checkbox" class="ingredient-checkbox mt-1 h-5 w-5 rounded border-stone-300 text-terracotta-500 focus:ring-terracotta-500 cursor-pointer flex-shrink-0">
-                            <span class="transition-colors group-hover:text-stone-900">${escapeHtml(scaledLine)}</span>
+                        <label class="ingredient-label">
+                            <input type="checkbox">
+                            <span>${escapeHtml(scaledText)}</span>
                         </label>
                     </li>
                 `;
             }).join("");
         }
 
-        function scaleIngredientLine(line, ratio) {
+        function scaleIngredientAmount(line, ratio) {
             if (ratio === 1) return line;
-            const match = line.match(/^(\d+(?:[.,]\d+)?)\s*(.*)$/);
+            // Podporuje zlomky (např. 1/4), desetinná čísla (1,5 nebo 1.5) i celá čísla na začátku řádku
+            const match = line.match(/^(\d+\s*\/\s*\d+|\d+(?:[.,]\d+)?)\s*(.*)$/);
             if (!match) return line;
 
-            const originalNum = parseFloat(match[1].replace(",", "."));
+            const rawNum = match[1];
             const rest = match[2];
-            const scaled = originalNum * ratio;
+            let numericVal = 0;
 
-            const formatted = Number.isInteger(scaled)
-                ? scaled.toString()
-                : (Math.round(scaled * 10) / 10).toString().replace(".", ",");
+            if (rawNum.includes("/")) {
+                const parts = rawNum.split("/");
+                const num = parseFloat(parts[0]);
+                const den = parseFloat(parts[1]);
+                if (!den) return line;
+                numericVal = num / den;
+            } else {
+                numericVal = parseFloat(rawNum.replace(",", "."));
+            }
 
+            if (isNaN(numericVal)) return line;
+
+            const scaled = numericVal * ratio;
+            const formatted = formatScaledNumber(scaled);
             return `${formatted} ${rest}`;
         }
 
-        // ===================================================================
-        // 7. PŘIDÁNÍ, ÚPRAVA A MAZÁNÍ RECEPTŮ (CHRÁNĚNO REŽIMEM SPRÁVY)
-        // ===================================================================
+        function formatScaledNumber(value) {
+            const rounded = Math.round(value * 100) / 100;
+            const fractions = [
+                { val: 0.25, label: "1/4" },
+                { val: 0.5, label: "1/2" },
+                { val: 0.75, label: "3/4" },
+                { val: 0.33, label: "1/3" },
+                { val: 0.67, label: "2/3" }
+            ];
+            for (const f of fractions) {
+                if (Math.abs(rounded - f.val) < 0.02) {
+                    return f.label;
+                }
+            }
+            if (Number.isInteger(rounded)) {
+                return String(rounded);
+            }
+            return (Math.round(rounded * 10) / 10).toString().replace(".", ",");
+        }
+
+        // =================================================================
+        // PŘIDÁNÍ, ÚPRAVA A MAZÁNÍ RECEPTŮ
+        // =================================================================
         function openRecipeFormModal(editId = null) {
-            if (!isAdminMode) {
+            if (!isAdminUnlocked) {
                 openPasswordModal();
                 return;
             }
@@ -1110,210 +1973,255 @@
                 const recipe = recipes.find(r => r.id === editId);
                 if (!recipe) return;
 
-                document.getElementById("formModalTitle").textContent = "Upravit recept";
-                document.getElementById("editRecipeId").value = recipe.id;
-                document.getElementById("fieldTitle").value = recipe.title;
-                document.getElementById("fieldCategory").value = recipe.category;
-                document.getElementById("fieldTime").value = recipe.prepTime;
-                document.getElementById("fieldServings").value = recipe.servings;
-                document.getElementById("fieldDifficulty").value = recipe.difficulty || "Snadné";
+                document.getElementById("recipeFormTitle").textContent = "Upravit recept";
+                document.getElementById("editRecipeId").value = String(recipe.id);
+                document.getElementById("fieldTitle").value = recipe.title || "";
+                document.getElementById("fieldCategory").value = CATEGORIES.includes(recipe.category) && recipe.category !== "Vše" ? recipe.category : "Hlavní jídla";
+                document.getElementById("fieldPrepTime").value = recipe.prepTime || "30 min";
+                document.getElementById("fieldServings").value = Number(recipe.servings) || 4;
                 document.getElementById("fieldUrl").value = recipe.url || "";
-                document.getElementById("fieldImage").value = recipe.imageUrl || "";
-                document.getElementById("fieldIngredients").value = recipe.ingredients.join("\n");
-                document.getElementById("fieldSteps").value = recipe.steps.join("\n");
-                document.getElementById("fieldNote").value = recipe.note || "";
+                document.getElementById("fieldIngredients").value = (recipe.ingredients || []).join("\n");
+                document.getElementById("fieldSteps").value = (recipe.steps || []).join("\n");
             } else {
-                document.getElementById("formModalTitle").textContent = "Přidat nový recept";
+                document.getElementById("recipeFormTitle").textContent = "Přidat nový recept";
                 document.getElementById("editRecipeId").value = "";
+                document.getElementById("fieldCategory").value = "Hlavní jídla";
+                document.getElementById("fieldPrepTime").value = "30 min";
                 document.getElementById("fieldServings").value = 4;
-                document.getElementById("fieldDifficulty").value = "Snadné";
             }
 
             openModal("recipeFormModal");
         }
 
-        function handleRecipeFormSubmit(event) {
+        function submitRecipeForm(event) {
             event.preventDefault();
-            if (!isAdminMode) return;
+            if (!isAdminUnlocked) return;
 
-            const editIdRaw = document.getElementById("editRecipeId").value;
+            const editIdStr = document.getElementById("editRecipeId").value;
             const title = document.getElementById("fieldTitle").value.trim();
             const category = document.getElementById("fieldCategory").value;
-            const prepTime = document.getElementById("fieldTime").value.trim();
+            const prepTime = document.getElementById("fieldPrepTime").value.trim() || "30 min";
             const servings = parseInt(document.getElementById("fieldServings").value, 10) || 4;
-            const difficulty = document.getElementById("fieldDifficulty").value;
             const url = document.getElementById("fieldUrl").value.trim();
-            const imageUrl = document.getElementById("fieldImage").value.trim();
-            const note = document.getElementById("fieldNote").value.trim();
 
             const ingredients = document.getElementById("fieldIngredients").value
                 .split("\n")
-                .map(s => s.trim())
+                .map(line => line.trim())
                 .filter(Boolean);
 
             const steps = document.getElementById("fieldSteps").value
                 .split("\n")
-                .map(s => s.trim())
+                .map(line => line.trim())
                 .filter(Boolean);
 
-            if (ingredients.length === 0 || steps.length === 0) {
-                showToast("Vyplň prosím alespoň jednu ingredienci a jeden krok postupu.", "error");
+            if (!title || ingredients.length === 0 || steps.length === 0) {
+                showToast("Vyplň název, alespoň jednu surovinu a jeden krok postupu.", true);
                 return;
             }
 
-            if (editIdRaw !== "") {
-                const id = Number(editIdRaw);
-                const index = recipes.findIndex(r => r.id === id);
+            if (editIdStr !== "") {
+                const editId = Number(editIdStr);
+                const index = recipes.findIndex(r => r.id === editId);
                 if (index !== -1) {
-                    recipes[index] = { id, title, category, prepTime, servings, difficulty, imageUrl, url, ingredients, steps, note };
-                    showToast("Recept byl upraven. Nezapomeň kliknout na Uložit na GitHub.");
+                    recipes[index] = {
+                        id: editId,
+                        title,
+                        category,
+                        prepTime,
+                        servings,
+                        url,
+                        ingredients,
+                        steps
+                    };
                 }
             } else {
-                const newId = recipes.length > 0 ? Math.max(...recipes.map(r => r.id)) + 1 : 1;
-                recipes.unshift({ id: newId, title, category, prepTime, servings, difficulty, imageUrl, url, ingredients, steps, note });
-                showToast("Nový recept přidán! Nezapomeň kliknout na Uložit na GitHub.");
+                const newId = recipes.length > 0 ? Math.max(...recipes.map(r => Number(r.id) || 0)) + 1 : 1;
+                recipes.unshift({
+                    id: newId,
+                    title,
+                    category,
+                    prepTime,
+                    servings,
+                    url,
+                    ingredients,
+                    steps
+                });
             }
 
-            markUnsavedChanges(true);
-            renderRecipes();
+            setUnsavedState(true);
+            renderRecipesGrid();
             closeModal("recipeFormModal");
+            showToast("Recept uložen v prohlížeči. Nezapomeň kliknout na „Uložit na GitHub“ nebo „Stáhnout index.html“.");
         }
 
-        function openDeleteConfirmModal(id) {
-            if (!isAdminMode) {
+        function openDeleteModal(id) {
+            if (!isAdminUnlocked) {
                 openPasswordModal();
                 return;
             }
-
             const recipe = recipes.find(r => r.id === id);
             if (!recipe) return;
 
-            recipeToDeleteId = id;
-            document.getElementById("deleteTargetName").textContent = `„${recipe.title}“`;
-            openModal("deleteConfirmModal");
+            pendingDeleteId = id;
+            document.getElementById("deleteRecipeName").textContent = `„${recipe.title}“`;
+            openModal("deleteModal");
         }
 
         function confirmDeleteRecipe() {
-            if (!isAdminMode || recipeToDeleteId === null) return;
-            recipes = recipes.filter(r => r.id !== recipeToDeleteId);
-            recipeToDeleteId = null;
+            if (!isAdminUnlocked || pendingDeleteId === null) return;
+            recipes = recipes.filter(r => r.id !== pendingDeleteId);
+            pendingDeleteId = null;
 
-            markUnsavedChanges(true);
-            renderRecipes();
-            closeModal("deleteConfirmModal");
-            showToast("Recept byl smazán. Klikni na Uložit na GitHub.");
+            setUnsavedState(true);
+            renderRecipesGrid();
+            closeModal("deleteModal");
+            showToast("Recept smazán. Nezapomeň změny uložit na GitHub nebo stáhnout index.html.");
         }
 
-        // ===================================================================
-        // 8. GENEROVÁNÍ AKTUALIZOVANÉHO HTML SOUBORU (#recipes-data JSON)
-        // ===================================================================
-        function buildUpdatedHtmlString() {
-            // Načteme čistou kopii DOM stromu
-            const clonedDoc = document.documentElement.cloneNode(true);
+        // =================================================================
+        // GENEROVÁNÍ HTML SOUBORU PRO GITHUB PAGES (BEZ CHYB SERIALIZACE)
+        // =================================================================
+        function buildCleanHtmlDocument() {
+            const clonedHtml = document.documentElement.cloneNode(true);
 
-            // Zapíšeme aktuální JSON receptů přímo do <script id="recipes-data">
-            const dataEl = clonedDoc.querySelector("#recipes-data");
-            if (!dataEl) {
-                throw new Error("Nepodařilo se najít datový blok #recipes-data.");
+            // Bezpečný zápis JSON dat do #recipes-data
+            const dataScript = clonedHtml.querySelector("#recipes-data");
+            if (!dataScript) {
+                throw new Error("Datový blok #recipes-data nebyl nalezen.");
             }
-            dataEl.textContent = JSON.stringify(recipes, null, 2);
+            const safeJson = JSON.stringify(recipes, null, 2).replace(/<\/script/gi, "<\\/script");
+            dataScript.textContent = safeJson;
 
-            // Resetujeme UI prvky do výchozího zavřeného / uzamčeného stavu pro uložený soubor
-            const modalsToHide = ["recipeDetailModal", "passwordModal", "recipeFormModal", "deleteConfirmModal", "githubSettingsModal"];
-            modalsToHide.forEach(id => {
-                const el = clonedDoc.querySelector(`#${id}`);
-                if (el) el.classList.add("hidden");
+            // Vyčištění dynamicky vykresleného obsahu karet a kategorií
+            const grid = clonedHtml.querySelector("#recipesGrid");
+            if (grid) grid.innerHTML = "";
+
+            const catBar = clonedHtml.querySelector("#categoryBar");
+            if (catBar) catBar.innerHTML = "";
+
+            const emptyState = clonedHtml.querySelector("#emptyState");
+            if (emptyState) emptyState.classList.add("hidden");
+
+            const countLabel = clonedHtml.querySelector("#recipeCountLabel");
+            if (countLabel) countLabel.textContent = "Načítám recepty...";
+
+            // Skrytí modálních oken a reset správy do výchozího uzamčeného stavu
+            ["detailModal", "passwordModal", "recipeFormModal", "deleteModal", "githubSettingsModal"].forEach(modalId => {
+                const modalEl = clonedHtml.querySelector(`#${modalId}`);
+                if (modalEl) modalEl.classList.add("hidden");
             });
 
-            const toolbar = clonedDoc.querySelector("#adminToolbar");
-            if (toolbar) toolbar.classList.add("hidden");
+            const adminToolbar = clonedHtml.querySelector("#adminToolbar");
+            if (adminToolbar) adminToolbar.classList.add("hidden");
 
-            const unsavedBadge = clonedDoc.querySelector("#unsavedBadge");
+            const unsavedBadge = clonedHtml.querySelector("#unsavedBadge");
             if (unsavedBadge) unsavedBadge.classList.add("hidden");
 
-            const hintText = clonedDoc.querySelector("#adminHintText");
-            if (hintText) hintText.classList.add("hidden");
+            const adminStatusNote = clonedHtml.querySelector("#adminStatusNote");
+            if (adminStatusNote) adminStatusNote.classList.add("hidden");
 
-            const toggleBtn = clonedDoc.querySelector("#toggleAdminBtn");
+            const toggleBtn = clonedHtml.querySelector("#adminToggleBtn");
             if (toggleBtn) {
-                toggleBtn.classList.add("bg-cream-100/80", "text-stone-700", "border-cream-300");
-                toggleBtn.classList.remove("bg-stone-900", "text-white", "border-stone-900");
+                toggleBtn.classList.add("btn-outline");
+                toggleBtn.classList.remove("btn-dark");
             }
-            const toggleText = clonedDoc.querySelector("#toggleAdminText");
-            if (toggleText) toggleText.textContent = "Správa receptů";
+            const toggleLabel = clonedHtml.querySelector("#adminToggleLabel");
+            if (toggleLabel) toggleLabel.textContent = "Správa receptů";
 
-            const bodyEl = clonedDoc.querySelector("body");
+            const lockSvg = clonedHtml.querySelector("#adminLockSvg");
+            if (lockSvg) {
+                lockSvg.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>';
+            }
+
+            const toastEl = clonedHtml.querySelector("#toast");
+            if (toastEl) toastEl.classList.remove("show");
+
+            const bodyEl = clonedHtml.querySelector("body");
             if (bodyEl) bodyEl.style.overflow = "";
 
-            const toastEl = clonedDoc.querySelector("#toast");
-            if (toastEl) toastEl.classList.add("translate-y-24", "opacity-0");
-
-            return "<!DOCTYPE html>\n" + clonedDoc.outerHTML;
+            return "<!DOCTYPE html>\n" + clonedHtml.outerHTML;
         }
 
         function downloadUpdatedHtml() {
             try {
-                const updatedHtml = buildUpdatedHtmlString();
-                const blob = new Blob([updatedHtml], { type: "text/html;charset=utf-8" });
+                const htmlContent = buildCleanHtmlDocument();
+                const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
                 const url = URL.createObjectURL(blob);
-                const a = document.createElement("a");
-                a.href = url;
-                a.download = "index.html";
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = "index.html";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
                 URL.revokeObjectURL(url);
 
-                markUnsavedChanges(false);
-                showToast("Soubor index.html se stáhl! Nahraj ho do repozitáře na GitHubu.");
+                setUnsavedState(false);
+                showToast("Soubor index.html byl stažen.");
             } catch (err) {
-                showToast("Chyba při generování souboru: " + err.message, "error");
+                showToast("Chyba při generování souboru: " + err.message, true);
             }
         }
 
-        // ===================================================================
-        // 9. PŘÍMÉ ULOŽENÍ NA GITHUB JEDNÍM KLIKNUTÍM (REST API)
-        // ===================================================================
-        function getGithubConfig() {
+        // =================================================================
+        // GITHUB API INTEGRACE
+        // =================================================================
+        function getGithubSettings() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY_GH);
-                return raw ? JSON.parse(raw) : { owner: "MamincinyRecepty", repo: "Maminciny-Recepty", token: "" };
+                const raw = localStorage.getItem(STORAGE_GH_KEY);
+                return raw ? JSON.parse(raw) : {
+                    owner: "MamincinyRecepty",
+                    repo: "Maminciny-Recepty",
+                    path: "index.html",
+                    branch: "main",
+                    token: ""
+                };
             } catch {
-                return { owner: "MamincinyRecepty", repo: "Maminciny-Recepty", token: "" };
+                return {
+                    owner: "MamincinyRecepty",
+                    repo: "Maminciny-Recepty",
+                    path: "index.html",
+                    branch: "main",
+                    token: ""
+                };
             }
         }
 
-        function loadGithubConfigToForm() {
-            const cfg = getGithubConfig();
+        function populateGithubForm() {
+            const cfg = getGithubSettings();
             document.getElementById("ghOwner").value = cfg.owner || "MamincinyRecepty";
             document.getElementById("ghRepo").value = cfg.repo || "Maminciny-Recepty";
+            document.getElementById("ghPath").value = cfg.path || "index.html";
+            document.getElementById("ghBranch").value = cfg.branch || "main";
             document.getElementById("ghToken").value = cfg.token || "";
         }
 
         function openGithubSettingsModal() {
-            loadGithubConfigToForm();
+            populateGithubForm();
             openModal("githubSettingsModal");
         }
 
-        function saveGithubConfig(event) {
+        function saveGithubSettings(event) {
             event.preventDefault();
-            const owner = document.getElementById("ghOwner").value.trim();
-            const repo = document.getElementById("ghRepo").value.trim();
-            const token = document.getElementById("ghToken").value.trim();
-
-            localStorage.setItem(STORAGE_KEY_GH, JSON.stringify({ owner, repo, token }));
+            const cfg = {
+                owner: document.getElementById("ghOwner").value.trim(),
+                repo: document.getElementById("ghRepo").value.trim(),
+                path: document.getElementById("ghPath").value.trim() || "index.html",
+                branch: document.getElementById("ghBranch").value.trim() || "main",
+                token: document.getElementById("ghToken").value.trim()
+            };
+            localStorage.setItem(STORAGE_GH_KEY, JSON.stringify(cfg));
             closeModal("githubSettingsModal");
-            showToast("Nastavení GitHubu bylo uloženo do prohlížeče.");
+            showToast("GitHub nastavení uloženo.");
         }
 
-        function clearGithubConfig() {
-            localStorage.removeItem(STORAGE_KEY_GH);
+        function clearGithubSettings() {
+            localStorage.removeItem(STORAGE_GH_KEY);
             document.getElementById("ghToken").value = "";
-            showToast("Uložený GitHub token byl smazán.");
+            showToast("GitHub token byl vymazán z prohlížeče.");
         }
 
-        function utf8ToBase64(str) {
-            const bytes = new TextEncoder().encode(str);
+        function encodeUtf8Base64(text) {
+            const bytes = new TextEncoder().encode(text);
             let binary = "";
             for (let i = 0; i < bytes.byteLength; i++) {
                 binary += String.fromCharCode(bytes[i]);
@@ -1322,89 +2230,91 @@
         }
 
         async function saveDirectlyToGithub() {
-            const cfg = getGithubConfig();
+            const cfg = getGithubSettings();
             if (!cfg.token) {
-                showToast("Nejprve zadej svůj GitHub token v nastavení.", "error");
+                showToast("Nejprve zadej GitHub token v nastavení.", true);
                 openGithubSettingsModal();
                 return;
             }
 
             const btn = document.getElementById("saveGithubBtn");
-            const btnText = document.getElementById("saveGithubBtnText");
-            const originalText = btnText.textContent;
+            const label = document.getElementById("saveGithubLabel");
+            const originalLabel = label.textContent;
 
             try {
                 btn.disabled = true;
-                btn.classList.add("opacity-75");
-                btnText.textContent = "Ukládám na GitHub...";
+                label.textContent = "Ukládám...";
 
-                const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/index.html`;
+                const cleanPath = (cfg.path || "index.html").replace(/^\/+/, "");
+                const branch = cfg.branch || "main";
+                const baseUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cleanPath}`;
+
                 const headers = {
                     "Authorization": `Bearer ${cfg.token}`,
                     "Accept": "application/vnd.github+json",
                     "Content-Type": "application/json"
                 };
 
-                let currentSha = null;
-                const getRes = await fetch(apiUrl, { headers });
+                let sha = null;
+                const getRes = await fetch(`${baseUrl}?ref=${encodeURIComponent(branch)}`, { headers });
                 if (getRes.ok) {
-                    const fileData = await getRes.json();
-                    currentSha = fileData.sha;
+                    const data = await getRes.json();
+                    sha = data.sha;
                 } else if (getRes.status !== 404) {
                     const errData = await getRes.json().catch(() => ({}));
-                    throw new Error(errData.message || `Chyba připojení (${getRes.status})`);
+                    throw new Error(errData.message || `Chyba čtení (${getRes.status})`);
                 }
 
-                const updatedHtml = buildUpdatedHtmlString();
-                const base64Content = utf8ToBase64(updatedHtml);
-
-                const bodyPayload = {
+                const htmlContent = buildCleanHtmlDocument();
+                const payload = {
                     message: `Aktualizace receptů (${new Date().toLocaleDateString("cs-CZ")})`,
-                    content: base64Content
+                    content: encodeUtf8Base64(htmlContent),
+                    branch
                 };
-                if (currentSha) {
-                    bodyPayload.sha = currentSha;
+                if (sha) {
+                    payload.sha = sha;
                 }
 
-                const putRes = await fetch(apiUrl, {
+                const putRes = await fetch(baseUrl, {
                     method: "PUT",
                     headers,
-                    body: JSON.stringify(bodyPayload)
+                    body: JSON.stringify(payload)
                 });
 
                 if (!putRes.ok) {
                     const errData = await putRes.json().catch(() => ({}));
-                    throw new Error(errData.message || `Nepodařilo se uložit soubor (${putRes.status})`);
+                    throw new Error(errData.message || `Chyba zápisu (${putRes.status})`);
                 }
 
-                markUnsavedChanges(false);
-                showToast("Hotovo! Recepty jsou uložené na GitHubu (web se aktualizuje za cca 1 minutu).");
+                setUnsavedState(false);
+                showToast("Uloženo na GitHub! Stránka se aktualizuje během cca 1 minuty.");
             } catch (err) {
                 console.error(err);
-                showToast("Chyba při ukládání na GitHub: " + err.message, "error");
+                showToast("Chyba při ukládání na GitHub: " + err.message, true);
             } finally {
                 btn.disabled = false;
-                btn.classList.remove("opacity-75");
-                btnText.textContent = originalText;
+                label.textContent = originalLabel;
             }
         }
 
-        // ===================================================================
-        // 10. POMOCNÉ FUNKCE PRO MODÁLNÍ OKNA A NOTIFIKACE
-        // ===================================================================
+        // =================================================================
+        // MODÁLNÍ OKNA A POMOCNÉ FUNKCE
+        // =================================================================
         function openModal(id) {
-            const modal = document.getElementById(id);
-            modal.classList.remove("hidden");
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove("hidden");
             document.body.style.overflow = "hidden";
         }
 
         function closeModal(id) {
-            const modal = document.getElementById(id);
-            modal.classList.add("hidden");
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add("hidden");
             document.body.style.overflow = "";
         }
 
-        function closeModalOnBackdrop(event, id) {
+        function closeOnBackdrop(event, id) {
             if (event.target.id === id) {
                 closeModal(id);
             }
@@ -1412,38 +2322,33 @@
 
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape") {
-                closeModal("recipeDetailModal");
-                closeModal("passwordModal");
-                closeModal("recipeFormModal");
-                closeModal("deleteConfirmModal");
-                closeModal("githubSettingsModal");
+                ["detailModal", "passwordModal", "recipeFormModal", "deleteModal", "githubSettingsModal"].forEach(closeModal);
             }
         });
 
-        function escapeHtml(text) {
+        function escapeHtml(str) {
             const div = document.createElement("div");
-            div.textContent = String(text);
+            div.textContent = String(str ?? "");
             return div.innerHTML;
         }
 
-        let toastTimeout;
-        function showToast(message, type = "success") {
+        let toastTimer = null;
+        function showToast(message, isError = false) {
             const toast = document.getElementById("toast");
             const dot = document.getElementById("toastDot");
-            document.getElementById("toastMessage").textContent = message;
+            const text = document.getElementById("toastText");
 
-            if (type === "error") {
-                dot.classList.remove("bg-emerald-400");
-                dot.classList.add("bg-red-400");
+            text.textContent = message;
+            if (isError) {
+                dot.classList.add("error");
             } else {
-                dot.classList.remove("bg-red-400");
-                dot.classList.add("bg-emerald-400");
+                dot.classList.remove("error");
             }
 
-            toast.classList.remove("translate-y-24", "opacity-0");
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add("translate-y-24", "opacity-0");
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("show");
             }, 4200);
         }
     </script>
