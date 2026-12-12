@@ -79,7 +79,6 @@
                 </div>
                 <div class="min-w-0">
                     <h1 class="font-serif text-lg sm:text-2xl font-bold text-stone-900 tracking-tight leading-tight truncate">Maminčiny recepty</h1>
-                    <p class="text-[11px] sm:text-xs text-stone-500 truncate">Rodinná sbírka ověřených pokladů</p>
                 </div>
             </div>
 
@@ -185,12 +184,12 @@
         <div id="emptyState" class="hidden text-center py-12 sm:py-16 bg-white rounded-3xl border border-cream-200 p-6 sm:p-8">
             <div class="w-16 h-16 bg-cream-100 text-terracotta-500 rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                 </svg>
             </div>
-            <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">Žádný recept nebyl nalezen</h3>
-            <p class="text-sm text-stone-500 max-w-md mx-auto mb-6">Zkus upravit hledaný výraz nebo zobrazit všechny kategorie.</p>
-            <button onclick="resetFilters()" class="min-h-[44px] bg-cream-200 hover:bg-cream-300 text-stone-800 font-medium px-6 py-2.5 rounded-xl transition-colors cursor-pointer">
+            <h3 id="emptyStateTitle" class="font-serif text-xl font-bold text-stone-900 mb-2">Zatím tu nejsou žádné recepty</h3>
+            <p id="emptyStateDesc" class="text-sm text-stone-500 max-w-md mx-auto mb-6">Odemkni vpravo nahoře „Správa receptů“ (heslem) a přidej svůj první recept.</p>
+            <button id="emptyStateResetBtn" onclick="resetFilters()" class="hidden min-h-[44px] bg-cream-200 hover:bg-cream-300 text-stone-800 font-medium px-6 py-2.5 rounded-xl transition-colors cursor-pointer">
                 Zobrazit všechny recepty
             </button>
         </div>
@@ -498,128 +497,7 @@
         // 1. DATABÁZE RECEPTŮ (TENTO BLOK SE AUTOMATICKY AKTUALIZUJE PŘI ULOŽENÍ)
         // ===================================================================
         /* RECIPES_DATA_START */
-        const DEFAULT_RECIPES = [
-            {
-                id: 1,
-                title: "Svíčková na smetaně podle maminky",
-                category: "Hlavní jídla",
-                prepTime: "120 min",
-                servings: 6,
-                imageUrl: "",
-                ingredients: [
-                    "800 g hovězího zadního (nebo falešné svíčkové)",
-                    "100 g uzené slaniny na prošpikování",
-                    "3 velké mrkve",
-                    "2 petržele",
-                    "0.5 menšího celeru",
-                    "2 střední cibule",
-                    "2 lžíce sádla",
-                    "2 lžíce cukru krupice na karamel",
-                    "1 lžíce plnotučné hořčice",
-                    "5 kuliček nového koření",
-                    "8 kuliček celého černého pepře",
-                    "3 bobkové listy",
-                    "500 ml hovězího vývaru",
-                    "250 ml smetany ke šlehání (33 %)",
-                    "2 lžíce hladké mouky",
-                    "Šťáva z půlky citronu, sůl a brusinky k podávání"
-                ],
-                steps: [
-                    "Slaninu nakrájejte na tenké špalíčky a nechte ji 15 minut v mrazáku, aby se s ní maso lépe špikovalo. Maso prošpikujte, osolte a opepřete.",
-                    "V hlubokém hrnci rozpalte sádlo a maso ze všech stran zprudka opečte, aby se zatáhlo. Pak ho vyjměte na talíř.",
-                    "Do výpeku vhoďte najemno nakrájenou cibuli a na kostičky nakrájenou kořenovou zeleninu. Restujte dozlatova.",
-                    "Přidejte cukr a nechte ho zkaramelizovat, vmíchejte hořčici, přidejte koření v sítku, vraťte maso a podlijte vývarem.",
-                    "Přiklopte pokličkou a duste v troubě vyhřáté na 160 °C asi 1,5 hodiny doměkka.",
-                    "Měkké maso a koření vyjměte. Zeleninu se šťávou rozmixujte tyčovým mixérem dohladka, přilijte smetanu rozmíchanou s moukou a 15 minut provařte. Dochuťte citronovou šťávou a solí."
-                ],
-                note: "Nejlepší je nechat omáčku rozležet do druhého dne. Podávejte s domácím houskovým knedlíkem, terčíkem citronu, šlehačkou a brusinkami."
-            },
-            {
-                id: 2,
-                title: "Poctivá domácí bramboračka s houbami",
-                category: "Polévky",
-                prepTime: "40 min",
-                servings: 4,
-                imageUrl: "",
-                ingredients: [
-                    "500 g brambor",
-                    "2 hrsti sušených nebo čerstvých lesních hub",
-                    "150 g kořenové zeleniny (mrkev, celer, petržel)",
-                    "1000 ml zeleninového vývaru nebo vody",
-                    "40 g másla",
-                    "2 lžíce hladké mouky",
-                    "2 stroužky česneku",
-                    "1 lžíce sušené majoránky",
-                    "1 lžička celého kmínu",
-                    "1 svazek čerstvé petrželky",
-                    "Sůl a čerstvě mletý černý pepř"
-                ],
-                steps: [
-                    "Sušené houby předem namočte alespoň na 30 minut do teplé vody. Brambory a kořenovou zeleninu očistěte a nakrájejte na kostičky.",
-                    "V hrnci rozpusťte máslo, přidejte nakrájenou kořenovou zeleninu a krátce orestujte.",
-                    "Zaprašte hladkou moukou a umíchejte světlou jíšku. Zalijte studeným vývarem a důkladně rozšlehejte metličkou.",
-                    "Přidejte brambory, scezené houby (i s trochou vody z hub), kmín, sůl a pepř. Vařte asi 20 minut do změknutí brambor.",
-                    "Nakonec do polévky prolisujte česnek, v dlaních promněte majoránku a vmíchejte nasekanou petrželku."
-                ],
-                note: "Majoránku před přidáním vždy promněte v dlaních, krásně se tak rozvoní."
-            },
-            {
-                id: 3,
-                title: "Kynuté borůvkové knedlíky s tvarohem",
-                category: "Hlavní jídla",
-                prepTime: "75 min",
-                servings: 4,
-                imageUrl: "",
-                ingredients: [
-                    "500 g polohrubé mouky",
-                    "250 ml vlažného mléka",
-                    "20 g čerstvého droždí",
-                    "1 vejce",
-                    "1 lžíce cukru krupice",
-                    "0.5 lžičky soli",
-                    "400 g čerstvých nebo mražených borůvek",
-                    "250 g tvrdého tvarohu na strouhání",
-                    "80 g rozpuštěného másla",
-                    "Moučkový cukr podle chuti"
-                ],
-                steps: [
-                    "Do vlažného mléka rozdrobte droždí, přidejte lžičku cukru a nechte na teplém místě vzejít kvásek (asi 10 minut).",
-                    "V míse smíchejte mouku, zbytek cukru, sůl, vejce a vzešlý kvásek. Vypracujte hladké, nelepivé těsto a nechte ho pod utěrkou 45 minut kynout.",
-                    "Z vykynutého těsta odkrajujte kousky, roztáhněte je na placičku, naplňte borůvkami a pečlivě zabalte do kuličky.",
-                    "Knedlíky vařte ve vroucí osolené vodě asi 8–10 minut (v polovině varu je otočte). Po vytažení je ihned propíchněte vidličkou, aby vyšla pára.",
-                    "Podávejte posypané strouhaným tvarohem, moučkovým cukrem a přelité rozpuštěným máslem."
-                ],
-                note: "Propíchnutí vidličkou hned po vytažení z hrnce zajistí, že se knedlíky nesrazí."
-            },
-            {
-                id: 4,
-                title: "Vláčný domácí jablečný závin (štrúdl)",
-                category: "Pečení",
-                prepTime: "45 min",
-                servings: 8,
-                imageUrl: "",
-                ingredients: [
-                    "1 balení chlazeného listového těsta (275 g)",
-                    "5 středně velkých jablek",
-                    "3 lžíce strouhanky (opražené nasucho na pánvi)",
-                    "3 lžíce třtinového cukru",
-                    "1 balíček vanilkového cukru",
-                    "1.5 lžičky mleté skořice",
-                    "1 hrst vlašských ořechů",
-                    "1 hrst rozinek (namočených v rumu)",
-                    "1 vejce na potření a moučkový cukr na posypání"
-                ],
-                steps: [
-                    "Troubu předehřejte na 190 °C a plech vyložte pečicím papírem. Strouhanku krátce opražte nasucho na pánvi dozlatova.",
-                    "Jablka oloupejte, zbavte jádřinců a nastrouhejte nahrubo (pokud jsou hodně šťavnatá, lehce z nich vymačkejte přebytečnou šťávu).",
-                    "Listové těsto rozviňte, střed posypte opraženou strouhankou (nasaje šťávu z jablek a těsto zůstane křupavé).",
-                    "Na strouhanku navrstvěte jablka, posypte je cukrem, skořicí, nasekanými ořechy a rozinkami.",
-                    "Okraje těsta přehněte přes náplň, opatrně zaviňte a přeneste švem dolů na plech. Potřete rozšlehaným vejcem a propíchejte vidličkou.",
-                    "Pečte asi 25–30 minut dozlatova. Po vychladnutí pocukrujte moučkovým cukrem."
-                ],
-                note: "Opražená strouhanka na másle dodá štrúdlu krásnou oříškovou chuť."
-            }
-        ];
+        const DEFAULT_RECIPES = [];
         /* RECIPES_DATA_END */
 
         // ===================================================================
@@ -629,8 +507,23 @@
         const STORAGE_KEY_GH = "maminciny_recepty_gh_config";
         const SESSION_KEY_UNLOCKED = "maminciny_recepty_admin_unlocked";
 
-        // SHA-256 hash hesla pro správu receptů
-        const ADMIN_PASSWORD_HASH = "e7a069fc29b1f1c6b0e0c0d3d4a3a7a2b5617315e939a003684162880a4b8851";
+        // Čistě javascriptová hashovací funkce (FNV-1a 64-bit) funkční všude (HTTPS i lokální file://)
+        function hashPin(str) {
+            let h1 = 0x811c9dc5;
+            let h2 = 0xcbf29ce4;
+            const salted = "maminciny_recepty_pin_v1:" + str;
+            for (let i = 0; i < salted.length; i++) {
+                const c = salted.charCodeAt(i);
+                h1 ^= c;
+                h1 = Math.imul(h1, 0x01000193);
+                h2 ^= c;
+                h2 = Math.imul(h2, 0x1b873593);
+            }
+            return (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
+        }
+
+        // Ověřený otisk PINu 250476
+        const EXPECTED_PIN_HASH = "3159b3220ef92b49";
 
         // Pracovní kopie receptů v paměti
         let recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
@@ -669,13 +562,6 @@
         // ===================================================================
         // 4. ZABEZPEČENÍ HESLEM (250476) A REŽIM SPRÁVY
         // ===================================================================
-        async function computeSha256Hex(message) {
-            const msgBuffer = new TextEncoder().encode(message);
-            const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
-        }
-
         function handleAdminButtonClick() {
             if (isAdminMode) {
                 // Zamknout správu
@@ -693,25 +579,14 @@
             }
         }
 
-        async function handlePasswordSubmit(event) {
+        function handlePasswordSubmit(event) {
             event.preventDefault();
             const input = document.getElementById("adminPasswordInput");
             const errorMsg = document.getElementById("passwordErrorMsg");
             const card = document.getElementById("passwordModalCard");
             const entered = input.value.trim();
 
-            let isValid = false;
-            try {
-                if (window.crypto && window.crypto.subtle) {
-                    const hashed = await computeSha256Hex(entered);
-                    isValid = (hashed === ADMIN_PASSWORD_HASH);
-                } else {
-                    // Záložní kontrola pro ne-HTTPS lokální soubory bez WebCrypto API
-                    isValid = (Number(entered) === 250476 && entered.length === 6);
-                }
-            } catch {
-                isValid = (Number(entered) === 250476 && entered.length === 6);
-            }
+            const isValid = (hashPin(entered) === EXPECTED_PIN_HASH);
 
             if (isValid) {
                 sessionStorage.setItem(SESSION_KEY_UNLOCKED, "true");
@@ -857,6 +732,22 @@
                 grid.innerHTML = "";
                 grid.classList.add("hidden");
                 emptyState.classList.remove("hidden");
+
+                const emptyTitle = document.getElementById("emptyStateTitle");
+                const emptyDesc = document.getElementById("emptyStateDesc");
+                const emptyResetBtn = document.getElementById("emptyStateResetBtn");
+
+                if (recipes.length === 0) {
+                    emptyTitle.textContent = "Zatím tu nejsou žádné recepty";
+                    emptyDesc.textContent = isAdminMode
+                        ? "Klikni nahoře na tlačítko „+ Přidat recept“ a vytvoř svůj první recept."
+                        : "Odemkni vpravo nahoře „Správa receptů“ (heslem) a přidej svůj první recept.";
+                    emptyResetBtn.classList.add("hidden");
+                } else {
+                    emptyTitle.textContent = "Žádný recept nebyl nalezen";
+                    emptyDesc.textContent = "Zkus upravit hledaný výraz nebo zobrazit všechny kategorie.";
+                    emptyResetBtn.classList.remove("hidden");
+                }
                 return;
             }
 
