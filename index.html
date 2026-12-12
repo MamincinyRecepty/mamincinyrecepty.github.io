@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maminčiny recepty | Osobní rodinná kuchařka</title>
+    <!-- Načtení Tailwind CSS pro moderní a responzivní vzhled -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter a Playfair Display pro teplý, domácí kulinářský dojem -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F9F4EA',
+                            200: '#F1E6D2',
+                            300: '#E5D3B3',
+                        },
+                        terracotta: {
+                            500: '#D46A4E',
+                            600: '#BD563B',
+                            700: '#9E432B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Vlastní styly pro odškrtávání surovin, čisté scrollbary a mobilní dotykovou odezvu */
+        html, body {
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ingredient-checkbox:checked + span {
+            text-decoration: line-through;
+            color: #9CA3AF;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-stone-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- ===================================================================== -->
+    <!-- HORNÍ LIŠTA (HEADER) - OPTIMALIZOVÁNO PRO MOBIL I DESKTOP             -->
+    <!-- ===================================================================== -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-cream-200 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 sm:py-4 flex items-center justify-between gap-2.5">
+            <!-- Logo a název -->
+            <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer min-w-0" onclick="resetFilters()">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-terracotta-500 text-white flex items-center justify-center shadow-sm flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="font-serif text-lg sm:text-2xl font-bold text-stone-900 tracking-tight leading-tight truncate">Maminčiny recepty</h1>
+                    <p class="text-[11px] sm:text-xs text-stone-500 truncate">Rodinná sbírka ověřených pokladů</p>
+                </div>
+            </div>
+
+            <!-- Pravá strana hlavičky: Přepínač režimu správy se zámkem (min. výška 44px pro dotyk) -->
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <button id="toggleAdminBtn" onclick="handleAdminButtonClick()" 
+                    class="min-h-[44px] inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-cream-300 bg-cream-100/80 hover:bg-cream-200 active:scale-[0.98] text-stone-700 transition-all cursor-pointer">
+                    <svg id="adminLockIcon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-terracotta-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                    <span id="toggleAdminText">Správa receptů</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- LIŠTA REŽIMU SPRÁVY (Odemkne se až po zadání hesla 250476)        -->
+        <!-- ================================================================= -->
+        <div id="adminToolbar" class="hidden bg-stone-900 text-white border-t border-stone-800">
+            <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
+                <div class="flex items-center justify-between md:justify-start gap-2.5 flex-wrap">
+                    <button onclick="openRecipeFormModal()" class="min-h-[44px] flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-terracotta-500 hover:bg-terracotta-600 active:scale-[0.98] text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                        </svg>
+                        <span>+ Přidat recept</span>
+                    </button>
+
+                    <!-- Indikátor neuložených změn -->
+                    <span id="unsavedBadge" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        Neuložené změny!
+                    </span>
+                </div>
+
+                <!-- Tlačítka pro uložení na GitHub a nastavení -->
+                <div class="grid grid-cols-2 sm:flex items-center gap-2">
+                    <!-- Způsob A: Přímé uložení přes API -->
+                    <button id="saveGithubBtn" onclick="saveDirectlyToGithub()" class="col-span-2 sm:col-span-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                        </svg>
+                        <span id="saveGithubBtnText">Uložit na GitHub</span>
+                    </button>
+
+                    <!-- Způsob B: Stažení HTML souboru -->
+                    <button onclick="downloadUpdatedHtml()" title="Stáhne hotový soubor index.html, který pak nahraješ na GitHub" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs sm:text-sm font-medium px-3.5 py-2.5 rounded-xl border border-stone-700 transition-colors cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        <span>Stáhnout index.html</span>
+                    </button>
+
+                    <!-- Nastavení GitHub tokenu -->
+                    <button onclick="openGithubSettingsModal()" title="Nastavení připojení ke GitHubu" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs sm:text-sm font-medium border border-stone-700 transition-colors cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <span class="sm:hidden">Nastavení GitHubu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- HLAVNÍ OBSAH STRÁNKY                                                  -->
+    <!-- ===================================================================== -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8">
+        
+        <!-- Vyhledávání a kategorie -->
+        <section class="mb-6 sm:mb-8 space-y-3.5 sm:space-y-4">
+            <div class="relative max-w-2xl mx-auto">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <svg class="h-5 w-5 text-stone-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <input type="text" id="searchInput" oninput="filterRecipes()" placeholder="Hledat recept nebo surovinu (např. svíčková, borůvky)..." 
+                    class="w-full min-h-[48px] pl-11 pr-11 py-3 bg-white border border-cream-200 rounded-2xl shadow-sm text-base sm:text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-terracotta-500/40 focus:border-terracotta-500 transition-all">
+                <button id="clearSearchBtn" onclick="clearSearch()" aria-label="Vymazat hledání" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-stone-400 hover:text-stone-600 cursor-pointer min-w-[44px] justify-center">
+                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Horizontálně posuvné kategorie na mobilu, centrované na desktopu -->
+            <div id="categoryContainer" class="flex items-center justify-start md:justify-center gap-2 overflow-x-auto no-scrollbar py-1 -mx-3.5 px-3.5 sm:mx-0 sm:px-0"></div>
+        </section>
+
+        <!-- Informační řádek -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 sm:mb-5 text-xs sm:text-sm text-stone-500">
+            <span id="recipeCount">Načítám recepty...</span>
+            <span id="adminHintText" class="hidden text-terracotta-600 font-semibold">Režim úprav odemčen – můžeš přidávat, upravovat i mazat</span>
+        </div>
+
+        <!-- Mřížka receptů (1 sloupec na mobilu, 2 na tabletu, 3 na desktopu) -->
+        <section id="recipesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></section>
+
+        <!-- Prázdný stav -->
+        <div id="emptyState" class="hidden text-center py-12 sm:py-16 bg-white rounded-3xl border border-cream-200 p-6 sm:p-8">
+            <div class="w-16 h-16 bg-cream-100 text-terracotta-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">Žádný recept nebyl nalezen</h3>
+            <p class="text-sm text-stone-500 max-w-md mx-auto mb-6">Zkus upravit hledaný výraz nebo zobrazit všechny kategorie.</p>
+            <button onclick="resetFilters()" class="min-h-[44px] bg-cream-200 hover:bg-cream-300 text-stone-800 font-medium px-6 py-2.5 rounded-xl transition-colors cursor-pointer">
+                Zobrazit všechny recepty
+            </button>
+        </div>
+    </main>
+
+    <!-- Patička -->
+    <footer class="bg-white border-t border-cream-200 mt-10 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-stone-500 text-center sm:text-left">
+            <p>Maminčiny recepty • Rodinná kuchařka</p>
+            <button onclick="handleAdminButtonClick()" class="min-h-[40px] px-3 text-terracotta-600 hover:text-terracotta-700 font-medium underline underline-offset-4 cursor-pointer">
+                Správa a nastavení kuchařky
+            </button>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODÁL 1: DETAIL RECEPTU S PŘEPOČTEM PORCÍ A ODŠKRTÁVÁNÍM              -->
+    <!-- ===================================================================== -->
+    <div id="recipeDetailModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-900/65 backdrop-blur-sm p-0 sm:p-6 flex items-end sm:items-center justify-center" onclick="closeModalOnBackdrop(event, 'recipeDetailModal')">
+        <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-3xl w-full max-h-[94vh] sm:max-h-[90vh] overflow-y-auto shadow-2xl border border-cream-200 relative" onclick="event.stopPropagation()">
+            <!-- Tlačítko zavřít (min. 44x44px pro snadný dotyk na mobilu) -->
+            <button onclick="closeModal('recipeDetailModal')" aria-label="Zavřít detail receptu" class="fixed sm:absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-20 w-11 h-11 rounded-full bg-white/95 hover:bg-cream-200 text-stone-800 shadow-md border border-cream-200 flex items-center justify-center transition-transform active:scale-95 cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <!-- Volitelný obrázek v detailu receptu -->
+            <div id="detailImageWrapper" class="hidden w-full h-48 sm:h-64 bg-cream-100 overflow-hidden relative">
+                <img id="detailImage" src="" alt="" class="w-full h-full object-cover" onerror="document.getElementById('detailImageWrapper').classList.add('hidden')">
+            </div>
+
+            <!-- Hlavička detailu -->
+            <div class="bg-cream-100/80 border-b border-cream-200 p-5 sm:p-8 pr-16">
+                <span id="detailCategory" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-terracotta-500 text-white mb-2.5 shadow-sm">Kategorie</span>
+                <h2 id="detailTitle" class="font-serif text-2xl sm:text-4xl font-bold text-stone-900 leading-tight mb-4">Název receptu</h2>
+                
+                <!-- Ovládací lišta času a přepočtu porcí -->
+                <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-sm font-medium text-stone-700">
+                    <div class="min-h-[44px] flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-cream-200">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-terracotta-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>Čas: <strong id="detailTime" class="text-stone-900">45 min</strong></span>
+                    </div>
+
+                    <!-- Přepočet porcí (velká dotyková tlačítka) -->
+                    <div class="min-h-[44px] flex items-center gap-2.5 bg-white px-3.5 py-1.5 rounded-xl border border-cream-200">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-terracotta-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <span>Porce:</span>
+                        <div class="inline-flex items-center gap-1.5">
+                            <button onclick="changeDetailServings(-1)" class="w-9 h-9 rounded-lg bg-cream-100 hover:bg-cream-200 active:bg-cream-300 text-stone-800 font-bold text-lg flex items-center justify-center cursor-pointer" title="Snížit počet porcí">−</button>
+                            <span id="detailServingsCount" class="w-7 text-center font-bold text-stone-900 text-base">4</span>
+                            <button onclick="changeDetailServings(1)" class="w-9 h-9 rounded-lg bg-cream-100 hover:bg-cream-200 active:bg-cream-300 text-stone-800 font-bold text-lg flex items-center justify-center cursor-pointer" title="Zvýšit počet porcí">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Obsah detailu: Ingredience a postup -->
+            <div class="p-5 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8">
+                <!-- Levý sloupec: Ingredience -->
+                <div class="md:col-span-5 bg-cream-50 p-4 sm:p-5 rounded-2xl border border-cream-200 h-fit">
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="font-serif text-xl font-bold text-stone-900">Ingredience</h3>
+                        <span id="scaledBadge" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded bg-terracotta-500/10 text-terracotta-700">Přepočítáno</span>
+                    </div>
+                    <p class="text-xs text-stone-500 mb-4">Kliknutím si surovinu odškrtneš</p>
+                    <ul id="detailIngredients" class="space-y-3 text-sm sm:text-base text-stone-700"></ul>
+                </div>
+
+                <!-- Pravý sloupec: Postup a tip -->
+                <div class="md:col-span-7 space-y-6">
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-stone-900 mb-4">Postup přípravy</h3>
+                        <ol id="detailSteps" class="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed"></ol>
+                    </div>
+
+                    <!-- Maminčin tip / poznámka -->
+                    <div id="detailNoteBox" class="hidden bg-amber-50 border border-amber-200/80 rounded-2xl p-4">
+                        <div class="flex items-center gap-2 text-amber-900 font-semibold text-sm mb-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-600" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            <span>Poznámka / Tip</span>
+                        </div>
+                        <p id="detailNoteText" class="text-sm text-amber-900/90 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODÁL 2: ZABEZPEČENÍ HESLEM PRO SPRÁVU RECEPTŮ                        -->
+    <!-- ===================================================================== -->
+    <div id="passwordModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-900/65 backdrop-blur-sm p-4 flex items-center justify-center" onclick="closeModalOnBackdrop(event, 'passwordModal')">
+        <div id="passwordModalCard" class="bg-white rounded-3xl max-w-sm w-full shadow-2xl border border-cream-200 p-6 sm:p-7 relative" onclick="event.stopPropagation()">
+            <button onclick="closeModal('passwordModal')" aria-label="Zavřít okno hesla" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-cream-100 hover:bg-cream-200 text-stone-600 flex items-center justify-center cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <div class="w-12 h-12 rounded-2xl bg-terracotta-500/10 text-terracotta-600 flex items-center justify-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-stone-900 mb-1.5">Odemknout správu</h3>
+            <p class="text-sm text-stone-500 mb-5">Pro přidávání, úpravu nebo mazání receptů zadej číselné heslo.</p>
+
+            <form onsubmit="handlePasswordSubmit(event)" class="space-y-4">
+                <div>
+                    <label for="adminPasswordInput" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Heslo (PIN)</label>
+                    <input type="password" id="adminPasswordInput" inputmode="numeric" pattern="[0-9]*" autocomplete="off" required placeholder="••••••"
+                        class="w-full min-h-[50px] px-4 py-3 bg-cream-50 border border-cream-300 rounded-2xl text-center text-2xl tracking-[0.35em] font-bold text-stone-900 focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                    <p id="passwordErrorMsg" class="hidden text-xs text-red-600 font-medium mt-2 text-center">Nesprávné heslo. Zkus to prosím znovu.</p>
+                </div>
+
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" onclick="closeModal('passwordModal')" class="min-h-[46px] flex-1 px-4 py-2.5 rounded-xl border border-cream-200 text-stone-600 hover:bg-cream-100 font-medium text-sm cursor-pointer">Zrušit</button>
+                    <button type="submit" class="min-h-[46px] flex-1 px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm shadow-sm cursor-pointer">Odemknout</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODÁL 3: FORMULÁŘ PRO PŘIDÁNÍ / ÚPRAVU RECEPTU                        -->
+    <!-- ===================================================================== -->
+    <div id="recipeFormModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-900/65 backdrop-blur-sm p-0 sm:p-6 flex items-end sm:items-center justify-center" onclick="closeModalOnBackdrop(event, 'recipeFormModal')">
+        <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-2xl w-full max-h-[94vh] sm:max-h-[90vh] overflow-y-auto shadow-2xl border border-cream-200 p-5 sm:p-8 relative" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-4 border-b border-cream-200 mb-5">
+                <div>
+                    <h2 id="formModalTitle" class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Přidat nový recept</h2>
+                    <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Vyplň údaje a po dokončení ulož změny na GitHub.</p>
+                </div>
+                <button onclick="closeModal('recipeFormModal')" aria-label="Zavřít formulář" class="w-11 h-11 rounded-full bg-cream-100 hover:bg-cream-200 text-stone-600 flex items-center justify-center cursor-pointer flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="recipeForm" onsubmit="handleRecipeFormSubmit(event)" class="space-y-4">
+                <input type="hidden" id="editRecipeId" value="">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-stone-700 mb-1">Název receptu *</label>
+                        <input type="text" id="fieldTitle" required placeholder="např. Svíčková na smetaně" class="w-full min-h-[46px] px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-stone-700 mb-1">Kategorie *</label>
+                        <select id="fieldCategory" required class="w-full min-h-[46px] px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                            <option value="Hlavní jídla">Hlavní jídla</option>
+                            <option value="Polévky">Polévky</option>
+                            <option value="Dezerty">Dezerty</option>
+                            <option value="Pečení">Pečení</option>
+                            <option value="Snídaně">Snídaně</option>
+                            <option value="Saláty">Saláty</option>
+                            <option value="Nápoje">Nápoje</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-stone-700 mb-1">Doba přípravy *</label>
+                        <input type="text" id="fieldTime" required placeholder="např. 60 min" class="w-full min-h-[46px] px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-stone-700 mb-1">Počet porcí *</label>
+                        <input type="number" id="fieldServings" inputmode="numeric" min="1" max="100" required value="4" class="w-full min-h-[46px] px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-stone-700 mb-1">Odkaz na fotku receptu (volitelné)</label>
+                    <input type="url" id="fieldImage" placeholder="https://... (nech prázdné pro tematickou ikonu)" class="w-full min-h-[46px] px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-stone-700 mb-1">Ingredience (každou surovinu na nový řádek) *</label>
+                    <textarea id="fieldIngredients" rows="5" required placeholder="600 g hovězího zadního&#10;2 větší mrkve&#10;1 petržel&#10;250 ml smetany ke šlehání" class="w-full px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500"></textarea>
+                    <p class="text-xs text-stone-400 mt-1">Tip: Když napíšeš číslo na začátek řádku (např. „200 g mouky“), web ho umí automaticky přepočítat podle porcí.</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-stone-700 mb-1">Postup přípravy (každý krok na nový řádek) *</label>
+                    <textarea id="fieldSteps" rows="5" required placeholder="Zeleninu očistíme a nakrájíme na kostičky.&#10;Maso prošpikujeme slaninou, osolíme a zprudka zatáhneme na sádle." class="w-full px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-stone-700 mb-1">Poznámka / Maminčin tip (volitelné)</label>
+                    <input type="text" id="fieldNote" placeholder="např. Nejlepší je odleželá do druhého dne s brusinkami." class="w-full min-h-[46px] px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                </div>
+
+                <div class="pt-3 flex justify-end gap-3 border-t border-cream-200">
+                    <button type="button" onclick="closeModal('recipeFormModal')" class="min-h-[46px] px-5 py-2.5 rounded-xl border border-cream-200 text-stone-600 hover:bg-cream-100 font-medium text-sm cursor-pointer">Zrušit</button>
+                    <button type="submit" class="min-h-[46px] px-6 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm shadow-sm cursor-pointer">Uložit do seznamu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODÁL 4: POTVRZENÍ SMAZÁNÍ RECEPTU                                     -->
+    <!-- ===================================================================== -->
+    <div id="deleteConfirmModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-900/65 backdrop-blur-sm p-4 flex items-center justify-center" onclick="closeModalOnBackdrop(event, 'deleteConfirmModal')">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-cream-200 p-6 sm:p-7" onclick="event.stopPropagation()">
+            <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">Opravdu smazat tento recept?</h3>
+            <p class="text-sm text-stone-600 mb-6">Chystáš se odstranit recept <strong id="deleteTargetName" class="text-stone-900"></strong>. Po smazání nezapomeň kliknout na „Uložit na GitHub“.</p>
+            <div class="flex justify-end gap-3">
+                <button onclick="closeModal('deleteConfirmModal')" class="min-h-[46px] px-4 py-2.5 rounded-xl border border-cream-200 text-stone-700 hover:bg-cream-100 font-medium text-sm cursor-pointer">Zrušit</button>
+                <button onclick="confirmDeleteRecipe()" class="min-h-[46px] px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm shadow-sm cursor-pointer">Ano, smazat recept</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODÁL 5: NASTAVENÍ GITHUB TOKENU A NÁPOVĚDA                           -->
+    <!-- ===================================================================== -->
+    <div id="githubSettingsModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-900/65 backdrop-blur-sm p-0 sm:p-6 flex items-end sm:items-center justify-center" onclick="closeModalOnBackdrop(event, 'githubSettingsModal')">
+        <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-2xl w-full max-h-[94vh] sm:max-h-[90vh] overflow-y-auto shadow-2xl border border-cream-200 p-5 sm:p-8 relative" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-4 border-b border-cream-200 mb-5">
+                <div>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Připojení ke GitHubu (ukládání 1 kliknutím)</h2>
+                    <p class="text-xs sm:text-sm text-stone-500 mt-1">Nastav jednou a ukládej recepty přímo z mobilu i počítače</p>
+                </div>
+                <button onclick="closeModal('githubSettingsModal')" aria-label="Zavřít nastavení" class="w-11 h-11 rounded-full bg-cream-100 hover:bg-cream-200 text-stone-600 flex items-center justify-center cursor-pointer flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Návod jak vytvořit token během 30 sekund -->
+            <div class="bg-cream-100/80 border border-cream-200 rounded-2xl p-4 sm:p-5 mb-6 text-xs sm:text-sm text-stone-700">
+                <h3 class="font-bold text-stone-900 mb-2 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-terracotta-500 text-white text-xs flex items-center justify-center flex-shrink-0">?</span>
+                    Jak vytvořit GitHub Token během 30 sekund:
+                </h3>
+                <ol class="list-decimal list-inside space-y-1.5 text-stone-700 leading-relaxed">
+                    <li>Otevři na GitHubu <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="text-terracotta-600 font-semibold underline hover:text-terracotta-700">stránku pro nový Fine-grained token</a>.</li>
+                    <li>Do <strong>Token name</strong> napiš třeba <code class="bg-white px-1.5 py-0.5 rounded border border-cream-200 text-xs">Maminčiny recepty</code> a u <em>Expiration</em> vyber např. <strong>1 year</strong> (nebo No expiration).</li>
+                    <li>V sekci <strong>Repository access</strong> vyber <em>Only select repositories</em> a zvol <strong>Maminciny-Recepty</strong>.</li>
+                    <li>Rozklikni <strong>Permissions &rarr; Repository permissions</strong>, najdi řádek <strong>Contents</strong> a změň ho na <strong>Read and write</strong>.</li>
+                    <li>Klikni dole na <strong>Generate token</strong>, zkopíruj kód začínající <code class="bg-white px-1.5 py-0.5 rounded border border-cream-200 text-xs">github_pat_...</code> a vlož ho níže.</li>
+                </ol>
+                <p class="text-xs text-stone-500 mt-3">Bezpečnost: Token se uloží <strong>pouze do paměti tohoto prohlížeče (localStorage)</strong> a nikam jinam se neposílá.</p>
+            </div>
+
+            <!-- Formulář nastavení -->
+            <form onsubmit="saveGithubConfig(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-stone-700 mb-1">Vlastník repozitáře (GitHub jméno)</label>
+                        <input type="text" id="ghOwner" required value="MamincinyRecepty" class="w-full min-h-[46px] px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-stone-700 mb-1">Název repozitáře</label>
+                        <input type="text" id="ghRepo" required value="Maminciny-Recepty" class="w-full min-h-[46px] px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-stone-700 mb-1">GitHub Personal Access Token *</label>
+                    <input type="password" id="ghToken" required placeholder="github_pat_..." class="w-full min-h-[46px] px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl font-mono text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                </div>
+
+                <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-cream-200">
+                    <button type="button" onclick="clearGithubConfig()" class="min-h-[44px] text-xs text-stone-500 hover:text-red-600 underline cursor-pointer">Smazat uložený token z prohlížeče</button>
+                    <div class="flex gap-3 w-full sm:w-auto justify-end">
+                        <button type="button" onclick="closeModal('githubSettingsModal')" class="min-h-[46px] px-4 py-2.5 rounded-xl border border-cream-200 text-stone-600 hover:bg-cream-100 font-medium text-sm cursor-pointer">Zavřít</button>
+                        <button type="submit" class="min-h-[46px] px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm cursor-pointer">Uložit nastavení</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFIKACE (MÍSTO ALERTU)                                       -->
+    <!-- ===================================================================== -->
+    <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-stone-900 text-white px-5 py-3.5 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-3 sm:max-w-md">
+        <span id="toastDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 flex-shrink-0"></span>
+        <span id="toastMessage">Zpráva</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- HLAVNÍ LOGIKA APLIKACE A DATABÁZE RECEPTŮ                             -->
+    <!-- ===================================================================== -->
+    <script>
+        // ===================================================================
+        // 1. DATABÁZE RECEPTŮ (TENTO BLOK SE AUTOMATICKY AKTUALIZUJE PŘI ULOŽENÍ)
+        // ===================================================================
+        /* RECIPES_DATA_START */
+        const DEFAULT_RECIPES = [
+            {
+                id: 1,
+                title: "Svíčková na smetaně podle maminky",
+                category: "Hlavní jídla",
+                prepTime: "120 min",
+                servings: 6,
+                imageUrl: "",
+                ingredients: [
+                    "800 g hovězího zadního (nebo falešné svíčkové)",
+                    "100 g uzené slaniny na prošpikování",
+                    "3 velké mrkve",
+                    "2 petržele",
+                    "0.5 menšího celeru",
+                    "2 střední cibule",
+                    "2 lžíce sádla",
+                    "2 lžíce cukru krupice na karamel",
+                    "1 lžíce plnotučné hořčice",
+                    "5 kuliček nového koření",
+                    "8 kuliček celého černého pepře",
+                    "3 bobkové listy",
+                    "500 ml hovězího vývaru",
+                    "250 ml smetany ke šlehání (33 %)",
+                    "2 lžíce hladké mouky",
+                    "Šťáva z půlky citronu, sůl a brusinky k podávání"
+                ],
+                steps: [
+                    "Slaninu nakrájejte na tenké špalíčky a nechte ji 15 minut v mrazáku, aby se s ní maso lépe špikovalo. Maso prošpikujte, osolte a opepřete.",
+                    "V hlubokém hrnci rozpalte sádlo a maso ze všech stran zprudka opečte, aby se zatáhlo. Pak ho vyjměte na talíř.",
+                    "Do výpeku vhoďte najemno nakrájenou cibuli a na kostičky nakrájenou kořenovou zeleninu. Restujte dozlatova.",
+                    "Přidejte cukr a nechte ho zkaramelizovat, vmíchejte hořčici, přidejte koření v sítku, vraťte maso a podlijte vývarem.",
+                    "Přiklopte pokličkou a duste v troubě vyhřáté na 160 °C asi 1,5 hodiny doměkka.",
+                    "Měkké maso a koření vyjměte. Zeleninu se šťávou rozmixujte tyčovým mixérem dohladka, přilijte smetanu rozmíchanou s moukou a 15 minut provařte. Dochuťte citronovou šťávou a solí."
+                ],
+                note: "Nejlepší je nechat omáčku rozležet do druhého dne. Podávejte s domácím houskovým knedlíkem, terčíkem citronu, šlehačkou a brusinkami."
+            },
+            {
+                id: 2,
+                title: "Poctivá domácí bramboračka s houbami",
+                category: "Polévky",
+                prepTime: "40 min",
+                servings: 4,
+                imageUrl: "",
+                ingredients: [
+                    "500 g brambor",
+                    "2 hrsti sušených nebo čerstvých lesních hub",
+                    "150 g kořenové zeleniny (mrkev, celer, petržel)",
+                    "1000 ml zeleninového vývaru nebo vody",
+                    "40 g másla",
+                    "2 lžíce hladké mouky",
+                    "2 stroužky česneku",
+                    "1 lžíce sušené majoránky",
+                    "1 lžička celého kmínu",
+                    "1 svazek čerstvé petrželky",
+                    "Sůl a čerstvě mletý černý pepř"
+                ],
+                steps: [
+                    "Sušené houby předem namočte alespoň na 30 minut do teplé vody. Brambory a kořenovou zeleninu očistěte a nakrájejte na kostičky.",
+                    "V hrnci rozpusťte máslo, přidejte nakrájenou kořenovou zeleninu a krátce orestujte.",
+                    "Zaprašte hladkou moukou a umíchejte světlou jíšku. Zalijte studeným vývarem a důkladně rozšlehejte metličkou.",
+                    "Přidejte brambory, scezené houby (i s trochou vody z hub), kmín, sůl a pepř. Vařte asi 20 minut do změknutí brambor.",
+                    "Nakonec do polévky prolisujte česnek, v dlaních promněte majoránku a vmíchejte nasekanou petrželku."
+                ],
+                note: "Majoránku před přidáním vždy promněte v dlaních, krásně se tak rozvoní."
+            },
+            {
+                id: 3,
+                title: "Kynuté borůvkové knedlíky s tvarohem",
+                category: "Hlavní jídla",
+                prepTime: "75 min",
+                servings: 4,
+                imageUrl: "",
+                ingredients: [
+                    "500 g polohrubé mouky",
+                    "250 ml vlažného mléka",
+                    "20 g čerstvého droždí",
+                    "1 vejce",
+                    "1 lžíce cukru krupice",
+                    "0.5 lžičky soli",
+                    "400 g čerstvých nebo mražených borůvek",
+                    "250 g tvrdého tvarohu na strouhání",
+                    "80 g rozpuštěného másla",
+                    "Moučkový cukr podle chuti"
+                ],
+                steps: [
+                    "Do vlažného mléka rozdrobte droždí, přidejte lžičku cukru a nechte na teplém místě vzejít kvásek (asi 10 minut).",
+                    "V míse smíchejte mouku, zbytek cukru, sůl, vejce a vzešlý kvásek. Vypracujte hladké, nelepivé těsto a nechte ho pod utěrkou 45 minut kynout.",
+                    "Z vykynutého těsta odkrajujte kousky, roztáhněte je na placičku, naplňte borůvkami a pečlivě zabalte do kuličky.",
+                    "Knedlíky vařte ve vroucí osolené vodě asi 8–10 minut (v polovině varu je otočte). Po vytažení je ihned propíchněte vidličkou, aby vyšla pára.",
+                    "Podávejte posypané strouhaným tvarohem, moučkovým cukrem a přelité rozpuštěným máslem."
+                ],
+                note: "Propíchnutí vidličkou hned po vytažení z hrnce zajistí, že se knedlíky nesrazí."
+            },
+            {
+                id: 4,
+                title: "Vláčný domácí jablečný závin (štrúdl)",
+                category: "Pečení",
+                prepTime: "45 min",
+                servings: 8,
+                imageUrl: "",
+                ingredients: [
+                    "1 balení chlazeného listového těsta (275 g)",
+                    "5 středně velkých jablek",
+                    "3 lžíce strouhanky (opražené nasucho na pánvi)",
+                    "3 lžíce třtinového cukru",
+                    "1 balíček vanilkového cukru",
+                    "1.5 lžičky mleté skořice",
+                    "1 hrst vlašských ořechů",
+                    "1 hrst rozinek (namočených v rumu)",
+                    "1 vejce na potření a moučkový cukr na posypání"
+                ],
+                steps: [
+                    "Troubu předehřejte na 190 °C a plech vyložte pečicím papírem. Strouhanku krátce opražte nasucho na pánvi dozlatova.",
+                    "Jablka oloupejte, zbavte jádřinců a nastrouhejte nahrubo (pokud jsou hodně šťavnatá, lehce z nich vymačkejte přebytečnou šťávu).",
+                    "Listové těsto rozviňte, střed posypte opraženou strouhankou (nasaje šťávu z jablek a těsto zůstane křupavé).",
+                    "Na strouhanku navrstvěte jablka, posypte je cukrem, skořicí, nasekanými ořechy a rozinkami.",
+                    "Okraje těsta přehněte přes náplň, opatrně zaviňte a přeneste švem dolů na plech. Potřete rozšlehaným vejcem a propíchejte vidličkou.",
+                    "Pečte asi 25–30 minut dozlatova. Po vychladnutí pocukrujte moučkovým cukrem."
+                ],
+                note: "Opražená strouhanka na másle dodá štrúdlu krásnou oříškovou chuť."
+            }
+        ];
+        /* RECIPES_DATA_END */
+
+        // ===================================================================
+        // 2. STAV APLIKACE, KATEGORIE A BEZPEČNOSTNÍ KONSTANTY
+        // ===================================================================
+        const CATEGORIES = ["Vše", "Hlavní jídla", "Polévky", "Dezerty", "Pečení", "Snídaně", "Saláty", "Nápoje"];
+        const STORAGE_KEY_GH = "maminciny_recepty_gh_config";
+        const SESSION_KEY_UNLOCKED = "maminciny_recepty_admin_unlocked";
+
+        // SHA-256 hash hesla pro správu receptů
+        const ADMIN_PASSWORD_HASH = "e7a069fc29b1f1c6b0e0c0d3d4a3a7a2b5617315e939a003684162880a4b8851";
+
+        // Pracovní kopie receptů v paměti
+        let recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+        let activeCategory = "Vše";
+        let searchQuery = "";
+        let isAdminMode = false;
+        let hasUnsavedChanges = false;
+        let recipeToDeleteId = null;
+
+        // Stav pro detail receptu (přepočet porcí)
+        let currentDetailRecipe = null;
+        let currentDetailServings = 4;
+
+        // ===================================================================
+        // 3. INICIALIZACE PO NAČTENÍ STRÁNKY
+        // ===================================================================
+        document.addEventListener("DOMContentLoaded", () => {
+            renderCategories();
+            renderRecipes();
+            loadGithubConfigToForm();
+
+            // Obnovení odemčeného stavu správy v rámci otevřené relace prohlížeče
+            if (sessionStorage.getItem(SESSION_KEY_UNLOCKED) === "true") {
+                setAdminMode(true);
+            }
+        });
+
+        // Upozornění při zavírání okna, pokud má uživatel neuložené změny
+        window.addEventListener("beforeunload", (e) => {
+            if (hasUnsavedChanges) {
+                e.preventDefault();
+                e.returnValue = "";
+            }
+        });
+
+        // ===================================================================
+        // 4. ZABEZPEČENÍ HESLEM (250476) A REŽIM SPRÁVY
+        // ===================================================================
+        async function computeSha256Hex(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+
+        function handleAdminButtonClick() {
+            if (isAdminMode) {
+                // Zamknout správu
+                setAdminMode(false);
+                sessionStorage.removeItem(SESSION_KEY_UNLOCKED);
+                showToast("Správa receptů byla uzamčena.");
+            } else {
+                // Otevřít modál pro zadání hesla
+                const input = document.getElementById("adminPasswordInput");
+                const errorMsg = document.getElementById("passwordErrorMsg");
+                input.value = "";
+                errorMsg.classList.add("hidden");
+                openModal("passwordModal");
+                setTimeout(() => input.focus(), 100);
+            }
+        }
+
+        async function handlePasswordSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById("adminPasswordInput");
+            const errorMsg = document.getElementById("passwordErrorMsg");
+            const card = document.getElementById("passwordModalCard");
+            const entered = input.value.trim();
+
+            let isValid = false;
+            try {
+                if (window.crypto && window.crypto.subtle) {
+                    const hashed = await computeSha256Hex(entered);
+                    isValid = (hashed === ADMIN_PASSWORD_HASH);
+                } else {
+                    // Záložní kontrola pro ne-HTTPS lokální soubory bez WebCrypto API
+                    isValid = (Number(entered) === 250476 && entered.length === 6);
+                }
+            } catch {
+                isValid = (Number(entered) === 250476 && entered.length === 6);
+            }
+
+            if (isValid) {
+                sessionStorage.setItem(SESSION_KEY_UNLOCKED, "true");
+                closeModal("passwordModal");
+                setAdminMode(true);
+                showToast("Režim správy odemčen! Nyní můžeš přidávat a mazat recepty.");
+            } else {
+                errorMsg.classList.remove("hidden");
+                input.value = "";
+                input.focus();
+                card.classList.remove("animate-shake");
+                void card.offsetWidth;
+                card.classList.add("animate-shake");
+            }
+        }
+
+        function setAdminMode(enabled) {
+            isAdminMode = enabled;
+            const toolbar = document.getElementById("adminToolbar");
+            const btn = document.getElementById("toggleAdminBtn");
+            const btnText = document.getElementById("toggleAdminText");
+            const lockIcon = document.getElementById("adminLockIcon");
+            const hintText = document.getElementById("adminHintText");
+
+            if (isAdminMode) {
+                toolbar.classList.remove("hidden");
+                hintText.classList.remove("hidden");
+                btn.classList.remove("bg-cream-100/80", "text-stone-700", "border-cream-300");
+                btn.classList.add("bg-stone-900", "text-white", "border-stone-900");
+                btnText.textContent = "Zamknout správu";
+                lockIcon.classList.remove("text-terracotta-600");
+                lockIcon.classList.add("text-emerald-400");
+                lockIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />`;
+            } else {
+                toolbar.classList.add("hidden");
+                hintText.classList.add("hidden");
+                btn.classList.add("bg-cream-100/80", "text-stone-700", "border-cream-300");
+                btn.classList.remove("bg-stone-900", "text-white", "border-stone-900");
+                btnText.textContent = "Správa receptů";
+                lockIcon.classList.add("text-terracotta-600");
+                lockIcon.classList.remove("text-emerald-400");
+                lockIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />`;
+            }
+
+            renderRecipes();
+        }
+
+        function markUnsavedChanges(unsaved) {
+            hasUnsavedChanges = unsaved;
+            const badge = document.getElementById("unsavedBadge");
+            if (unsaved) {
+                badge.classList.remove("hidden");
+            } else {
+                badge.classList.add("hidden");
+            }
+        }
+
+        // ===================================================================
+        // 5. VYKRESLENÍ KATEGORIÍ A KARET RECEPTŮ
+        // ===================================================================
+        function getCategoryVisuals(category) {
+            const map = {
+                "Hlavní jídla": { bg: "from-amber-100 to-orange-100", emoji: "🍲" },
+                "Polévky": { bg: "from-yellow-100 to-amber-100", emoji: "🥣" },
+                "Dezerty": { bg: "from-rose-100 to-pink-100", emoji: "🍰" },
+                "Pečení": { bg: "from-orange-100 to-amber-200/70", emoji: "🥐" },
+                "Snídaně": { bg: "from-lime-100 to-emerald-100", emoji: "🥞" },
+                "Saláty": { bg: "from-emerald-100 to-teal-100", emoji: "🥗" },
+                "Nápoje": { bg: "from-sky-100 to-indigo-100", emoji: "🍹" }
+            };
+            return map[category] || { bg: "from-cream-100 to-cream-200", emoji: "🍽️" };
+        }
+
+        function renderCategories() {
+            const container = document.getElementById("categoryContainer");
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === activeCategory;
+                const classes = isActive
+                    ? "bg-stone-900 text-white shadow-sm"
+                    : "bg-white text-stone-600 hover:bg-cream-200/70 border border-cream-200";
+                return `
+                    <button onclick="selectCategory('${cat}')" 
+                        class="min-h-[40px] px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-150 cursor-pointer flex-shrink-0 ${classes}">
+                        ${cat}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectCategory(category) {
+            activeCategory = category;
+            renderCategories();
+            renderRecipes();
+        }
+
+        function filterRecipes() {
+            const input = document.getElementById("searchInput");
+            searchQuery = input.value.trim().toLowerCase();
+            
+            const clearBtn = document.getElementById("clearSearchBtn");
+            if (searchQuery.length > 0) {
+                clearBtn.classList.remove("hidden");
+            } else {
+                clearBtn.classList.add("hidden");
+            }
+            renderRecipes();
+        }
+
+        function clearSearch() {
+            document.getElementById("searchInput").value = "";
+            filterRecipes();
+        }
+
+        function resetFilters() {
+            activeCategory = "Vše";
+            clearSearch();
+            renderCategories();
+            renderRecipes();
+        }
+
+        function renderRecipes() {
+            const grid = document.getElementById("recipesGrid");
+            const emptyState = document.getElementById("emptyState");
+            const countLabel = document.getElementById("recipeCount");
+
+            const filtered = recipes.filter(r => {
+                const matchesCategory = activeCategory === "Vše" || r.category === activeCategory;
+                if (!searchQuery) return matchesCategory;
+
+                const inTitle = r.title.toLowerCase().includes(searchQuery);
+                const inIngredients = r.ingredients.some(i => i.toLowerCase().includes(searchQuery));
+                return matchesCategory && (inTitle || inIngredients);
+            });
+
+            const count = filtered.length;
+            countLabel.textContent = count === 1
+                ? "Zobrazen 1 recept"
+                : (count >= 2 && count <= 4)
+                    ? `Zobrazeny ${count} recepty`
+                    : `Zobrazeno ${count} receptů`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                grid.classList.add("hidden");
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            grid.classList.remove("hidden");
+
+            grid.innerHTML = filtered.map(r => {
+                const previewIngredients = r.ingredients.slice(0, 4).join(", ") + (r.ingredients.length > 4 ? "..." : "");
+                const visuals = getCategoryVisuals(r.category);
+
+                // Horní vizuál karty (fotografie nebo jemný tematický pruh s ikonou)
+                const cardTopMedia = r.imageUrl && r.imageUrl.trim() !== ""
+                    ? `<div class="h-44 w-full bg-cream-100 overflow-hidden relative">
+                           <img src="${escapeHtml(r.imageUrl)}" alt="${escapeHtml(r.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.parentElement.style.display='none'">
+                       </div>`
+                    : `<div class="h-24 w-full bg-gradient-to-r ${visuals.bg} flex items-center justify-between px-6 border-b border-cream-200/60">
+                           <span class="text-3xl select-none" aria-hidden="true">${visuals.emoji}</span>
+                           <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-white/90 text-terracotta-700 shadow-xs">
+                               ${escapeHtml(r.category)}
+                           </span>
+                       </div>`;
+
+                const badgeInsideBody = r.imageUrl && r.imageUrl.trim() !== ""
+                    ? `<div class="flex items-center justify-between gap-2 mb-2.5">
+                           <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-cream-100 text-terracotta-700 border border-cream-200">
+                               ${escapeHtml(r.category)}
+                           </span>
+                           ${r.note ? `<span title="Obsahuje maminčin tip" class="text-amber-500 text-sm">★ Tip</span>` : ""}
+                       </div>`
+                    : (r.note ? `<div class="mb-1.5 text-xs font-medium text-amber-600">★ Obsahuje maminčin tip</div>` : "");
+                
+                // Ovládací tlačítka pro správu (zobrazí se pouze po odemčení heslem)
+                const adminActionsHtml = isAdminMode ? `
+                    <div class="px-4 sm:px-5 py-3 bg-cream-100/95 border-t border-cream-200 grid grid-cols-2 gap-2.5" onclick="event.stopPropagation()">
+                        <button onclick="openRecipeFormModal(${r.id})" class="min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-100 active:scale-[0.98] text-stone-800 border border-cream-300 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-terracotta-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                            Upravit
+                        </button>
+                        <button onclick="openDeleteConfirmModal(${r.id})" class="min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 active:scale-[0.98] text-red-700 border border-red-200 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                            Smazat
+                        </button>
+                    </div>
+                ` : "";
+
+                return `
+                    <article onclick="openRecipeDetail(${r.id})" 
+                        class="group bg-white rounded-3xl overflow-hidden border border-cream-200 shadow-sm hover:shadow-xl sm:hover:-translate-y-1 active:scale-[0.99] transition-all duration-200 cursor-pointer flex flex-col justify-between">
+                        ${cardTopMedia}
+                        <div class="p-5 sm:p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                ${badgeInsideBody}
+                                
+                                <h3 class="font-serif text-lg sm:text-xl font-bold text-stone-900 group-hover:text-terracotta-600 transition-colors line-clamp-2 mb-2.5">
+                                    ${escapeHtml(r.title)}
+                                </h3>
+                                
+                                <p class="text-xs sm:text-sm text-stone-500 line-clamp-3 leading-relaxed mb-4">
+                                    <strong class="text-stone-600 font-medium">Suroviny:</strong> ${escapeHtml(previewIngredients)}
+                                </p>
+                            </div>
+                            
+                            <div class="pt-3.5 border-t border-cream-100 flex items-center justify-between text-xs font-medium text-stone-600">
+                                <span class="flex items-center gap-1.5">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-terracotta-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    ${escapeHtml(r.prepTime)}
+                                </span>
+                                <span class="flex items-center gap-1.5">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-terracotta-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                    ${r.servings} porce
+                                </span>
+                            </div>
+                        </div>
+                        ${adminActionsHtml}
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // ===================================================================
+        // 6. DETAIL RECEPTU A PŘEPOČET PORCÍ
+        // ===================================================================
+        function openRecipeDetail(id) {
+            const recipe = recipes.find(r => r.id === id);
+            if (!recipe) return;
+
+            currentDetailRecipe = recipe;
+            currentDetailServings = Number(recipe.servings) || 4;
+
+            // Volitelná fotka v detailu
+            const imgWrapper = document.getElementById("detailImageWrapper");
+            const imgEl = document.getElementById("detailImage");
+            if (recipe.imageUrl && recipe.imageUrl.trim() !== "") {
+                imgEl.src = recipe.imageUrl;
+                imgEl.alt = recipe.title;
+                imgWrapper.classList.remove("hidden");
+            } else {
+                imgWrapper.classList.add("hidden");
+            }
+
+            document.getElementById("detailCategory").textContent = recipe.category;
+            document.getElementById("detailTitle").textContent = recipe.title;
+            document.getElementById("detailTime").textContent = recipe.prepTime;
+
+            // Poznámka / tip
+            const noteBox = document.getElementById("detailNoteBox");
+            if (recipe.note && recipe.note.trim() !== "") {
+                document.getElementById("detailNoteText").textContent = recipe.note;
+                noteBox.classList.remove("hidden");
+            } else {
+                noteBox.classList.add("hidden");
+            }
+
+            // Očíslovaný postup
+            const stepsList = document.getElementById("detailSteps");
+            stepsList.innerHTML = recipe.steps.map((step, idx) => `
+                <li class="flex gap-3.5">
+                    <span class="flex-shrink-0 w-7 h-7 rounded-full bg-terracotta-500 text-white text-sm font-bold flex items-center justify-center mt-0.5 shadow-sm">
+                        ${idx + 1}
+                    </span>
+                    <p class="text-stone-700">${escapeHtml(step)}</p>
+                </li>
+            `).join("");
+
+            renderDetailIngredients();
+            openModal("recipeDetailModal");
+        }
+
+        function changeDetailServings(delta) {
+            if (!currentDetailRecipe) return;
+            const next = currentDetailServings + delta;
+            if (next < 1 || next > 100) return;
+            currentDetailServings = next;
+            renderDetailIngredients();
+        }
+
+        function renderDetailIngredients() {
+            const baseServings = Number(currentDetailRecipe.servings) || 4;
+            const ratio = currentDetailServings / baseServings;
+
+            document.getElementById("detailServingsCount").textContent = currentDetailServings;
+            const scaledBadge = document.getElementById("scaledBadge");
+            if (currentDetailServings !== baseServings) {
+                scaledBadge.classList.remove("hidden");
+            } else {
+                scaledBadge.classList.add("hidden");
+            }
+
+            const list = document.getElementById("detailIngredients");
+            list.innerHTML = currentDetailRecipe.ingredients.map(rawLine => {
+                const scaledLine = scaleIngredientLine(rawLine, ratio);
+                return `
+                    <li>
+                        <label class="min-h-[36px] flex items-start gap-3 py-0.5 cursor-pointer select-none group">
+                            <input type="checkbox" class="ingredient-checkbox mt-1 h-5 w-5 rounded border-stone-300 text-terracotta-500 focus:ring-terracotta-500 cursor-pointer flex-shrink-0">
+                            <span class="transition-colors group-hover:text-stone-900">${escapeHtml(scaledLine)}</span>
+                        </label>
+                    </li>
+                `;
+            }).join("");
+        }
+
+        // Inteligentní přepočet čísla na začátku ingredience (např. "400 g brambor" -> "600 g brambor")
+        function scaleIngredientLine(line, ratio) {
+            if (ratio === 1) return line;
+            const match = line.match(/^(\d+(?:[.,]\d+)?)\s*(.*)$/);
+            if (!match) return line;
+
+            const originalNum = parseFloat(match[1].replace(",", "."));
+            const rest = match[2];
+            const scaled = originalNum * ratio;
+
+            const formatted = Number.isInteger(scaled)
+                ? scaled.toString()
+                : (Math.round(scaled * 10) / 10).toString().replace(".", ",");
+
+            return `${formatted} ${rest}`;
+        }
+
+        // ===================================================================
+        // 7. PŘIDÁNÍ, ÚPRAVA A MAZÁNÍ RECEPTŮ (CHRÁNĚNO REŽIMEM SPRÁVY)
+        // ===================================================================
+        function openRecipeFormModal(editId = null) {
+            if (!isAdminMode) {
+                handleAdminButtonClick();
+                return;
+            }
+
+            const form = document.getElementById("recipeForm");
+            form.reset();
+
+            if (editId !== null) {
+                const recipe = recipes.find(r => r.id === editId);
+                if (!recipe) return;
+
+                document.getElementById("formModalTitle").textContent = "Upravit recept";
+                document.getElementById("editRecipeId").value = recipe.id;
+                document.getElementById("fieldTitle").value = recipe.title;
+                document.getElementById("fieldCategory").value = recipe.category;
+                document.getElementById("fieldTime").value = recipe.prepTime;
+                document.getElementById("fieldServings").value = recipe.servings;
+                document.getElementById("fieldImage").value = recipe.imageUrl || "";
+                document.getElementById("fieldIngredients").value = recipe.ingredients.join("\n");
+                document.getElementById("fieldSteps").value = recipe.steps.join("\n");
+                document.getElementById("fieldNote").value = recipe.note || "";
+            } else {
+                document.getElementById("formModalTitle").textContent = "Přidat nový recept";
+                document.getElementById("editRecipeId").value = "";
+                document.getElementById("fieldServings").value = 4;
+            }
+
+            openModal("recipeFormModal");
+        }
+
+        function handleRecipeFormSubmit(event) {
+            event.preventDefault();
+            if (!isAdminMode) return;
+
+            const editIdRaw = document.getElementById("editRecipeId").value;
+            const title = document.getElementById("fieldTitle").value.trim();
+            const category = document.getElementById("fieldCategory").value;
+            const prepTime = document.getElementById("fieldTime").value.trim();
+            const servings = parseInt(document.getElementById("fieldServings").value, 10) || 4;
+            const imageUrl = document.getElementById("fieldImage").value.trim();
+            const note = document.getElementById("fieldNote").value.trim();
+
+            const ingredients = document.getElementById("fieldIngredients").value
+                .split("\n")
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            const steps = document.getElementById("fieldSteps").value
+                .split("\n")
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            if (ingredients.length === 0 || steps.length === 0) {
+                showToast("Vyplň prosím alespoň jednu ingredienci a jeden krok postupu.", "error");
+                return;
+            }
+
+            if (editIdRaw !== "") {
+                const id = Number(editIdRaw);
+                const index = recipes.findIndex(r => r.id === id);
+                if (index !== -1) {
+                    recipes[index] = { id, title, category, prepTime, servings, imageUrl, ingredients, steps, note };
+                    showToast("Recept byl upraven. Nezapomeň kliknout na Uložit na GitHub.");
+                }
+            } else {
+                const newId = recipes.length > 0 ? Math.max(...recipes.map(r => r.id)) + 1 : 1;
+                recipes.unshift({ id: newId, title, category, prepTime, servings, imageUrl, ingredients, steps, note });
+                showToast("Nový recept přidán! Nezapomeň kliknout na Uložit na GitHub.");
+            }
+
+            markUnsavedChanges(true);
+            renderRecipes();
+            closeModal("recipeFormModal");
+        }
+
+        function openDeleteConfirmModal(id) {
+            if (!isAdminMode) {
+                handleAdminButtonClick();
+                return;
+            }
+
+            const recipe = recipes.find(r => r.id === id);
+            if (!recipe) return;
+
+            recipeToDeleteId = id;
+            document.getElementById("deleteTargetName").textContent = `„${recipe.title}“`;
+            openModal("deleteConfirmModal");
+        }
+
+        function confirmDeleteRecipe() {
+            if (!isAdminMode || recipeToDeleteId === null) return;
+            recipes = recipes.filter(r => r.id !== recipeToDeleteId);
+            recipeToDeleteId = null;
+
+            markUnsavedChanges(true);
+            renderRecipes();
+            closeModal("deleteConfirmModal");
+            showToast("Recept byl smazán. Klikni na Uložit na GitHub.");
+        }
+
+        // ===================================================================
+        // 8. GENEROVÁNÍ AKTUALIZOVANÉHO HTML SOUBORU (SPOLU S RECEPTY)
+        // ===================================================================
+        function buildUpdatedHtmlString() {
+            // Načteme kompletní aktuální zdrojový kód dokumentu
+            let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+            // Zavřeme případně otevřená modální okna v generovaném HTML
+            const modalsToHide = ["recipeDetailModal", "passwordModal", "recipeFormModal", "deleteConfirmModal", "githubSettingsModal"];
+            modalsToHide.forEach(modalId => {
+                const openPattern = new RegExp(`id="${modalId}" class="fixed inset-0 z-50 overflow-y-auto`, "g");
+                html = html.replace(openPattern, `id="${modalId}" class="fixed inset-0 z-50 hidden overflow-y-auto`);
+            });
+
+            // Skryjeme administrátorskou lištu a nápovědu v čistém uloženém souboru (výchozí uzamčený stav)
+            html = html.replace('id="adminToolbar" class="bg-stone-900', 'id="adminToolbar" class="hidden bg-stone-900');
+            html = html.replace('id="unsavedBadge" class="inline-flex', 'id="unsavedBadge" class="hidden inline-flex');
+            html = html.replace('id="adminHintText" class="text-terracotta-600', 'id="adminHintText" class="hidden text-terracotta-600');
+            html = html.replace('>Zamknout správu<', '>Správa receptů<');
+
+            // Spolehlivá náhrada datového bloku mezi značkami RECIPES_DATA_START a RECIPES_DATA_END
+            const formattedRecipes = JSON.stringify(recipes, null, 12);
+            const newDataBlock = `/* RECIPES_DATA_START */\n        const DEFAULT_RECIPES = ${formattedRecipes};\n        /* RECIPES_DATA_END */`;
+
+            const blockRegex = /\/\* RECIPES_DATA_START \*\/[\s\S]*?\/\* RECIPES_DATA_END \*\//;
+            if (!blockRegex.test(html)) {
+                throw new Error("Nepodařilo se najít datový blok receptů v šabloně.");
+            }
+
+            return html.replace(blockRegex, newDataBlock);
+        }
+
+        // ZPŮSOB B: Stažení hotového souboru index.html
+        function downloadUpdatedHtml() {
+            try {
+                const updatedHtml = buildUpdatedHtmlString();
+                const blob = new Blob([updatedHtml], { type: "text/html;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "index.html";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                markUnsavedChanges(false);
+                showToast("Soubor index.html se stáhl! Nahraj ho do repozitáře na GitHubu.");
+            } catch (err) {
+                showToast("Chyba při generování souboru: " + err.message, "error");
+            }
+        }
+
+        // ===================================================================
+        // 9. ZPŮSOB A: PŘÍMÉ ULOŽENÍ NA GITHUB JEDNÍM KLIKNUTÍM (REST API)
+        // ===================================================================
+        function getGithubConfig() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_GH);
+                return raw ? JSON.parse(raw) : { owner: "MamincinyRecepty", repo: "Maminciny-Recepty", token: "" };
+            } catch {
+                return { owner: "MamincinyRecepty", repo: "Maminciny-Recepty", token: "" };
+            }
+        }
+
+        function loadGithubConfigToForm() {
+            const cfg = getGithubConfig();
+            document.getElementById("ghOwner").value = cfg.owner || "MamincinyRecepty";
+            document.getElementById("ghRepo").value = cfg.repo || "Maminciny-Recepty";
+            document.getElementById("ghToken").value = cfg.token || "";
+        }
+
+        function openGithubSettingsModal() {
+            loadGithubConfigToForm();
+            openModal("githubSettingsModal");
+        }
+
+        function saveGithubConfig(event) {
+            event.preventDefault();
+            const owner = document.getElementById("ghOwner").value.trim();
+            const repo = document.getElementById("ghRepo").value.trim();
+            const token = document.getElementById("ghToken").value.trim();
+
+            localStorage.setItem(STORAGE_KEY_GH, JSON.stringify({ owner, repo, token }));
+            closeModal("githubSettingsModal");
+            showToast("Nastavení GitHubu bylo uloženo do prohlížeče.");
+        }
+
+        function clearGithubConfig() {
+            localStorage.removeItem(STORAGE_KEY_GH);
+            document.getElementById("ghToken").value = "";
+            showToast("Uložený GitHub token byl smazán.");
+        }
+
+        // Kódování UTF-8 řetězce do Base64 (nutné pro české znaky v GitHub API)
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binary = "";
+            for (let i = 0; i < bytes.byteLength; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary);
+        }
+
+        async function saveDirectlyToGithub() {
+            const cfg = getGithubConfig();
+            if (!cfg.token) {
+                showToast("Nejprve zadej svůj GitHub token v nastavení.", "error");
+                openGithubSettingsModal();
+                return;
+            }
+
+            const btn = document.getElementById("saveGithubBtn");
+            const btnText = document.getElementById("saveGithubBtnText");
+            const originalText = btnText.textContent;
+
+            try {
+                btn.disabled = true;
+                btn.classList.add("opacity-75");
+                btnText.textContent = "Ukládám na GitHub...";
+
+                const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/index.html`;
+                const headers = {
+                    "Authorization": `Bearer ${cfg.token}`,
+                    "Accept": "application/vnd.github+json",
+                    "Content-Type": "application/json"
+                };
+
+                // 1. Získáme aktuální SHA hash souboru index.html na GitHubu
+                let currentSha = null;
+                const getRes = await fetch(apiUrl, { headers });
+                if (getRes.ok) {
+                    const fileData = await getRes.json();
+                    currentSha = fileData.sha;
+                } else if (getRes.status !== 404) {
+                    const errData = await getRes.json().catch(() => ({}));
+                    throw new Error(errData.message || `Chyba připojení (${getRes.status})`);
+                }
+
+                // 2. Sestavíme nový obsah index.html a zakódujeme ho do Base64
+                const updatedHtml = buildUpdatedHtmlString();
+                const base64Content = utf8ToBase64(updatedHtml);
+
+                // 3. Odešleme aktualizovaný soubor přes PUT požadavek
+                const bodyPayload = {
+                    message: `Aktualizace receptů (${new Date().toLocaleDateString("cs-CZ")})`,
+                    content: base64Content
+                };
+                if (currentSha) {
+                    bodyPayload.sha = currentSha;
+                }
+
+                const putRes = await fetch(apiUrl, {
+                    method: "PUT",
+                    headers,
+                    body: JSON.stringify(bodyPayload)
+                });
+
+                if (!putRes.ok) {
+                    const errData = await putRes.json().catch(() => ({}));
+                    throw new Error(errData.message || `Nepodařilo se uložit soubor (${putRes.status})`);
+                }
+
+                markUnsavedChanges(false);
+                showToast("Hotovo! Recepty jsou uložené na GitHubu (web se aktualizuje za cca 1 minutu).");
+            } catch (err) {
+                console.error(err);
+                showToast("Chyba při ukládání na GitHub: " + err.message, "error");
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove("opacity-75");
+                btnText.textContent = originalText;
+            }
+        }
+
+        // ===================================================================
+        // 10. POMOCNÉ FUNKCE PRO MODÁLNÍ OKNA A NOTIFIKACE
+        // ===================================================================
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        function closeModalOnBackdrop(event, id) {
+            if (event.target.id === id) {
+                closeModal(id);
+            }
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeModal("recipeDetailModal");
+                closeModal("passwordModal");
+                closeModal("recipeFormModal");
+                closeModal("deleteConfirmModal");
+                closeModal("githubSettingsModal");
+            }
+        });
+
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = String(text);
+            return div.innerHTML;
+        }
+
+        let toastTimeout;
+        function showToast(message, type = "success") {
+            const toast = document.getElementById("toast");
+            const dot = document.getElementById("toastDot");
+            document.getElementById("toastMessage").textContent = message;
+
+            if (type === "error") {
+                dot.classList.remove("bg-emerald-400");
+                dot.classList.add("bg-red-400");
+            } else {
+                dot.classList.remove("bg-red-400");
+                dot.classList.add("bg-emerald-400");
+            }
+
+            toast.classList.remove("translate-y-24", "opacity-0");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("translate-y-24", "opacity-0");
+            }, 4200);
+        }
+    </script>
+</body>
+</html>
