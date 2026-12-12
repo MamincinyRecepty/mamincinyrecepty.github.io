@@ -587,7 +587,9 @@
             width: 100%;
             max-width: 680px;
             max-height: 92vh;
+            max-height: 92dvh;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
             border-radius: 24px 24px 0 0;
             border: 1px solid var(--border);
             box-shadow: var(--shadow-lg);
@@ -607,11 +609,13 @@
         }
 
         .modal-close {
-            position: absolute;
-            top: 14px;
-            right: 14px;
+            position: sticky;
+            top: 10px;
+            float: none;
+            margin: 10px 10px -54px auto;
             width: 44px;
             height: 44px;
+            flex-shrink: 0;
             border-radius: 50%;
             border: 1px solid var(--border);
             background: var(--surface);
@@ -803,6 +807,11 @@
         /* Formuláře */
         .modal-padded {
             padding: 24px;
+        }
+
+        /* Křížek v oknech s vnitřním odsazením (24px) zůstane v rohu */
+        .modal-padded .modal-close {
+            margin: -14px -14px -30px auto;
         }
 
         .form-group {
@@ -1019,7 +1028,7 @@
     "steps": [
       "Zeleninu nakrájíme nadrobno a orestujeme na olivovém oleji.",
       "Přidáme mleté maso, opečeme dozlatova a podlijeme červeným vínem.",
-      "Po odpaření alkoholu přidáme loupaná rajčata, sůl, pepř, muškátový oříšek.",
+      "Po odpaření alkoholu přidáme loupaná rajčata, sůl, pepř a muškátový oříšek.",
       "Dusíme na mírném ohni alespoň 60 minut, ke konci zjemníme mlékem."
     ]
   },
@@ -1125,7 +1134,7 @@
   },
   {
     "id": 6,
-    "title": "Sladkokyselá polévka",
+    "title": "Pálivo-kyselá polévka",
     "category": "Polévky",
     "prepTime": "15 min",
     "servings": 4,
@@ -1381,7 +1390,7 @@
             <h3 id="recipeFormTitle" class="section-heading" style="font-size: 1.5rem; margin-bottom: 18px; padding-right: 44px;">Upravit recept</h3>
 
             <form id="recipeForm" onsubmit="submitRecipeForm(event)">
-                <input type="hidden" id="editRecipeId" value="1">
+                <input type="hidden" id="editRecipeId" value="6">
 
                 <div class="form-group">
                     <label class="form-label" for="fieldTitle">Název receptu *</label>
@@ -1395,6 +1404,7 @@
                             <option value="Hlavní jídla">Hlavní jídla</option>
                             <option value="Polévky">Polévky</option>
                             <option value="Dezerty">Dezerty</option>
+                            <option value="Cukroví">Cukroví</option>
                             <option value="Nápoje">Nápoje</option>
                             <option value="Ostatní">Ostatní</option>
                         </select>
@@ -1521,14 +1531,14 @@ Přidáme maso a necháme zatáhnout."></textarea>
     <!-- =================================================================== -->
     <div id="toast" class="toast" role="status" aria-live="polite">
         <span id="toastDot" class="toast-dot"></span>
-        <span id="toastText">Recept uložen v prohlížeči. Nezapomeň kliknout na „Uložit na GitHub“ nebo „Stáhnout index.html“.</span>
+        <span id="toastText">Správa receptů odemčena.</span>
     </div>
 
     <!-- =================================================================== -->
     <!-- JAVASCRIPT LOGIKA APLIKACE                                          -->
     <!-- =================================================================== -->
     <script>
-        const CATEGORIES = ["Vše", "Hlavní jídla", "Polévky", "Dezerty", "Nápoje", "Ostatní"];
+        const CATEGORIES = ["Vše", "Hlavní jídla", "Polévky", "Dezerty", "Cukroví", "Nápoje", "Ostatní"];
         const ADMIN_PIN = "250476";
         const SESSION_UNLOCK_KEY = "maminciny_recepty_unlocked";
         const STORAGE_GH_KEY = "maminciny_recepty_github";
@@ -1690,6 +1700,7 @@ Přidáme maso a necháme zatáhnout."></textarea>
                 "Hlavní jídla": "🍲",
                 "Polévky": "🥣",
                 "Dezerty": "🍰",
+                "Cukroví": "🍪",
                 "Nápoje": "🍹",
                 "Ostatní": "🍽️"
             };
