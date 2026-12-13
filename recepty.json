@@ -30,6 +30,7 @@
     "category": "Cukroví",
     "prepTime": "30 min",
     "servings": 3,
+    "servingsUnit": "plechy",
     "url": "",
     "ingredients": [
       "60g másla",
@@ -49,8 +50,7 @@
       "Pečte v troubě vyhřáté na 200°C zhruba 5 minut.",
       "Ihned po vytažení z trouby perníčky potřete rozšlehaným vejcem.",
       "Po vychladnutí je zdobte lesklou polevou utřenou z bílku a třikrát prosátého moučkového cukru."
-    ],
-    "servingsUnit": "porce"
+    ]
   },
   {
     "id": 10,
