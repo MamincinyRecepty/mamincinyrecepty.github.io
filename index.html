@@ -818,6 +818,16 @@
             margin-bottom: 16px;
         }
 
+        .servings-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .servings-fields .form-control {
+            min-width: 0;
+        }
+
         .form-row-2 {
             display: grid;
             grid-template-columns: 1fr;
@@ -1002,305 +1012,7 @@
 <style></style><style></style></head>
 <body style="">
 
-    <!-- =================================================================== -->
-    <!-- DATABÁZE RECEPTŮ VLOŽENÁ PŘÍMO V HTML (#recipes-data)               -->
-    <!-- =================================================================== -->
-    <script id="recipes-data" type="application/json">[
-  {
-    "id": 12,
-    "title": "Výpečky",
-    "category": "Hlavní jídla",
-    "prepTime": "20 min",
-    "servings": 10,
-    "url": "",
-    "ingredients": [
-      "2kg vepřového bůčku bez kosti",
-      "200g uzené bílé slaniny, na kostičky",
-      "4 cibule, nakrájené nahrubo",
-      "stroužky z 1 palice česneku, na plátky",
-      "2 Ižičky kmínu",
-      "2 lžičky drceného pepře",
-      "250ml světlého piva a sůl"
-    ],
-    "steps": [
-      "Bůček nakrájejte na kostky o hraně 1,5 cm. Promíchejte ho s ostatními přísada-mi a v pekáči zakrytém alobalem nechte přes noc do chladu rozležet.",
-      "Stále zakryté dejte do trouby, zapněte ji na 170°C a pečte zvolna asi 2 hodiny doměkka. Podle potřeby můžete podlít vodou.",
-      "Odkryjte, maso podrťte šťouchadlem na brambory a pečte ještě 20 minut dozlatova.",
-      "Přendejte do uzavíratelné nádoby a za-lijte vypečeným tukem i šťávou z pekáče. Dejte ztuhnout do chladu.",
-      "Mažte na chleba a podávejte s feferonkou či okurkou."
-    ]
-  },
-  {
-    "id": 11,
-    "title": "Perníčky",
-    "category": "Cukroví",
-    "prepTime": "30 min",
-    "servings": 3,
-    "url": "",
-    "ingredients": [
-      "60g másla",
-      "60g moučkového cukru",
-      "1 vejce + vejce na potření perníčků",
-      "2 lžíce medu",
-      "30g čokolády na vaření, nastrouhané",
-      "2 lžíce kakaa holandského typu",
-      "250g hladké mouky",
-      "1/2 balíčku prášku do perníku"
-    ],
-    "steps": [
-      "Máslo utřete s cukrem a vejcem, po pár minutách přidejte med, kakao a čokoládu.",
-      "V jiné míse smíchejte mouku s práškem do perníku a pak postupně přisypávejte k vaječné směsi.",
-      "Vypracujte hladké těsto a rozválejte ho na sílu asi půl centimetru.",
-      "Vykrajujte perníčky a dávejte na plech vyložený pečicím papírem.",
-      "Pečte v troubě vyhřáté na 200°C zhruba 5 minut.",
-      "Ihned po vytažení z trouby perníčky potřete rozšlehaným vejcem.",
-      "Po vychladnutí je zdobte lesklou polevou utřenou z bílku a třikrát prosátého moučkového cukru."
-    ]
-  },
-  {
-    "id": 10,
-    "title": "Skořicové rohlíčky",
-    "category": "Cukroví",
-    "prepTime": "30 min",
-    "servings": 4,
-    "url": "",
-    "ingredients": [
-      "100 g mandlí",
-      "200 g hl.mouky",
-      "80 g moučk.cukru",
-      "175 g másla",
-      "špetka soli",
-      "1 lžička skořice",
-      "OBALENÍ ↓",
-      "50 g moučk.cukru",
-      "1 lžička skořice"
-    ],
-    "steps": [
-      "Z mandli (krátce povařené, oloupané a jemně namleté), mouky, másla, moučkového cukru, soli a 1 lžičky skořice připravíme těsto.",
-      "Hotové rohlíčky pečeme v troubě předehřáté na 200 °C dozlatova (asi 10-12min).",
-      "Ještě teplé obalujeme ve směsi cukru a skořice."
-    ]
-  },
-  {
-    "id": 9,
-    "title": "Žloutkové řezy",
-    "category": "Cukroví",
-    "prepTime": "50 min",
-    "servings": 4,
-    "url": "",
-    "ingredients": [
-      "210g hladké mouky",
-      "140g másla + na vymazání plechu",
-      "70g moučkového cukru",
-      "1 vejce",
-      "1 vanilkový cukr",
-      "špetka soli",
-      "POLEVA ↓",
-      "3-4 Ižíce rybízové (nebo jiné kyselé) zavařeniny",
-      "2 žloutky + 1 vejce",
-      "120g moučkového cukru",
-      "1 vanilkový cukr",
-      "1 lžička rumu tuzemáku"
-    ],
-    "steps": [
-      "Z mouky, másla, cukru, vejce a vanilkového cukru a špetky soli vypracujte těsto a ve fólii ho nechte nejméně hodinu odpočinout.",
-      "Troubu rozpalte na 150°C a vymažte plech.",
-      "Těsto trochu rozválejte, namačkejte ho na celý plech a válečkem zarovnejte.",
-      "Pečte do světlerůžova a nechte vychladnout. Potom těsto potřete velmi tenkou vrstvou marmelády.",
-      "Vyšlehejte suroviny na polevu, naneste rovnoměrně na těsto potřené marmeládou.",
-      "Sušte v troubě při nízké teplotě, aby poleva při krájení nepraskala.",
-      "Nakrájejte tenkým nožem."
-    ]
-  },
-  {
-    "id": 8,
-    "title": "Vanilkové rohlíčky",
-    "category": "Cukroví",
-    "prepTime": "30 min",
-    "servings": 4,
-    "url": "",
-    "ingredients": [
-      "170g másla (studeného)",
-      "50g moučkového cukru",
-      "210g hladké mouky",
-      "80g mletých vlašských ořechů",
-      "špetka soli",
-      "vanilkový cukr nebo cukr s pravou vanilkou na obalení"
-    ],
-    "steps": [
-      "Máslo nakrájejte na kostičky a zpracujte s ostatními surovinami v pevné těsto (pracujte rychle, aby máslo nepovolilo). Těsto nechte v chladu několik hodin odpočinout. Před zpracováním ho nechte dojít pokojové teploty. Pak z něj odkrajujte kousky; nejběžnější způsob je vytvářet válečky a ty potom ohnout do tvaru rohlíčků.",
-      "Troubu předehřejte na 180°C. Rohlíčky klaďte na plech a pečte zhruba 12 minut. Po upečení je nechte na plechu krátce zchladnout a potom je, ještě teplé, obalujte ve vanilkovém cukru."
-    ]
-  },
-  {
-    "id": 7,
-    "title": "Linecké",
-    "category": "Cukroví",
-    "prepTime": "40 min",
-    "servings": 4,
-    "url": "",
-    "ingredients": [
-      "210g Hladké mouky",
-      "70g Moučkového cukru",
-      "140g Másla",
-      "2 Žloutky",
-      "Kúra z jednoho citronu",
-      "Marmeláda"
-    ],
-    "steps": [
-      "Prosijte mouku na vál, přidejte cukr, más-lo, žloutky i citronovou kůru. Co nejrychleji zpracujte hladké těsto. Zabalte ho do fólie a nechte hodinu odpočívat v lednici.",
-      "Předehřejte troubu na 180, horkovzduš-nou na 160 stupňů. Z těsta vyválejte plát silný asi 2mm, vypichujte tvary (polovina jich má mít uprostřed kolečko) a nožem je přenášejte na plech. Pečte dozlatova; trvá to tak osm minut. Vychladlé cukroví slepuj-te zavařeninou a pocukrujte."
-    ]
-  },
-  {
-    "id": 1,
-    "title": "Boloňéze",
-    "category": "Hlavní jídla",
-    "prepTime": "90 min",
-    "servings": 4,
-    "url": "https://www.recepty.cz/recept/bolonske-spagety-1664341",
-    "ingredients": [
-      "3 ks mrkev",
-      "5 snítek řapíkatý celer",
-      "olivový olej",
-      "450 g mleté maso",
-      "150 ml červené víno",
-      "400 g nakládaná loupaná rajčata v plechovce",
-      "100 ml mléko",
-      "muškátový oříšek podle chuti",
-      "sůl",
-      "pepř mletý"
-    ],
-    "steps": [
-      "Zeleninu nakrájíme nadrobno a orestujeme na olivovém oleji.",
-      "Přidáme mleté maso, opečeme dozlatova a podlijeme červeným vínem.",
-      "Po odpaření alkoholu přidáme loupaná rajčata, sůl, pepř a muškátový oříšek.",
-      "Dusíme na mírném ohni alespoň 60 minut, ke konci zjemníme mlékem."
-    ]
-  },
-  {
-    "id": 2,
-    "title": "Brownies",
-    "category": "Dezerty",
-    "prepTime": "45 min",
-    "servings": 8,
-    "url": "https://www.apetitonline.cz/recept/cokoladove-brownies",
-    "ingredients": [
-      "350 g 70% tmavá čokoláda",
-      "250 g máslo (plus trochu na vymazání)",
-      "3 ks vejce",
-      "250 g krupicový cukr",
-      "85 g hladká pšeničná mouka",
-      "1 ČL kypřicí prášek do pečiva"
-    ],
-    "steps": [
-      "Čokoládu nalámeme a rozpustíme ve vodní lázni spolu s máslem.",
-      "Vejce vyšleháme s krupicovým cukrem do světlé pěny a vmícháme vlažnou čokoládovou směs.",
-      "Opatrně zapracujeme prosátou hladkou mouku smíchanou s kypřicím práškem.",
-      "Těsto nalijeme do vymazané a pečicím papírem vyložené formy a pečeme při 180 °C asi 25 minut, aby střed zůstal vláčný."
-    ]
-  },
-  {
-    "id": 3,
-    "title": "Rajská",
-    "category": "Polévky",
-    "prepTime": "45 min",
-    "servings": 4,
-    "url": "",
-    "ingredients": [
-      "400 g konzervovaných rajčat",
-      "200 g čerstvých loupaných rajčat bez semen",
-      "1 rajčatový protlak (plechovka)",
-      "1,5 větší cibule",
-      "3 stroužky česneku",
-      "čerstvá bazalka",
-      "2 bobkové listy",
-      "muškátový oříšek",
-      "100 ml smetana na vaření",
-      "sůl a pepř"
-    ],
-    "steps": [
-      "Nadrobno nakrájenou cibuli zpěníme na oleji či másle, přidáme česnek a krátce orestujeme rajčatový protlak.",
-      "Přidáme konzervovaná i čerstvá loupaná rajčata, bobkové listy, sůl, pepř a špetku muškátového oříšku.",
-      "Povaříme asi 25–30 minut do změknutí a propojení chutí.",
-      "Vyjmeme bobkové listy, omáčku rozmixujeme dohladka, zjemníme smetanou na vaření a dochutíme nasekanou bazalkou."
-    ]
-  },
-  {
-    "id": 4,
-    "title": "Butter chicken",
-    "category": "Hlavní jídla",
-    "prepTime": "45 min",
-    "servings": 4,
-    "url": "https://fresh.iprima.cz/recepty/indicke-butter-chicken",
-    "ingredients": [
-      "500 g kuřecí maso",
-      "400 g krájená rajčata",
-      "70 g másla",
-      "1 ks bílá cibule",
-      "2 stroužky česneku",
-      "1 lžíce zázvoru",
-      "1 lžička římský kmín",
-      "2 lžičky kurkuma",
-      "1 lžička mletý kardamom",
-      "trochu mleté skořice",
-      "150 ml smetana ke šlehání",
-      "čerstvý koriandr",
-      "trochu kajenského pepře"
-    ],
-    "steps": [
-      "Na části másla orestujeme nadrobno nakrájenou bílou cibuli, česnek a nastrouhaný zázvor.",
-      "Přidáme římský kmín, kurkumu, kardamom, skořici i kajenský pepř a necháme koření krátce rozvonět.",
-      "Přidáme na kousky nakrájené kuřecí maso, zatáhneme ho a zalijeme krájenými rajčaty.",
-      "Dusíme přibližně 20 minut doměkka, poté vmícháme smetanu ke šlehání a zbytek másla pro krémovou konzistenci.",
-      "Na talíři posypeme čerstvým koriandrem a podáváme s rýží nebo plackami naan."
-    ]
-  },
-  {
-    "id": 5,
-    "title": "Mojito",
-    "category": "Nápoje",
-    "prepTime": "5 min",
-    "servings": 1,
-    "url": "",
-    "ingredients": [
-      "1/2 limetky",
-      "20 ml cukrového sirupu (2 g cukru na 1 ml vody)",
-      "40-60 ml bílého rumu (nebo vody pro nealko verzi)",
-      "led",
-      "perlivá voda na dolití",
-      "4 lístky máty"
-    ],
-    "steps": [
-      "Do sklenice (cca 300 ml) vložíme na kousky nakrájenou limetku, lístky máty a cukrový sirup.",
-      "Jemně podrtíme, aby limetka pustila šťávu a máta aroma.",
-      "Přidáme led, přilijeme rum (u nealko verze vodu) a dolijeme perlivou vodou.",
-      "Zlehka promícháme a ihned podáváme."
-    ]
-  },
-  {
-    "id": 6,
-    "title": "Pálivo-kyselá polévka",
-    "category": "Polévky",
-    "prepTime": "15 min",
-    "servings": 4,
-    "url": "",
-    "ingredients": [
-      "4 lžíce rýžového octa",
-      "1 l vody nebo drůbežího vývaru",
-      "2 lžíce sójové omáčky",
-      "2 lžíce přírodního cukru",
-      "3 cm kousek zázvoru",
-      "2 malé pálivé chilli papričky (nakrájené na tenká kolečka)",
-      "3 jarní cibulky (nakrájené na tenká kolečka)"
-    ],
-    "steps": [
-      "Nakrájíme cibulku na malá kolečka a v hrnci vše smícháme.",
-      "Minutu společně povařte, aby se chutě spojily.",
-      "Podávejte horké s nudlemi."
-    ]
-  }
-]</script>
+
 
     <!-- =================================================================== -->
     <!-- HLAVIČKA STRÁNKY                                                    -->
@@ -1347,7 +1059,7 @@
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                         </svg>
-                        <span>Stáhnout index.html</span>
+                        <span>Stáhnout recepty.json</span>
                     </button>
 
                     <button class="btn btn-toolbar-secondary btn-icon-only" onclick="openGithubSettingsModal()" title="GitHub nastavení" aria-label="GitHub nastavení">
@@ -1435,11 +1147,11 @@
                         <span>Čas: <strong id="detailTime">20 min</strong></span>
                     </div>
 
-                    <div class="stat-chip">
+                    <div id="detailServingsChip" class="stat-chip">
                         <svg class="meta-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
                         </svg>
-                        <span>Porce:</span>
+                        <span id="detailServingsLabel">Porce:</span>
                         <button class="stepper-btn" onclick="changeDetailServings(-1)" aria-label="Snížit počet porcí">−</button>
                         <strong id="detailServingsVal" style="min-width: 24px; text-align: center;">10</strong>
                         <button class="stepper-btn" onclick="changeDetailServings(1)" aria-label="Zvýšit počet porcí">+</button>
@@ -1454,86 +1166,12 @@
                         <span id="detailScaledTag" class="scaled-tag hidden">Přepočítáno</span>
                     </h3>
                     <p class="helper-hint">Kliknutím si surovinu odškrtneš</p>
-                    <ul id="detailIngredientsList" class="ingredient-list">
-                    <li>
-                        <label class="ingredient-label">
-                            <input type="checkbox">
-                            <span>2kg vepřového bůčku bez kosti</span>
-                        </label>
-                    </li>
-                
-                    <li>
-                        <label class="ingredient-label">
-                            <input type="checkbox">
-                            <span>200g uzené bílé slaniny, na kostičky</span>
-                        </label>
-                    </li>
-                
-                    <li>
-                        <label class="ingredient-label">
-                            <input type="checkbox">
-                            <span>4 cibule, nakrájené nahrubo</span>
-                        </label>
-                    </li>
-                
-                    <li>
-                        <label class="ingredient-label">
-                            <input type="checkbox">
-                            <span>stroužky z 1 palice česneku, na plátky</span>
-                        </label>
-                    </li>
-                
-                    <li>
-                        <label class="ingredient-label">
-                            <input type="checkbox">
-                            <span>2 Ižičky kmínu</span>
-                        </label>
-                    </li>
-                
-                    <li>
-                        <label class="ingredient-label">
-                            <input type="checkbox">
-                            <span>2 lžičky drceného pepře</span>
-                        </label>
-                    </li>
-                
-                    <li>
-                        <label class="ingredient-label">
-                            <input type="checkbox">
-                            <span>250ml světlého piva a sůl</span>
-                        </label>
-                    </li>
-                </ul>
+                    <ul id="detailIngredientsList" class="ingredient-list"></ul>
                 </div>
 
                 <div>
                     <h3 class="section-heading">Postup přípravy</h3>
-                    <ol id="detailStepsList" class="steps-list">
-                <li class="step-item">
-                    <span class="step-num">1</span>
-                    <span>Bůček nakrájejte na kostky o hraně 1,5 cm. Promíchejte ho s ostatními přísada-mi a v pekáči zakrytém alobalem nechte přes noc do chladu rozležet.</span>
-                </li>
-            
-                <li class="step-item">
-                    <span class="step-num">2</span>
-                    <span>Stále zakryté dejte do trouby, zapněte ji na 170°C a pečte zvolna asi 2 hodiny doměkka. Podle potřeby můžete podlít vodou.</span>
-                </li>
-            
-                <li class="step-item">
-                    <span class="step-num">3</span>
-                    <span>Odkryjte, maso podrťte šťouchadlem na brambory a pečte ještě 20 minut dozlatova.</span>
-                </li>
-            
-                <li class="step-item">
-                    <span class="step-num">4</span>
-                    <span>Přendejte do uzavíratelné nádoby a za-lijte vypečeným tukem i šťávou z pekáče. Dejte ztuhnout do chladu.</span>
-                </li>
-            
-                <li class="step-item">
-                    <span class="step-num">5</span>
-                    <span>Mažte na chleba a podávejte s feferonkou či okurkou.</span>
-                </li>
-            </ol>
+                    <ol id="detailStepsList" class="steps-list"></ol>
 
                     <div id="detailActionsRow" class="detail-footer-actions">
                         <a id="detailOriginalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline hidden">
@@ -1638,8 +1276,17 @@
 
                 <div class="form-row-2">
                     <div class="form-group">
-                        <label class="form-label" for="fieldServings">Počet porcí</label>
-                        <input type="number" id="fieldServings" class="form-control" min="1" max="100" value="4">
+                        <label class="form-label" for="fieldServings">Počet (nechte prázdné, pokud se nehodí)</label>
+                        <div class="servings-fields">
+                            <input type="number" id="fieldServings" class="form-control" min="1" max="100" value="4" placeholder="bez počtu">
+                            <select id="fieldServingsUnit" class="form-control" onchange="toggleUnitCustom()" aria-label="Jednotka">
+                                <option value="porce">porcí</option>
+                                <option value="kusy">kusů</option>
+                                <option value="plechy">plechů</option>
+                                <option value="__custom">jiná…</option>
+                            </select>
+                        </div>
+                        <input type="text" id="fieldServingsUnitCustom" class="form-control hidden" style="margin-top: 8px;" placeholder="např. sklenic, bochníků" maxlength="30" aria-label="Vlastní jednotka">
                     </div>
 
                     <div class="form-group">
@@ -1702,7 +1349,7 @@ Přidáme maso a necháme zatáhnout."></textarea>
                 <strong>Stručný návod na vytvoření GitHub tokenu:</strong>
                 <ol>
                     <li>Na GitHubu otevři <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Fine-grained personal access tokens</a> (nebo Classic tokens s oprávněním <code>repo</code>).</li>
-                    <li>Vyber repozitář <strong>Maminciny-Recepty</strong> a v sekci <em>Repository permissions</em> nastav <strong>Contents</strong> na <strong>Read and write</strong>.</li>
+                    <li>Vyber repozitář <strong>mamincinyrecepty.github.io</strong> a v sekci <em>Repository permissions</em> nastav <strong>Contents</strong> na <strong>Read and write</strong>.</li>
                     <li>Vygeneruj token, zkopíruj ho a vlož níže. Uloží se pouze do tohoto prohlížeče (<code>localStorage</code>).</li>
                 </ol>
             </div>
@@ -1715,14 +1362,14 @@ Přidáme maso a necháme zatáhnout."></textarea>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="ghRepo">Název repozitáře</label>
-                        <input type="text" id="ghRepo" class="form-control" value="Maminciny-Recepty" required="">
+                        <input type="text" id="ghRepo" class="form-control" value="mamincinyrecepty.github.io" required="">
                     </div>
                 </div>
 
                 <div class="form-row-2">
                     <div class="form-group">
-                        <label class="form-label" for="ghPath">Cesta k souboru</label>
-                        <input type="text" id="ghPath" class="form-control" value="index.html" required="">
+                        <label class="form-label" for="ghPath">Soubor s recepty</label>
+                        <input type="text" id="ghPath" class="form-control" value="recepty.json" readonly>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="ghBranch">Větev (Branch)</label>
@@ -1751,7 +1398,7 @@ Přidáme maso a necháme zatáhnout."></textarea>
     <!-- =================================================================== -->
     <div id="toast" class="toast" role="status" aria-live="polite">
         <span id="toastDot" class="toast-dot"></span>
-        <span id="toastText">Recept uložen v prohlížeči. Nezapomeň kliknout na „Uložit na GitHub“ nebo „Stáhnout index.html“.</span>
+        <span id="toastText">Recept uložen v prohlížeči. Nezapomeň kliknout na „Uložit na GitHub“ nebo „Stáhnout recepty.json“.</span>
     </div>
 
     <!-- =================================================================== -->
@@ -1771,26 +1418,84 @@ Přidáme maso a necháme zatáhnout."></textarea>
         let currentDetailRecipe = null;
         let currentDetailServings = 4;
         let pendingDeleteId = null;
+        let recipesLoadFailed = false;
 
-        // Načtení receptů z #recipes-data
-        function loadRecipesFromDom() {
-            try {
-                const scriptEl = document.getElementById("recipes-data");
-                if (!scriptEl) return [];
-                const data = JSON.parse(scriptEl.textContent || "[]");
-                return Array.isArray(data) ? data : [];
-            } catch (err) {
-                console.error("Chyba při čtení receptů:", err);
-                return [];
+        // Recepty jsou uložené v samostatném souboru (ne v index.html)
+        const DATA_FILE = "recepty.json";
+
+        // Jednotky u počtu: [1, 2–4, 5+]
+        const UNITS = {
+            porce:  { label: "Porce",  forms: ["porce", "porce", "porcí"] },
+            kusy:   { label: "Kusy",   forms: ["kus", "kusy", "kusů"] },
+            plechy: { label: "Plechy", forms: ["plech", "plechy", "plechů"] }
+        };
+
+        function hasServings(r) { return Number(r && r.servings) > 0; }
+        function getUnit(r) { return ((r && r.servingsUnit) || "porce").toString().trim() || "porce"; }
+        function unitWord(n, unit) {
+            const u = UNITS[unit];
+            if (!u) return unit;
+            if (n === 1) return u.forms[0];
+            if (n >= 2 && n <= 4) return u.forms[1];
+            return u.forms[2];
+        }
+        function unitLabel(unit) {
+            if (UNITS[unit]) return UNITS[unit].label;
+            return unit.charAt(0).toUpperCase() + unit.slice(1);
+        }
+        function servingsText(r) {
+            const n = Number(r.servings);
+            return `${n} ${unitWord(n, getUnit(r))}`;
+        }
+
+        function toggleUnitCustom() {
+            const isCustom = document.getElementById("fieldServingsUnit").value === "__custom";
+            document.getElementById("fieldServingsUnitCustom").classList.toggle("hidden", !isCustom);
+        }
+        function setUnitFields(unit) {
+            const select = document.getElementById("fieldServingsUnit");
+            const custom = document.getElementById("fieldServingsUnitCustom");
+            if (UNITS[unit]) {
+                select.value = unit;
+                custom.value = "";
+            } else {
+                select.value = "__custom";
+                custom.value = unit;
             }
+            toggleUnitCustom();
+        }
+        function readUnitFields() {
+            const val = document.getElementById("fieldServingsUnit").value;
+            if (val !== "__custom") return val;
+            return document.getElementById("fieldServingsUnitCustom").value.trim() || "porce";
+        }
+
+        // Načtení receptů ze souboru recepty.json
+        async function loadRecipesFromFile() {
+            const res = await fetch(`${DATA_FILE}?v=${Date.now()}`, { cache: "no-store" });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            if (!Array.isArray(data)) throw new Error("Soubor nemá správný formát.");
+            return data;
         }
 
         // Inicializace
-        document.addEventListener("DOMContentLoaded", () => {
-            recipes = loadRecipesFromDom();
+        document.addEventListener("DOMContentLoaded", async () => {
             renderCategoryBar();
-            renderRecipesGrid();
             populateGithubForm();
+
+            try {
+                recipes = await loadRecipesFromFile();
+            } catch (err) {
+                console.error("Chyba při načítání receptů:", err);
+                recipes = [];
+                recipesLoadFailed = true;
+            }
+            renderRecipesGrid();
+            if (recipesLoadFailed) {
+                document.getElementById("recipeCountLabel").textContent = "⚠️ Recepty se nepodařilo načíst (chybí soubor recepty.json?)";
+                showToast("Recepty se nepodařilo načíst. Ukládání je vypnuté, aby se nic nepřepsalo.", true);
+            }
 
             if (sessionStorage.getItem(SESSION_UNLOCK_KEY) === "true") {
                 setAdminUnlocked(true);
@@ -2024,12 +1729,12 @@ Přidáme maso a necháme zatáhnout."></textarea>
                                     </svg>
                                     ${escapeHtml(r.prepTime || "30 min")}
                                 </span>
-                                <span class="meta-item">
+                                ${hasServings(r) ? `<span class="meta-item">
                                     <svg class="meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                                     </svg>
-                                    ${Number(r.servings) || 4} porce
-                                </span>
+                                    ${servingsText(r)}
+                                </span>` : ""}
                             </div>
                         </div>
                         ${adminBar}
@@ -2046,7 +1751,7 @@ Přidáme maso a necháme zatáhnout."></textarea>
             if (!recipe) return;
 
             currentDetailRecipe = recipe;
-            currentDetailServings = Number(recipe.servings) || 4;
+            currentDetailServings = hasServings(recipe) ? Number(recipe.servings) : 1;
 
             document.getElementById("detailCategory").textContent = recipe.category;
             document.getElementById("detailTitle").textContent = recipe.title;
@@ -2109,12 +1814,15 @@ Přidáme maso a necháme zatáhnout."></textarea>
         }
 
         function renderDetailIngredients() {
-            const baseServings = Number(currentDetailRecipe.servings) || 4;
-            const ratio = currentDetailServings / baseServings;
+            const hasS = hasServings(currentDetailRecipe);
+            const baseServings = hasS ? Number(currentDetailRecipe.servings) : 1;
+            const ratio = hasS ? currentDetailServings / baseServings : 1;
 
+            document.getElementById("detailServingsChip").classList.toggle("hidden", !hasS);
+            document.getElementById("detailServingsLabel").textContent = unitLabel(getUnit(currentDetailRecipe)) + ":";
             document.getElementById("detailServingsVal").textContent = currentDetailServings;
             const scaledTag = document.getElementById("detailScaledTag");
-            if (currentDetailServings !== baseServings) {
+            if (hasS && currentDetailServings !== baseServings) {
                 scaledTag.classList.remove("hidden");
             } else {
                 scaledTag.classList.add("hidden");
@@ -2202,7 +1910,8 @@ Přidáme maso a necháme zatáhnout."></textarea>
                 document.getElementById("fieldTitle").value = recipe.title || "";
                 document.getElementById("fieldCategory").value = CATEGORIES.includes(recipe.category) && recipe.category !== "Vše" ? recipe.category : "Hlavní jídla";
                 document.getElementById("fieldPrepTime").value = recipe.prepTime || "30 min";
-                document.getElementById("fieldServings").value = Number(recipe.servings) || 4;
+                document.getElementById("fieldServings").value = hasServings(recipe) ? Number(recipe.servings) : "";
+                setUnitFields(getUnit(recipe));
                 document.getElementById("fieldUrl").value = recipe.url || "";
                 document.getElementById("fieldIngredients").value = (recipe.ingredients || []).join("\n");
                 document.getElementById("fieldSteps").value = (recipe.steps || []).join("\n");
@@ -2212,6 +1921,7 @@ Přidáme maso a necháme zatáhnout."></textarea>
                 document.getElementById("fieldCategory").value = "Hlavní jídla";
                 document.getElementById("fieldPrepTime").value = "30 min";
                 document.getElementById("fieldServings").value = 4;
+                setUnitFields("porce");
             }
 
             openModal("recipeFormModal");
@@ -2225,7 +1935,9 @@ Přidáme maso a necháme zatáhnout."></textarea>
             const title = document.getElementById("fieldTitle").value.trim();
             const category = document.getElementById("fieldCategory").value;
             const prepTime = document.getElementById("fieldPrepTime").value.trim() || "30 min";
-            const servings = parseInt(document.getElementById("fieldServings").value, 10) || 4;
+            const servingsRaw = parseInt(document.getElementById("fieldServings").value, 10);
+            const servings = servingsRaw > 0 ? servingsRaw : null;
+            const servingsUnit = readUnitFields();
             const url = document.getElementById("fieldUrl").value.trim();
 
             const ingredients = document.getElementById("fieldIngredients").value
@@ -2253,6 +1965,7 @@ Přidáme maso a necháme zatáhnout."></textarea>
                         category,
                         prepTime,
                         servings,
+                        servingsUnit,
                         url,
                         ingredients,
                         steps
@@ -2266,6 +1979,7 @@ Přidáme maso a necháme zatáhnout."></textarea>
                     category,
                     prepTime,
                     servings,
+                    servingsUnit,
                     url,
                     ingredients,
                     steps
@@ -2275,7 +1989,7 @@ Přidáme maso a necháme zatáhnout."></textarea>
             setUnsavedState(true);
             renderRecipesGrid();
             closeModal("recipeFormModal");
-            showToast("Recept uložen v prohlížeči. Nezapomeň kliknout na „Uložit na GitHub“ nebo „Stáhnout index.html“.");
+            showToast("Recept uložen v prohlížeči. Nezapomeň kliknout na „Uložit na GitHub“ nebo „Stáhnout recepty.json“.");
         }
 
         function openDeleteModal(id) {
@@ -2299,93 +2013,34 @@ Přidáme maso a necháme zatáhnout."></textarea>
             setUnsavedState(true);
             renderRecipesGrid();
             closeModal("deleteModal");
-            showToast("Recept smazán. Nezapomeň změny uložit na GitHub nebo stáhnout index.html.");
+            showToast("Recept smazán. Nezapomeň změny uložit na GitHub nebo stáhnout recepty.json.");
         }
 
         // =================================================================
-        // GENEROVÁNÍ HTML SOUBORU PRO GITHUB PAGES (BEZ CHYB SERIALIZACE)
+        // EXPORT RECEPTŮ (recepty.json)
         // =================================================================
-        function buildCleanHtmlDocument() {
-            const clonedHtml = document.documentElement.cloneNode(true);
-
-            // Bezpečný zápis JSON dat do #recipes-data
-            const dataScript = clonedHtml.querySelector("#recipes-data");
-            if (!dataScript) {
-                throw new Error("Datový blok #recipes-data nebyl nalezen.");
-            }
-            const safeJson = JSON.stringify(recipes, null, 2).replace(/<\/script/gi, "<\\/script");
-            dataScript.textContent = safeJson;
-
-            // Vyčištění dynamicky vykresleného obsahu karet a kategorií
-            const grid = clonedHtml.querySelector("#recipesGrid");
-            if (grid) grid.innerHTML = "";
-
-            const catBar = clonedHtml.querySelector("#categoryBar");
-            if (catBar) catBar.innerHTML = "";
-
-            const emptyState = clonedHtml.querySelector("#emptyState");
-            if (emptyState) emptyState.classList.add("hidden");
-
-            const countLabel = clonedHtml.querySelector("#recipeCountLabel");
-            if (countLabel) countLabel.textContent = "Načítám recepty...";
-
-            // Skrytí modálních oken a reset správy do výchozího uzamčeného stavu
-            ["detailModal", "passwordModal", "recipeFormModal", "deleteModal", "githubSettingsModal"].forEach(modalId => {
-                const modalEl = clonedHtml.querySelector(`#${modalId}`);
-                if (modalEl) modalEl.classList.add("hidden");
-            });
-
-            const adminToolbar = clonedHtml.querySelector("#adminToolbar");
-            if (adminToolbar) adminToolbar.classList.add("hidden");
-
-            const unsavedBadge = clonedHtml.querySelector("#unsavedBadge");
-            if (unsavedBadge) unsavedBadge.classList.add("hidden");
-
-            const adminStatusNote = clonedHtml.querySelector("#adminStatusNote");
-            if (adminStatusNote) adminStatusNote.classList.add("hidden");
-
-            const toggleBtn = clonedHtml.querySelector("#adminToggleBtn");
-            if (toggleBtn) {
-                toggleBtn.classList.add("btn-outline");
-                toggleBtn.classList.remove("btn-dark");
-            }
-            const toggleLabel = clonedHtml.querySelector("#adminToggleLabel");
-            if (toggleLabel) toggleLabel.textContent = "Správa receptů";
-
-            const lockSvg = clonedHtml.querySelector("#adminLockSvg");
-            if (lockSvg) {
-                lockSvg.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>';
-            }
-
-            const saveBtnClone = clonedHtml.querySelector("#saveGithubBtn");
-            if (saveBtnClone) saveBtnClone.removeAttribute("disabled");
-            const saveLabelClone = clonedHtml.querySelector("#saveGithubLabel");
-            if (saveLabelClone) saveLabelClone.textContent = "Uložit na GitHub";
-
-            const toastEl = clonedHtml.querySelector("#toast");
-            if (toastEl) toastEl.classList.remove("show");
-
-            const bodyEl = clonedHtml.querySelector("body");
-            if (bodyEl) bodyEl.style.overflow = "";
-
-            return "<!DOCTYPE html>\n" + clonedHtml.outerHTML;
+        function buildRecipesJson() {
+            return JSON.stringify(recipes, null, 2) + "\n";
         }
 
         function downloadUpdatedHtml() {
+            if (recipesLoadFailed) {
+                showToast("Recepty se nenačetly, nelze je stáhnout.", true);
+                return;
+            }
             try {
-                const htmlContent = buildCleanHtmlDocument();
-                const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+                const blob = new Blob([buildRecipesJson()], { type: "application/json;charset=utf-8" });
                 const url = URL.createObjectURL(blob);
                 const link = document.createElement("a");
                 link.href = url;
-                link.download = "index.html";
+                link.download = DATA_FILE;
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
                 URL.revokeObjectURL(url);
 
                 setUnsavedState(false);
-                showToast("Soubor index.html byl stažen.");
+                showToast("Soubor recepty.json byl stažen.");
             } catch (err) {
                 showToast("Chyba při generování souboru: " + err.message, true);
             }
@@ -2399,7 +2054,7 @@ Přidáme maso a necháme zatáhnout."></textarea>
                 const raw = localStorage.getItem(STORAGE_GH_KEY);
                 return raw ? JSON.parse(raw) : {
                     owner: "MamincinyRecepty",
-                    repo: "Maminciny-Recepty",
+                    repo: "mamincinyrecepty.github.io",
                     path: "index.html",
                     branch: "main",
                     token: ""
@@ -2407,7 +2062,7 @@ Přidáme maso a necháme zatáhnout."></textarea>
             } catch {
                 return {
                     owner: "MamincinyRecepty",
-                    repo: "Maminciny-Recepty",
+                    repo: "mamincinyrecepty.github.io",
                     path: "index.html",
                     branch: "main",
                     token: ""
@@ -2418,8 +2073,8 @@ Přidáme maso a necháme zatáhnout."></textarea>
         function populateGithubForm() {
             const cfg = getGithubSettings();
             document.getElementById("ghOwner").value = cfg.owner || "MamincinyRecepty";
-            document.getElementById("ghRepo").value = cfg.repo || "Maminciny-Recepty";
-            document.getElementById("ghPath").value = cfg.path || "index.html";
+            document.getElementById("ghRepo").value = cfg.repo || "mamincinyrecepty.github.io";
+            document.getElementById("ghPath").value = DATA_FILE;
             document.getElementById("ghBranch").value = cfg.branch || "main";
             document.getElementById("ghToken").value = cfg.token || "";
         }
@@ -2434,7 +2089,7 @@ Přidáme maso a necháme zatáhnout."></textarea>
             const cfg = {
                 owner: document.getElementById("ghOwner").value.trim(),
                 repo: document.getElementById("ghRepo").value.trim(),
-                path: document.getElementById("ghPath").value.trim() || "index.html",
+                path: DATA_FILE,
                 branch: document.getElementById("ghBranch").value.trim() || "main",
                 token: document.getElementById("ghToken").value.trim()
             };
@@ -2459,6 +2114,10 @@ Přidáme maso a necháme zatáhnout."></textarea>
         }
 
         async function saveDirectlyToGithub() {
+            if (recipesLoadFailed) {
+                showToast("Recepty se nenačetly, ukládání je vypnuté, aby se nic nepřepsalo.", true);
+                return;
+            }
             const cfg = getGithubSettings();
             if (!cfg.token) {
                 showToast("Nejprve zadej GitHub token v nastavení.", true);
@@ -2474,7 +2133,7 @@ Přidáme maso a necháme zatáhnout."></textarea>
                 btn.disabled = true;
                 label.textContent = "Ukládám...";
 
-                const cleanPath = (cfg.path || "index.html").replace(/^\/+/, "");
+                const cleanPath = DATA_FILE;
                 const branch = cfg.branch || "main";
                 const baseUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cleanPath}`;
 
@@ -2494,7 +2153,7 @@ Přidáme maso a necháme zatáhnout."></textarea>
                     throw new Error(errData.message || `Chyba čtení (${getRes.status})`);
                 }
 
-                const htmlContent = buildCleanHtmlDocument();
+                const htmlContent = buildRecipesJson();
                 const payload = {
                     message: `Aktualizace receptů (${new Date().toLocaleDateString("cs-CZ")})`,
                     content: encodeUtf8Base64(htmlContent),
@@ -2516,7 +2175,7 @@ Přidáme maso a necháme zatáhnout."></textarea>
                 }
 
                 setUnsavedState(false);
-                showToast("Uloženo na GitHub! Stránka se aktualizuje během cca 1 minuty.");
+                showToast("Uloženo na GitHub! Recepty se na webu aktualizují během cca 1 minuty.");
             } catch (err) {
                 console.error(err);
                 showToast("Chyba při ukládání na GitHub: " + err.message, true);

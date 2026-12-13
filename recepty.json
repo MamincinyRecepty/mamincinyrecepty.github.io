@@ -1,0 +1,308 @@
+[
+  {
+    "id": 12,
+    "title": "Výpečky",
+    "category": "Hlavní jídla",
+    "prepTime": "20 min",
+    "servings": 10,
+    "url": "",
+    "ingredients": [
+      "2kg vepřového bůčku bez kosti",
+      "200g uzené bílé slaniny, na kostičky",
+      "4 cibule, nakrájené nahrubo",
+      "stroužky z 1 palice česneku, na plátky",
+      "2 Ižičky kmínu",
+      "2 lžičky drceného pepře",
+      "250ml světlého piva a sůl"
+    ],
+    "steps": [
+      "Bůček nakrájejte na kostky o hraně 1,5 cm. Promíchejte ho s ostatními přísada-mi a v pekáči zakrytém alobalem nechte přes noc do chladu rozležet.",
+      "Stále zakryté dejte do trouby, zapněte ji na 170°C a pečte zvolna asi 2 hodiny doměkka. Podle potřeby můžete podlít vodou.",
+      "Odkryjte, maso podrťte šťouchadlem na brambory a pečte ještě 20 minut dozlatova.",
+      "Přendejte do uzavíratelné nádoby a za-lijte vypečeným tukem i šťávou z pekáče. Dejte ztuhnout do chladu.",
+      "Mažte na chleba a podávejte s feferonkou či okurkou."
+    ],
+    "servingsUnit": "porce"
+  },
+  {
+    "id": 11,
+    "title": "Perníčky",
+    "category": "Cukroví",
+    "prepTime": "30 min",
+    "servings": 3,
+    "url": "",
+    "ingredients": [
+      "60g másla",
+      "60g moučkového cukru",
+      "1 vejce + vejce na potření perníčků",
+      "2 lžíce medu",
+      "30g čokolády na vaření, nastrouhané",
+      "2 lžíce kakaa holandského typu",
+      "250g hladké mouky",
+      "1/2 balíčku prášku do perníku"
+    ],
+    "steps": [
+      "Máslo utřete s cukrem a vejcem, po pár minutách přidejte med, kakao a čokoládu.",
+      "V jiné míse smíchejte mouku s práškem do perníku a pak postupně přisypávejte k vaječné směsi.",
+      "Vypracujte hladké těsto a rozválejte ho na sílu asi půl centimetru.",
+      "Vykrajujte perníčky a dávejte na plech vyložený pečicím papírem.",
+      "Pečte v troubě vyhřáté na 200°C zhruba 5 minut.",
+      "Ihned po vytažení z trouby perníčky potřete rozšlehaným vejcem.",
+      "Po vychladnutí je zdobte lesklou polevou utřenou z bílku a třikrát prosátého moučkového cukru."
+    ],
+    "servingsUnit": "porce"
+  },
+  {
+    "id": 10,
+    "title": "Skořicové rohlíčky",
+    "category": "Cukroví",
+    "prepTime": "30 min",
+    "servings": 4,
+    "url": "",
+    "ingredients": [
+      "100 g mandlí",
+      "200 g hl.mouky",
+      "80 g moučk.cukru",
+      "175 g másla",
+      "špetka soli",
+      "1 lžička skořice",
+      "OBALENÍ ↓",
+      "50 g moučk.cukru",
+      "1 lžička skořice"
+    ],
+    "steps": [
+      "Z mandli (krátce povařené, oloupané a jemně namleté), mouky, másla, moučkového cukru, soli a 1 lžičky skořice připravíme těsto.",
+      "Hotové rohlíčky pečeme v troubě předehřáté na 200 °C dozlatova (asi 10-12min).",
+      "Ještě teplé obalujeme ve směsi cukru a skořice."
+    ],
+    "servingsUnit": "porce"
+  },
+  {
+    "id": 9,
+    "title": "Žloutkové řezy",
+    "category": "Cukroví",
+    "prepTime": "50 min",
+    "servings": 4,
+    "url": "",
+    "ingredients": [
+      "210g hladké mouky",
+      "140g másla + na vymazání plechu",
+      "70g moučkového cukru",
+      "1 vejce",
+      "1 vanilkový cukr",
+      "špetka soli",
+      "POLEVA ↓",
+      "3-4 Ižíce rybízové (nebo jiné kyselé) zavařeniny",
+      "2 žloutky + 1 vejce",
+      "120g moučkového cukru",
+      "1 vanilkový cukr",
+      "1 lžička rumu tuzemáku"
+    ],
+    "steps": [
+      "Z mouky, másla, cukru, vejce a vanilkového cukru a špetky soli vypracujte těsto a ve fólii ho nechte nejméně hodinu odpočinout.",
+      "Troubu rozpalte na 150°C a vymažte plech.",
+      "Těsto trochu rozválejte, namačkejte ho na celý plech a válečkem zarovnejte.",
+      "Pečte do světlerůžova a nechte vychladnout. Potom těsto potřete velmi tenkou vrstvou marmelády.",
+      "Vyšlehejte suroviny na polevu, naneste rovnoměrně na těsto potřené marmeládou.",
+      "Sušte v troubě při nízké teplotě, aby poleva při krájení nepraskala.",
+      "Nakrájejte tenkým nožem."
+    ],
+    "servingsUnit": "porce"
+  },
+  {
+    "id": 8,
+    "title": "Vanilkové rohlíčky",
+    "category": "Cukroví",
+    "prepTime": "30 min",
+    "servings": 4,
+    "url": "",
+    "ingredients": [
+      "170g másla (studeného)",
+      "50g moučkového cukru",
+      "210g hladké mouky",
+      "80g mletých vlašských ořechů",
+      "špetka soli",
+      "vanilkový cukr nebo cukr s pravou vanilkou na obalení"
+    ],
+    "steps": [
+      "Máslo nakrájejte na kostičky a zpracujte s ostatními surovinami v pevné těsto (pracujte rychle, aby máslo nepovolilo). Těsto nechte v chladu několik hodin odpočinout. Před zpracováním ho nechte dojít pokojové teploty. Pak z něj odkrajujte kousky; nejběžnější způsob je vytvářet válečky a ty potom ohnout do tvaru rohlíčků.",
+      "Troubu předehřejte na 180°C. Rohlíčky klaďte na plech a pečte zhruba 12 minut. Po upečení je nechte na plechu krátce zchladnout a potom je, ještě teplé, obalujte ve vanilkovém cukru."
+    ],
+    "servingsUnit": "porce"
+  },
+  {
+    "id": 7,
+    "title": "Linecké",
+    "category": "Cukroví",
+    "prepTime": "40 min",
+    "servings": 4,
+    "url": "",
+    "ingredients": [
+      "210g Hladké mouky",
+      "70g Moučkového cukru",
+      "140g Másla",
+      "2 Žloutky",
+      "Kúra z jednoho citronu",
+      "Marmeláda"
+    ],
+    "steps": [
+      "Prosijte mouku na vál, přidejte cukr, más-lo, žloutky i citronovou kůru. Co nejrychleji zpracujte hladké těsto. Zabalte ho do fólie a nechte hodinu odpočívat v lednici.",
+      "Předehřejte troubu na 180, horkovzduš-nou na 160 stupňů. Z těsta vyválejte plát silný asi 2mm, vypichujte tvary (polovina jich má mít uprostřed kolečko) a nožem je přenášejte na plech. Pečte dozlatova; trvá to tak osm minut. Vychladlé cukroví slepuj-te zavařeninou a pocukrujte."
+    ],
+    "servingsUnit": "porce"
+  },
+  {
+    "id": 1,
+    "title": "Boloňéze",
+    "category": "Hlavní jídla",
+    "prepTime": "90 min",
+    "servings": 4,
+    "url": "https://www.recepty.cz/recept/bolonske-spagety-1664341",
+    "ingredients": [
+      "3 ks mrkev",
+      "5 snítek řapíkatý celer",
+      "olivový olej",
+      "450 g mleté maso",
+      "150 ml červené víno",
+      "400 g nakládaná loupaná rajčata v plechovce",
+      "100 ml mléko",
+      "muškátový oříšek podle chuti",
+      "sůl",
+      "pepř mletý"
+    ],
+    "steps": [
+      "Zeleninu nakrájíme nadrobno a orestujeme na olivovém oleji.",
+      "Přidáme mleté maso, opečeme dozlatova a podlijeme červeným vínem.",
+      "Po odpaření alkoholu přidáme loupaná rajčata, sůl, pepř a muškátový oříšek.",
+      "Dusíme na mírném ohni alespoň 60 minut, ke konci zjemníme mlékem."
+    ],
+    "servingsUnit": "porce"
+  },
+  {
+    "id": 2,
+    "title": "Brownies",
+    "category": "Dezerty",
+    "prepTime": "45 min",
+    "servings": 8,
+    "url": "https://www.apetitonline.cz/recept/cokoladove-brownies",
+    "ingredients": [
+      "350 g 70% tmavá čokoláda",
+      "250 g máslo (plus trochu na vymazání)",
+      "3 ks vejce",
+      "250 g krupicový cukr",
+      "85 g hladká pšeničná mouka",
+      "1 ČL kypřicí prášek do pečiva"
+    ],
+    "steps": [
+      "Čokoládu nalámeme a rozpustíme ve vodní lázni spolu s máslem.",
+      "Vejce vyšleháme s krupicovým cukrem do světlé pěny a vmícháme vlažnou čokoládovou směs.",
+      "Opatrně zapracujeme prosátou hladkou mouku smíchanou s kypřicím práškem.",
+      "Těsto nalijeme do vymazané a pečicím papírem vyložené formy a pečeme při 180 °C asi 25 minut, aby střed zůstal vláčný."
+    ],
+    "servingsUnit": "porce"
+  },
+  {
+    "id": 3,
+    "title": "Rajská",
+    "category": "Polévky",
+    "prepTime": "45 min",
+    "servings": 4,
+    "url": "",
+    "ingredients": [
+      "400 g konzervovaných rajčat",
+      "200 g čerstvých loupaných rajčat bez semen",
+      "1 rajčatový protlak (plechovka)",
+      "1,5 větší cibule",
+      "3 stroužky česneku",
+      "čerstvá bazalka",
+      "2 bobkové listy",
+      "muškátový oříšek",
+      "100 ml smetana na vaření",
+      "sůl a pepř"
+    ],
+    "steps": [
+      "Nadrobno nakrájenou cibuli zpěníme na oleji či másle, přidáme česnek a krátce orestujeme rajčatový protlak.",
+      "Přidáme konzervovaná i čerstvá loupaná rajčata, bobkové listy, sůl, pepř a špetku muškátového oříšku.",
+      "Povaříme asi 25–30 minut do změknutí a propojení chutí.",
+      "Vyjmeme bobkové listy, omáčku rozmixujeme dohladka, zjemníme smetanou na vaření a dochutíme nasekanou bazalkou."
+    ],
+    "servingsUnit": "porce"
+  },
+  {
+    "id": 4,
+    "title": "Butter chicken",
+    "category": "Hlavní jídla",
+    "prepTime": "45 min",
+    "servings": 4,
+    "url": "https://fresh.iprima.cz/recepty/indicke-butter-chicken",
+    "ingredients": [
+      "500 g kuřecí maso",
+      "400 g krájená rajčata",
+      "70 g másla",
+      "1 ks bílá cibule",
+      "2 stroužky česneku",
+      "1 lžíce zázvoru",
+      "1 lžička římský kmín",
+      "2 lžičky kurkuma",
+      "1 lžička mletý kardamom",
+      "trochu mleté skořice",
+      "150 ml smetana ke šlehání",
+      "čerstvý koriandr",
+      "trochu kajenského pepře"
+    ],
+    "steps": [
+      "Na části másla orestujeme nadrobno nakrájenou bílou cibuli, česnek a nastrouhaný zázvor.",
+      "Přidáme římský kmín, kurkumu, kardamom, skořici i kajenský pepř a necháme koření krátce rozvonět.",
+      "Přidáme na kousky nakrájené kuřecí maso, zatáhneme ho a zalijeme krájenými rajčaty.",
+      "Dusíme přibližně 20 minut doměkka, poté vmícháme smetanu ke šlehání a zbytek másla pro krémovou konzistenci.",
+      "Na talíři posypeme čerstvým koriandrem a podáváme s rýží nebo plackami naan."
+    ],
+    "servingsUnit": "porce"
+  },
+  {
+    "id": 5,
+    "title": "Mojito",
+    "category": "Nápoje",
+    "prepTime": "5 min",
+    "servings": 1,
+    "url": "",
+    "ingredients": [
+      "1/2 limetky",
+      "20 ml cukrového sirupu (2 g cukru na 1 ml vody)",
+      "40-60 ml bílého rumu (nebo vody pro nealko verzi)",
+      "led",
+      "perlivá voda na dolití",
+      "4 lístky máty"
+    ],
+    "steps": [
+      "Do sklenice (cca 300 ml) vložíme na kousky nakrájenou limetku, lístky máty a cukrový sirup.",
+      "Jemně podrtíme, aby limetka pustila šťávu a máta aroma.",
+      "Přidáme led, přilijeme rum (u nealko verze vodu) a dolijeme perlivou vodou.",
+      "Zlehka promícháme a ihned podáváme."
+    ],
+    "servingsUnit": "porce"
+  },
+  {
+    "id": 6,
+    "title": "Pálivo-kyselá polévka",
+    "category": "Polévky",
+    "prepTime": "15 min",
+    "servings": 4,
+    "url": "",
+    "ingredients": [
+      "4 lžíce rýžového octa",
+      "1 l vody nebo drůbežího vývaru",
+      "2 lžíce sójové omáčky",
+      "2 lžíce přírodního cukru",
+      "3 cm kousek zázvoru",
+      "2 malé pálivé chilli papričky (nakrájené na tenká kolečka)",
+      "3 jarní cibulky (nakrájené na tenká kolečka)"
+    ],
+    "steps": [
+      "Nakrájíme cibulku na malá kolečka a v hrnci vše smícháme.",
+      "Minutu společně povařte, aby se chutě spojily.",
+      "Podávejte horké s nudlemi."
+    ],
+    "servingsUnit": "porce"
+  }
+]
