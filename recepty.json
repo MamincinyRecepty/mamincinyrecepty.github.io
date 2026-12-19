@@ -284,10 +284,11 @@
   },
   {
     "id": 6,
-    "title": "Pálivo-kyselá polévka",
+    "title": "Čínská polévka",
     "category": "Polévky",
     "prepTime": "15 min",
     "servings": 4,
+    "servingsUnit": "porce",
     "url": "",
     "ingredients": [
       "4 lžíce rýžového octa",
@@ -302,7 +303,6 @@
       "Nakrájíme cibulku na malá kolečka a v hrnci vše smícháme.",
       "Minutu společně povařte, aby se chutě spojily.",
       "Podávejte horké s nudlemi."
-    ],
-    "servingsUnit": "porce"
+    ]
   }
 ]
