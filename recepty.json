@@ -5,6 +5,7 @@
     "category": "Hlavní jídla",
     "prepTime": "20 min",
     "servings": 10,
+    "servingsUnit": "porce",
     "url": "",
     "ingredients": [
       "2kg vepřového bůčku bez kosti",
@@ -13,7 +14,8 @@
       "stroužky z 1 palice česneku, na plátky",
       "2 Ižičky kmínu",
       "2 lžičky drceného pepře",
-      "250ml světlého piva a sůl"
+      "250ml světlého piva",
+      "Sůl"
     ],
     "steps": [
       "Bůček nakrájejte na kostky o hraně 1,5 cm. Promíchejte ho s ostatními přísada-mi a v pekáči zakrytém alobalem nechte přes noc do chladu rozležet.",
@@ -21,8 +23,7 @@
       "Odkryjte, maso podrťte šťouchadlem na brambory a pečte ještě 20 minut dozlatova.",
       "Přendejte do uzavíratelné nádoby a za-lijte vypečeným tukem i šťávou z pekáče. Dejte ztuhnout do chladu.",
       "Mažte na chleba a podávejte s feferonkou či okurkou."
-    ],
-    "servingsUnit": "porce"
+    ]
   },
   {
     "id": 11,
